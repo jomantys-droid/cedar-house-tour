@@ -1,0 +1,133 @@
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("fonts/cormorant.woff2") format("woff2"); }
+
+:root { --ink: #1c1d20; --paper: #f4f1eb; --gold: #b89a62; --gold-ink: #1d1608; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #14161a; color: var(--paper); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.serif, h1, h2 { font-family: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif; font-weight: 500; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: max(.85rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2.5rem) .85rem; }
+.brand { font-size: clamp(1.05rem, 1.7vw, 1.4rem); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 12px rgb(0 0 0 / .5); line-height: 1.1; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.15rem; border: 0; background: var(--gold); color: var(--gold-ink); font: 600 .74rem/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.button:hover { background: #cbb079; }
+.button.line { background: rgb(15 17 20 / .45); color: var(--paper); border: 1px solid rgb(255 255 255 / .5); }
+.skip { position: absolute; left: 50%; top: -5rem; translate: -50% 0; z-index: 9; background: var(--paper); color: var(--ink); padding: .6rem 1rem; }
+.skip:focus { top: .6rem; }
+
+/* Without script: a plain, readable page of pictures and captions. */
+.scene { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.scene:first-of-type { padding-top: 5rem; }
+.scene img { width: 100%; height: auto; }
+figcaption { padding: 1rem .25rem 2rem; text-align: center; }
+h1, h2 { font-size: clamp(1.7rem, 4.6vw, 3.6rem); line-height: 1.08; letter-spacing: .035em; text-transform: uppercase; text-wrap: balance; }
+figcaption p { margin-top: .55rem; font-size: clamp(.86rem, 1.25vw, 1.05rem); letter-spacing: .04em; }
+#dots, #hint { display: none; }
+#end { padding: 3rem 1.25rem 4rem; text-align: center; }
+#end .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+#end small { display: block; margin-top: 1rem; opacity: .85; font-size: .78rem; }
+#again { display: none; }
+
+/* With script: one fixed stage; the sections only give the page its length. */
+.js .scene { max-width: none; padding: 0; height: 175vh; height: 175lvh; }
+.js .scene:last-of-type { height: 200vh; height: 200lvh; }
+.js figure { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; visibility: hidden; pointer-events: none; display: none; }
+.js figure.near { display: block; }
+.js .frame { position: absolute; inset: 0; will-change: transform; }
+.js .frame picture, .js .frame img { width: 100%; height: 100%; }
+.js .frame img { object-fit: cover; }
+.js figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 15 20 / .68) 0, rgb(12 15 20 / .4) 22%, transparent 44%, transparent 76%, rgb(12 15 20 / .42)); }
+.js figcaption { position: absolute; z-index: 2; left: 0; right: 0; top: clamp(4.4rem, 9.5vh, 6.8rem); padding: 0 1.25rem; text-shadow: 0 1px 18px rgb(0 0 0 / .55), 0 0 3px rgb(0 0 0 / .35); will-change: transform, opacity; }
+
+.js #dots { display: flex; position: fixed; z-index: 4; left: 50%; translate: -50% 0; bottom: max(.5rem, env(safe-area-inset-bottom)); list-style: none; }
+#dots button { display: grid; place-items: center; width: 28px; height: 44px; background: none; border: 0; cursor: pointer; }
+#dots button::before { content: ""; width: 6px; height: 6px; border-radius: 6px; background: rgb(255 255 255 / .6); box-shadow: 0 0 6px rgb(0 0 0 / .6); transition: width .3s, background .3s; }
+#dots button[aria-current]::before { width: 22px; background: #fff; }
+.js #hint { display: block; position: fixed; z-index: 3; left: 50%; translate: -50% 0; bottom: 4.2rem; width: 1px; height: 46px; background: linear-gradient(transparent, #fff); animation: drop 1.8s ease-in-out infinite; transition: opacity .4s; }
+#hint.gone { opacity: 0; }
+@keyframes drop { 0% { transform: translateY(-8px); } 60% { transform: translateY(6px); } 100% { transform: translateY(-8px); } }
+
+.js #end { position: fixed; z-index: 3; left: 0; right: 0; bottom: 4.5rem; padding: 0 1.25rem; opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; pointer-events: none; text-shadow: 0 1px 10px rgb(0 0 0 / .7); }
+.js #end.on { opacity: 1; transform: none; pointer-events: auto; }
+.js #again { display: inline-flex; }
+.js #end .button { text-shadow: none; }
+
+@media (orientation: portrait) {
+  .js figcaption { top: 5.4rem; }
+  .brand { max-width: 9.5em; font-size: .95rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .js figcaption { top: 3.8rem; }
+  .js figcaption p { display: none; }
+  h1, h2 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { #hint { animation: none !important; } .js #end { transition: none; } }
+
+/* ---- floor plan, cut-away, numbering, controls, booking ---- */
+.num { display: block; font: 600 .68rem/1 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .75; margin-bottom: .6rem; }
+.plan figure { background: #ece8e0; color: #26241f; }
+.plan svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.plan text { font-size: .32px; }
+@media (orientation: portrait) { .plan text { font-size: .62px; } .plan .walk { stroke-width: .2px; } .plan .thin { stroke-width: .06px; } }
+.plan .wall { fill: #3b372f; stroke: #3b372f; stroke-width: .04; }
+.plan .thin { fill: none; stroke: #8f877a; stroke-width: .035; }
+.plan .walk { fill: none; stroke: #b8892f; stroke-width: .1; stroke-linecap: round; filter: drop-shadow(0 0 .18px #f2c260); }
+.plan text { font: 600 .46px system-ui, sans-serif; letter-spacing: .08px; fill: #6b6459; text-anchor: middle; }
+.scene.plan figcaption p, .scene.cut figcaption p { color: inherit; }
+.js .plan figure::after, .js .cut figure::after { display: none; }
+.js .plan figcaption, .js .cut figcaption { color: #26241f; text-shadow: none; }
+.js .plan figcaption { text-shadow: 0 0 .35em #ece8e0, 0 0 .8em #ece8e0, 0 0 1.4em #ece8e0; } /* the words stay readable over the drawing */
+.js .plan .frame { display: block; padding: 0; }
+.js .plan svg { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; } /* drawn in the first picture's own frame, so it lies on the house */
+.js .plan .walk { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--drawn, .35)); }
+.js .plan .wall { animation: appear 1.4s ease both; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+.cut figure { background: #c7c7c7; color: #26241f; }
+.js .cut .frame img { object-fit: contain; object-position: 50% 62% !important; }
+.cut dl { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: .9rem; font-size: .8rem; }
+.cut dt { font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; opacity: .65; }
+.js .cut #end, .js #end small { text-shadow: none; }
+.js #end { color: #26241f; text-shadow: none; }
+.js #end .button.line { background: #26241f; border-color: #26241f; }
+/* the header stays readable over the pale sheets */
+.js .pale header .brand { color: #26241f; text-shadow: none; }
+
+#stage, #reel, #bar, #wait, .arrow { display: none; }
+.js.gl #stage { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
+.js main { position: relative; z-index: 1; }
+/* the camera-move pictures: one fixed layer under the words; the picture of a scene is the move that arrives at it */
+.js #reel { display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; /* the large viewport: Safari's address bar sliding away must not resize (and so rescale) the picture */ z-index: 0; visibility: hidden; pointer-events: none; }
+.js.reel-on .cut figure { background: transparent; }
+.js #wait { display: block; position: fixed; z-index: 4; left: 50%; translate: -50% 0; bottom: 4.6rem; padding: .45rem .9rem; border-radius: 999px; background: rgb(12 15 20 / .72); color: #f4f0e8; font-size: .8rem; letter-spacing: .04em; pointer-events: none; }
+.js #wait[hidden] { display: none; }
+.js.gl .scene[data-kind="photo"] .frame { opacity: 0; }
+.js #bar { display: block; position: fixed; z-index: 6; top: 0; left: 0; right: 0; height: 3px; }
+#bar i { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+.js .arrow { display: grid; place-items: center; position: fixed; z-index: 4; right: max(.7rem, env(safe-area-inset-right)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .45); background: rgb(15 17 20 / .5); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.js #prev { bottom: 6.4rem; }
+.js #nextb { bottom: 3.2rem; }
+@media (orientation: portrait) { .js #prev, .js #nextb { bottom: 3.4rem; } .js #prev { right: auto; left: .7rem; } .js #dots button { width: 22px; } .js #end { bottom: 6.8rem; } }
+
+dialog { margin: auto; width: min(26rem, calc(100vw - 2rem)); border: 0; padding: 1.5rem; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(10 11 13 / .7); }
+dialog h2 { font-size: 1.8rem; margin-bottom: .8rem; }
+dialog label { display: block; font-size: .8rem; margin-bottom: .7rem; }
+dialog input, dialog textarea { display: block; width: 100%; margin-top: .25rem; padding: .65rem; font: inherit; font-size: 1rem; border: 1px solid #8f877a; background: #fff; color: var(--ink); }
+dialog p { font-size: .78rem; margin-bottom: .9rem; }
+dialog .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+dialog .button.line { background: var(--ink); }
+.scene .num + h1, .scene .num + h2 { margin: 0; }
+/* the cut-away keeps clear of the words and buttons on wide screens, and the dots show on pale sheets */
+@media (orientation: landscape) { .js .cut .frame { top: 25vh; bottom: 7.5rem; } .js .cut .frame img { object-position: 50% 50% !important; } }
+.js .pale #dots button::before { background: rgb(38 36 31 / .45); box-shadow: none; }
+.js .pale #dots button[aria-current]::before { background: #26241f; }
+/* small lines stay readable over bright skies and busy walls */
+.js .scene[data-kind="photo"] figcaption p { font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / .95), 0 0 14px rgb(0 0 0 / .75); }
+.js .scene[data-kind="photo"] figcaption::before { content: ""; position: absolute; z-index: -1; inset: -3rem 0 -1.5rem; background: radial-gradient(closest-side, rgb(8 10 14 / .5), transparent); }
+@media (orientation: landscape) { .js .cut .frame { top: 24vh; bottom: 10.5rem; } }
+/* the sheet behind the cut-away matches the render's own grey, and the house gets more room */
+.cut figure { background: #CCCAC9; }
+@media (orientation: landscape) { .js .cut .frame { top: 23vh; bottom: 11rem; } }
+/* the camera-move clip lies exactly over its first picture */
+.clip { display: none; }
+.js .clip { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }

@@ -1,0 +1,2 @@
+Textures, sky and plant models: Poly Haven (CC0, https://polyhaven.com/license) and ambientCG (CC0, https://ambientcg.com).
+Typeface: Cormorant, see fonts/LICENCE.txt.
