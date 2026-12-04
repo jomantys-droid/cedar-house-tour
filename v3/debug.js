@@ -18,16 +18,17 @@ export function initDebug(S, info) {
   const blend = new URLSearchParams(location.search).get('blend') === '0' ? 'OFF (nearest picture only)' : 'on';
   const runs = [];
   let run = null, prev = null, lastBox = null, barH = innerHeight, rect0 = null;
-  const reel = document.querySelector('#reel');
+  const reelEl = () => document.querySelector('.reel');
   const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * f))] : 0; };
   const text = () => {
     const mb = (S.loaded / 1e6).toFixed(2);
     const L = window.__landing || {};
-    const head = [`Cedar v3 debug · ${new Date().toISOString()}`, `network (typed by owner): ${netEl.value || 'NOT SET'} · blend: ${blend} · decode scale: ${S.scale || 1}`,
+    const head = [`Cedar v3 debug · ${new Date().toISOString()}`, `network (typed by owner): ${netEl.value || 'NOT SET'} · blend: ${blend} · decode scale: ${S.scale || 1}${S.scaleAuto ? ` (checked at the start: decode p95 ${S.scaleAuto.toFixed(0)} ms${S.scale < 1 ? ', so the page chose the smaller size' : ''})` : ''}`,
       `LANDING PICTURE: decoded and ready ${L.decoded ? L.decoded.toFixed(0) : 'n/a'} ms · first paint ${L.paint ? L.paint.toFixed(0) : 'n/a'} ms (both from the start of the page load)`, `screen ${innerWidth}x${innerHeight} dpr ${devicePixelRatio} · ${navigator.userAgent}`,
       `loaded ${mb} MB so far · first flight frame drawn on the canvas ${S.firstDraw ? S.firstDraw.toFixed(0) : 'n/a'} ms after page start`,
       `decode time per picture: median ${q(S.decodes, .5).toFixed(1)} ms, p95 ${q(S.decodes, .95).toFixed(1)} ms, max ${Math.max(0, ...S.decodes).toFixed(1)} ms (${S.decodes.length} pictures)`,
-      `decoded pictures held ${JSON.stringify(info())}; decode failures ${S.fails} ${S.lastFail}`];
+      `decoded pictures held ${JSON.stringify(info())}; decode failures ${S.fails} ${S.lastFail}`,
+      S.turns.length ? `TURNS of the phone (${S.turns.length}): ${S.turns.map((t) => `${t.from}->${t.to} frame ${t.before} -> ${t.after}, first new picture after ${t.ms} ms`).join(' | ')}` : 'turns of the phone: none yet'];
     const body = runs.concat(run ? [run] : []).map((r) => [
       `-- ${r.name}: ${(r.ms / 1000).toFixed(1)} s`,
       `refreshes while scrolling: ${r.refreshes}; picture should have moved but no new picture drawn: ${r.noNew} (${r.refreshes ? (100 * r.noNew / r.refreshes).toFixed(1) : 0}%)`,
@@ -56,7 +57,7 @@ export function initDebug(S, info) {
     frame(time) {
       if (!run) return;
       const scrolling = time - S.lastScroll < 160;
-      if ((run.n = (run.n || 0) + 1) % 8 === 1) { const r = reel.getBoundingClientRect(), b = `${r.left}|${r.top}|${r.width}|${r.height}`; if (rect0 && b !== rect0) run.sizeChanges++; rect0 = b; } // sampled: a layout read on every refresh would itself cost time
+      if ((run.n = (run.n || 0) + 1) % 8 === 1) { const r = reelEl().getBoundingClientRect(), b = `${r.left}|${r.top}|${r.width}|${r.height}`; if (rect0 && b !== rect0) run.sizeChanges++; rect0 = b; } // sampled: a layout read on every refresh would itself cost time
       if (innerHeight !== barH) { run.barChanges++; barH = innerHeight; }
       if (prev) {
         const dt = time - prev.time;

@@ -18,54 +18,77 @@ const portrait = matchMedia('(orientation: portrait)');
 const manifestEl = document.getElementById('manifest');
 const manifest = manifestEl && manifestEl.textContent.trim().startsWith('{') ? JSON.parse(manifestEl.textContent) : await fetch('manifest.json').then((r) => r.json()); // inline: one round trip fewer
 const CH = manifest.chapters;
+// Scroll length of each chapter, in 'chapter units' (a chapter of 210 frames scrolls 1.4 times as far as one of 150, so the picture moves at one rate everywhere).
+const W = CH.map((c) => c.weight || 1), B = [0];
+W.forEach((w, i) => B.push(B[i] + w));
+const TOTAL = B[B.length - 1];
+const toG = (P) => { P = clamp(P, 0, TOTAL); let c = 0; while (c < CH.length - 1 && P >= B[c + 1]) c++; return c + (P - B[c]) / W[c]; }; // scroll -> position on the flight: chapter index + progress in it
+const yOfG = (G) => { const c = clamp(Math.floor(G), 0, CH.length - 1); return (B[c] + (G - c) * W[c]) * chPx; };
 const phone = () => portrait.matches;
 // ?scale=0.75 decodes every picture smaller (less to decode and hold: more pictures held, less work per picture, a little softer): for comparing on the phone
-const SCALE = clamp(Number(new URLSearchParams(location.search).get('scale')) || 1, 0.4, 1);
-const BUDGET = () => (phone() ? 72e6 : 200e6);
+const scaleParam = new URLSearchParams(location.search).get('scale');
+let SCALE = clamp(Number(scaleParam) || 1, 0.4, 1); // normal pictures; if this phone decodes slowly the page drops to 0.75 by itself (unless ?scale= is given)
+// A phone keeps its small budget when it is turned sideways: the budget follows the device, not the orientation.
+const isPhone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600;
+const BUDGET = () => (isPhone ? 72e6 : 200e6);
 let side = phone() ? 'p' : 'l';
-let off = [], total = 0;      // first global index of each chapter, all frames
-let arrived = 0;
+let off = [], total = 0;      // first global index of each chapter, all frames (of the side in use)
 let files = [];               // global index -> Blob (arrived)
 let bitmaps = new Map();      // global index -> ImageBitmap (decoded)
 let busy = new Set();
-let epoch = 0;
+let depoch = 0;               // a change of side or decode size drops the pictures in flight; the downloads are kept
 let fw = 720, fh = 1200;
-const url = (g) => { const c = chapterOf(g); return `c${c + 1}/${side}/${String(g - off[c]).padStart(3, '0')}.webp`; };
-function chapterOf(g) { let c = CH.length - 1; while (off[c] > g) c--; return c; }
+// One store per side (p = the tall pictures, l = the wide ones): what has arrived, what is in flight, where the scheduler is. A phone that is turned keeps both.
+const stores = {};
+let st = null;
+const orders = (sd) => CH.map((c) => {
+  const n = c[sd].n, all = [...Array(n).keys()], seen = new Set();
+  const tier = (list) => list.filter((i) => !seen.has(i) && seen.add(i));
+  return [tier([0, n - 1]), tier(all.filter((i) => i % 8 === 0)), tier(all.filter((i) => i % 4 === 0)), tier(all.filter((i) => i % 2 === 0)), tier(all)];
+});
+function mk(sd) {
+  const offs = []; let tot = 0;
+  for (const c of CH) { offs.push(tot); tot += c[sd].n; }
+  return { sd, offs, total: tot, files: new Array(tot), arrived: 0, inflight: new Set(), cursor: CH.map(() => [0, 0, 0, 0, 0]), plan: orders(sd) };
+}
+const chapterIn = (offs, g) => { let c = CH.length - 1; while (offs[c] > g) c--; return c; };
+const chapterOf = (g) => chapterIn(off, g);
+const urlOf = (s_, g) => { const c = chapterIn(s_.offs, g); return `c${c + 1}/${s_.sd}/${String(g - s_.offs[c]).padStart(3, '0')}.webp`; };
 function layout() {
-  off = []; total = 0;
-  for (const c of CH) { off.push(total); total += c[side].n; }
+  st = stores[side] ||= mk(side);
+  off = st.offs; total = st.total; files = st.files;
   fw = Math.round(CH[0][side].w * SCALE); fh = Math.round(CH[0][side].h * SCALE);
-  arrived = 0; files = new Array(total); bitmaps = new Map(); busy = new Set(); epoch++;
+  for (const b of bitmaps.values()) b.close?.();
+  bitmaps = new Map(); busy = new Set(); depoch++;
 }
 layout();
 const maxBitmaps = () => clamp(Math.floor(BUDGET() / (fw * fh * 4)) - 1, 8, 60); // one more is always mid-decode
 
 // ---------------------------------------------------------------- state shared with the debug overlay
-const S = { f: 0, target: 0, G: 0, drawn: 0, key: '', draws: 0, loaded: 0, firstStill: 0, firstDraw: 0, decodes: [], fails: 0, lastFail: '', held: [], drawMs: [], stale: 0, lastScroll: 0, scrollY: 0 };
+const S = { f: 0, target: 0, G: 0, drawn: 0, key: '', draws: 0, loaded: 0, firstStill: 0, firstDraw: 0, decodes: [], fails: 0, lastFail: '', held: [], drawMs: [], stale: 0, lastScroll: 0, scrollY: 0, turns: [] };
 window.__flight = S;
+S.yOfG = (G) => yOfG(G);
 
 // ---------------------------------------------------------------- delivery: what to download next
-// Per chapter: the two rest frames first, then every 8th, 4th, 2nd, and the odd ones. Nearest chapter first. Before the first scroll only the landing's
-// share is fetched (about 2.8 MB); the rest is fetched as you go.
+// First the pictures right at the position (after a turn or a jump they are what is missing), then per chapter: the two rest frames, every 8th, 4th,
+// 2nd, and the odd ones, the nearest chapter first. Before the first scroll only the landing's share is fetched (under 3 MB); the rest is fetched as you go.
+// A phone that holds everything for its own side then fetches the coarse frames (rest frames and every 8th) of the other side too, so that turning it
+// has something to show at once.
 const LANDING_CAP = 2.3e6; // plus what is in flight when it is reached: under 3 MB
-let started = false, inflight = new Set(), fetching = 0, cursor = [];
-const orders = () => CH.map((c) => {
-  const n = c[side].n, all = [...Array(n).keys()], seen = new Set(), out = [];
-  const tier = (list) => list.filter((i) => !seen.has(i) && seen.add(i));
-  return [tier([0, n - 1]), tier(all.filter((i) => i % 8 === 0)), tier(all.filter((i) => i % 4 === 0)), tier(all.filter((i) => i % 2 === 0)), tier(all)];
-});
-let plan = orders();
-cursor = CH.map(() => [0, 0, 0, 0, 0]);
+let started = false, fetching = 0;
 const curChapter = () => clamp(Math.floor(S.G + 0.0001), 0, CH.length - 1);
-function nextFetch() {
+function nextFetch(s_, maxTier) {
   const k = curChapter();
+  if (s_ === st) {
+    const at = Math.round(S.f);
+    for (const d of [0, 1, -1, 2, -2, 3, -3]) { const g = at + d; if (g >= 0 && g < s_.total && !s_.files[g] && !s_.inflight.has(g)) return { g, ci: chapterIn(s_.offs, g), t: -1, pri: -1 }; }
+  }
   let best = null;
   CH.forEach((c, ci) => {
-    for (let t = 0; t < 5; t++) {
-      const list = plan[ci][t];
-      while (cursor[ci][t] < list.length && (files[off[ci] + list[cursor[ci][t]]] || inflight.has(off[ci] + list[cursor[ci][t]]))) cursor[ci][t]++;
-      if (cursor[ci][t] >= list.length) continue;
+    for (let t = 0; t <= maxTier; t++) {
+      const list = s_.plan[ci][t];
+      while (s_.cursor[ci][t] < list.length && (s_.files[s_.offs[ci] + list[s_.cursor[ci][t]]] || s_.inflight.has(s_.offs[ci] + list[s_.cursor[ci][t]]))) s_.cursor[ci][t]++;
+      if (s_.cursor[ci][t] >= list.length) continue;
       const dist = ci >= k ? ci - k : k - ci + 0.6;
       const pri = dist * 1.5 + t;
       if (!best || pri < best.pri) best = { ci, t, pri };
@@ -77,15 +100,15 @@ function nextFetch() {
 function pump() {
   while (fetching < 6) {
     if (!started && S.loaded >= LANDING_CAP) return;
-    const job = nextFetch();
+    let sj = st, job = nextFetch(st, 4);
+    if (!job && isPhone && started && fetching < 3) { sj = stores[side === 'p' ? 'l' : 'p'] ||= mk(side === 'p' ? 'l' : 'p'); job = nextFetch(sj, 1); }
     if (!job) return;
-    const { ci, t } = job, i = plan[ci][t][cursor[ci][t]++], g = off[ci] + i, ep = epoch;
-    inflight.add(g); fetching++;
-    fetch(url(g)).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => {
-      if (ep !== epoch) return;
-      S.loaded += b.size; files[g] = b; arrived++;
-      want(); wake();
-    }).catch(() => { if (ep === epoch) cursor[ci][t] = 0; }).finally(() => { if (ep === epoch) inflight.delete(g); fetching--; setTimeout(pump, 0); });
+    const { ci, t } = job, g = job.g ?? sj.offs[ci] + sj.plan[ci][t][sj.cursor[ci][t]++];
+    sj.inflight.add(g); fetching++;
+    fetch(urlOf(sj, g)).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => {
+      S.loaded += b.size; sj.files[g] = b; sj.arrived++;
+      if (sj === st) { want(); wake(); }
+    }).catch(() => { if (t >= 0) sj.cursor[ci][t] = 0; }).finally(() => { sj.inflight.delete(g); fetching--; setTimeout(pump, 0); });
   }
 }
 
@@ -93,7 +116,7 @@ function pump() {
 let dir = 1, wantKey = '', wanted = [];
 function window_() {
   const cap = maxBitmaps(), pos = Math.round(S.f);
-  const key = `${pos}|${dir}|${cap}|${arrived}`;
+  const key = `${pos}|${dir}|${cap}|${st.arrived}`;
   if (key === wantKey) return wanted;
   wantKey = key;
   const ahead = Math.round(cap * 0.7), behind = cap - ahead - 1; // the whole budget, mostly ahead of the finger
@@ -104,6 +127,22 @@ function window_() {
   for (let d = pos - dir, n = 0; n < behind && d >= 0 && d < total; d -= dir) if (files[d]) { out.push(d); n++; }
   return (wanted = out);
 }
+// A phone that takes long to decode (p95 over 30 ms in the first seconds) gets smaller pictures: less to decode, upload and hold.
+let speedChecked = !!scaleParam;
+function checkSpeed() {
+  if (speedChecked || S.decodes.length < 16) return;
+  speedChecked = true;
+  const d = S.decodes.slice(3, 16).sort((a, b) => a - b), p95 = d[Math.floor(d.length * 0.95)];
+  S.scaleAuto = p95;
+  if (p95 > 30) { SCALE = 0.75; S.scale = SCALE; applyScale(); }
+}
+function applyScale() {
+  fw = Math.round(CH[0][side].w * SCALE); fh = Math.round(CH[0][side].h * SCALE);
+  for (const b of bitmaps.values()) b.close?.();
+  bitmaps = new Map(); busy = new Set(); depoch++; // the arrived files stay; pictures in flight are dropped
+  wantKey = ''; S.key = ''; sizeCanvases(true);
+  want(); wake();
+}
 function want() {
   const w = window_(), set = new Set(w);
   for (const [g, b] of bitmaps) if (!set.has(g)) { b.close?.(); bitmaps.delete(g); }
@@ -111,11 +150,11 @@ function want() {
     if (busy.size >= 3) break;
     if (bitmaps.has(g) || busy.has(g)) continue;
     busy.add(g);
-    const ep = epoch, t0 = performance.now();
+    const ep = depoch, t0 = performance.now();
     createImageBitmap(files[g], SCALE < 1 ? { resizeWidth: fw, resizeHeight: fh, resizeQuality: 'medium' } : undefined).then((b) => {
       busy.delete(g);
-      S.scale = SCALE; S.decodes.push(performance.now() - t0); if (S.decodes.length > 400) S.decodes.shift();
-      if (ep !== epoch || !wanted.includes(g)) return b.close();
+      S.scale = SCALE; S.decodes.push(performance.now() - t0); checkSpeed(); if (S.decodes.length > 400) S.decodes.shift();
+      if (ep !== depoch || !wanted.includes(g)) return b.close();
       bitmaps.set(g, b);
       want(); wake();
     }, (e) => { busy.delete(g); S.fails++; S.lastFail = String(e && (e.name || e.message) || e); });
@@ -123,10 +162,26 @@ function want() {
 }
 
 // ---------------------------------------------------------------- drawing
-const reel = $('#reel'), reel2 = $('#reel2'), still = $('#still');
-const ctx = motion ? reel.getContext('2d', { alpha: false }) : null, ctx2 = motion ? reel2.getContext('2d', { alpha: false }) : null;
+const stageEl = $('#stage');
+let reel = $('#reel'), reel2 = $('#reel2'), ctx = null, ctx2 = null, oldPair = null;
+const still = $('#still');
+reel.classList.add('reel'); reel2.classList.add('reel', 'b');
 let idA = -1, idB = -1, opB = '0';
-function sizeCanvases() { reel.width = reel2.width = fw; reel.height = reel2.height = fh; idA = idB = -1; } // set once; never again unless the screen turns
+// The canvases are sized once. When the screen turns (or the decode size changes) a NEW pair is made and the old pair stays on screen, showing the last
+// picture, until the new pair has drawn its first one: a turn never shows a blank.
+function sizeCanvases(fresh) {
+  if (fresh && reel) {
+    if (oldPair) oldPair.forEach((c) => c.remove());
+    oldPair = [reel, reel2];
+    reel = document.createElement('canvas'); reel2 = document.createElement('canvas');
+    reel.className = 'reel'; reel2.className = 'reel b';
+    reel.setAttribute('aria-hidden', 'true'); reel2.setAttribute('aria-hidden', 'true');
+    stageEl.insertBefore(reel, oldPair[0].nextSibling); stageEl.insertBefore(reel2, reel.nextSibling);
+    opB = '0';
+  }
+  reel.width = reel2.width = fw; reel.height = reel2.height = fh; idA = idB = -1;
+  if (motion) { ctx = reel.getContext('2d', { alpha: false }); ctx2 = reel2.getContext('2d', { alpha: false }); }
+}
 sizeCanvases();
 // The two pictures a moment is blended from: the nearest decoded ones before and after it, in the SAME chapter. Never across a cut (the end of one
 // chapter and the start of the next are different shots) and never after a jump to another chapter. ?blend=0 turns the blend off (nearest picture only).
@@ -158,6 +213,8 @@ function draw(f) {
   const o = hi < 0 ? '0' : frac.toFixed(3);
   if (o !== opB) { reel2.style.opacity = opB = o; }
   if (drew) { S.draws++; S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 600) S.drawMs.shift(); }
+  if (oldPair) { oldPair.forEach((c) => c.remove()); oldPair = null; }
+  if (S.turn) { const t = S.turn; S.turn = null; S.turns.push({ from: t.from, to: t.to, before: +t.before.toFixed(1), after: +S.f.toFixed(1), ms: Math.round(performance.now() - t.t0) }); }
   if (!S.firstDraw) { S.firstDraw = performance.now(); doc.classList.add('reel-on'); }
   return true;
 }
@@ -165,7 +222,8 @@ function draw(f) {
 // ---------------------------------------------------------------- the scroll
 let chPx = 1;
 const track = $('#track'), stage = $('#stage');
-function measure() { chPx = (track.offsetHeight - stage.offsetHeight) / CH.length; }
+track.style.height = `calc(var(--ch) * ${TOTAL} + 100vh)`; track.style.height = `calc(var(--ch) * ${TOTAL} + 100lvh)`;
+function measure() { chPx = (track.offsetHeight - stage.offsetHeight) / TOTAL; }
 // Position on the timeline: chapter c plays while G goes c .. c+1, and its last fifth is a rest (the picture holds, its words show).
 const REST = 0.8;
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10); // smootherstep: speed 0 at both ends
@@ -183,7 +241,8 @@ function tick(time) {
   last = time;
   const y = scrollY;
   if (y !== S.scrollY) { S.scrollY = y; S.lastScroll = time; }
-  S.G = clamp(y / chPx, 0, CH.length);
+  S.G = toG(y / chPx);
+  if (innerWidth === width) S.goodG = S.G; // the position on the flight as long as the window width is the one we measured for
   const tg = frameAt(S.G);
   S.target = tg;
   if (snap) { S.f = tg; snap = false; } else {
@@ -204,6 +263,7 @@ function tick(time) {
     if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) { S.f = dir > 0 ? off[c + 1] : end; S.cut = true; }
   }
   if (motion) { want(); const t0 = performance.now(); draw(S.f); S.drawCall = performance.now() - t0; if (S.held.length < 60000) S.held.push(bitmaps.size); }
+  crop();
   ui(time);
   if (debug) debug.frame(time);
   const moving = Math.abs(S.target - S.f) > 0.002 || time - S.lastScroll < 160 || busy.size || (debug && debug.recording());
@@ -212,16 +272,48 @@ function tick(time) {
 function wake() { if (running || !motion) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
 addEventListener('scroll', () => { if (!started && scrollY > 4) { started = true; pump(); } wake(); }, { passive: true });
 addEventListener('touchstart', () => { if (!started) { started = true; pump(); } }, { passive: true });
-// Only a change of width (a turn of the phone) is re-measured: the address bar changes the height, and the picture must not notice.
+// Only a change of width (a turn of the phone) is acted on: the address bar changes the height, and the picture must not notice.
+// A turn keeps the exact frame and the same place on the flight (the page length is in screen heights, so the scroll position is set again),
+// changes the pictures to the other side's, and keeps the old picture on screen until the first new one is drawn. Each turn is logged for the debug report.
 let width = innerWidth;
-addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; measure(); wake(); });
-portrait.addEventListener('change', () => { if ((phone() ? 'p' : 'l') === side) return; side = phone() ? 'p' : 'l'; layout(); plan = orders(); cursor = CH.map(() => [0, 0, 0, 0, 0]); sizeCanvases(); S.key = ''; measure(); pump(); wake(); });
+function onTurn() {
+  const G0 = S.goodG ?? S.G, newSide = phone() ? 'p' : 'l';
+  if (innerWidth === width && newSide === side) return;
+  width = innerWidth;
+  measure();
+  if (newSide !== side) {
+    S.turn = { t0: performance.now(), before: S.f, from: side, to: newSide };
+    side = newSide; layout(); wantKey = ''; S.key = ''; sizeCanvases(true);
+  }
+  scrollTo(0, yOfG(G0));
+  pump(); want(); wake();
+}
+addEventListener('resize', onTurn);
+portrait.addEventListener('change', onTurn);
+
+// ---------------------------------------------------------------- optional crop positions from the 3D side (crop.json: { sideways_y: [one number per frame, master pixels] })
+// A wide screen that is wider than the 16:9 frame (a phone turned sideways, 2.17:1) shows a strip through the middle of the picture; the strip may be
+// moved up or down by this many pixels of the 1920x1920 master (limited by what the 16:9 frame holds: +-97 px for a 2.17:1 strip).
+let cropY = null;
+if (manifest.crop) fetch('crop.json').then((r) => r.json()).then((j) => { cropY = j.sideways_y || null; wake(); }).catch(() => {});
+let cropPos = '';
+function crop() {
+  const wide = side === 'l' && stageEl.clientWidth / stageEl.clientHeight > 16 / 9;
+  let pos = '50% 50%';
+  if (cropY && wide) {
+    const visible = 1920 * stageEl.clientHeight / stageEl.clientWidth, slack = 1080 - visible; // master pixels of the 16:9 frame that the strip does not show
+    const i = clamp(Math.floor(S.f - off[0]), 0, cropY.length - 1), j = Math.min(cropY.length - 1, i + 1), sy = cropY[i] + (cropY[j] - cropY[i]) * (S.f - Math.floor(S.f));
+    pos = `50% ${clamp(50 + (sy / slack) * 100, 0, 100).toFixed(1)}%`;
+  }
+  if (pos !== cropPos) { cropPos = pos; for (const c of stageEl.querySelectorAll('canvas, img')) c.style.objectPosition = pos; }
+}
 
 // ---------------------------------------------------------------- words, progress, chapter strip
 const beats = [...document.querySelectorAll('.beat')];
 const names = ['', 'Drawn first', 'The view', 'Living', 'The whole house'];
 const line = $('#line i'), nameEl = $('#name'), strip = $('#strip');
-beats[4]?.setAttribute('data-tone', 'light');
+beats.forEach((b, i) => b.setAttribute('data-tone', (i === 0 ? manifest.landingTone : CH[i - 1]?.tone) || 'dark')); // 'light' = a bright picture: ink words on a light scrim
+const toneOf = (idx) => (idx === 0 ? manifest.landingTone : CH[idx - 1]?.tone) || 'dark';
 let shownName = '', lastTone = '', current = -1;
 function ui() {
   if (!motion) return;
@@ -243,9 +335,11 @@ function ui() {
     current = idx;
     [...strip.children].forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
   }
+  const at = idx === 0 ? 'landing' : 'flight';
+  if (document.body.dataset.at !== at) document.body.dataset.at = at; // the sideways phone shows the chapter strip on the landing only
   const nm = names[idx] || '';
   if (nm !== shownName) { shownName = nm; nameEl.textContent = nm; }
-  const tone = G >= 3 ? 'dark' : 'light';
+  const tone = toneOf(idx) === 'light' ? 'dark' : 'light'; // the header's ink: dark on a bright picture
   if (tone !== lastTone) { lastTone = tone; document.body.dataset.tone = tone; }
 }
 if (motion) {
@@ -253,7 +347,7 @@ if (motion) {
     const b = document.createElement('button');
     b.type = 'button'; b.style.backgroundImage = `url(thumbs/${i}.webp)`;
     b.setAttribute('aria-label', i === 0 ? 'Landing' : names[i]);
-    b.addEventListener('click', () => { started = true; pump(); snap = true; scrollTo(0, i * chPx); wake(); });
+    b.addEventListener('click', () => { started = true; pump(); snap = true; scrollTo(0, B[i] * chPx); wake(); });
     strip.append(b);
   }
 }
@@ -278,3 +372,11 @@ document.querySelectorAll('[data-plans]').forEach((b) => b.addEventListener('cli
 if (debugOn) { const m = await import('./debug.js'); debug = m.initDebug(S, () => ({ side, bitmaps: bitmaps.size, cap: maxBitmaps(), chPx })); }
 measure();
 if (motion) { pump(); want(); wake(); }
+
+// With the keyboard open the visible area is the visual viewport, not the window: the form is sized to it and the field being typed in is brought into view.
+const vv = window.visualViewport;
+if (vv) {
+  const setVV = () => { doc.style.setProperty('--vvh', `${vv.height}px`); doc.style.setProperty('--vvt', `${vv.offsetTop}px`); };
+  vv.addEventListener('resize', setVV); vv.addEventListener('scroll', setVV); setVV();
+}
+form.addEventListener('focusin', (e) => { setTimeout(() => e.target.scrollIntoView?.({ block: 'center', behavior: 'smooth' }), 250); });
