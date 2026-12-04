@@ -4,7 +4,6 @@
 //  - decoded pictures stay under a memory budget (72 MB on a phone), spent around the position, ahead of the scroll first;
 //  - the picture follows the scroll with an eased follower and blends the two nearest decoded frames, so every refresh shows a new picture and a flick eases;
 //  - text shows at rests only.
-import { GROUND_BODY, VIEW, ROOMS } from './plans.js';
 
 let debug = null;
 const $ = (s, el = document) => el.querySelector(s);
@@ -20,9 +19,12 @@ const manifestEl = document.getElementById('manifest');
 const manifest = manifestEl && manifestEl.textContent.trim().startsWith('{') ? JSON.parse(manifestEl.textContent) : await fetch('manifest.json').then((r) => r.json()); // inline: one round trip fewer
 const CH = manifest.chapters;
 const phone = () => portrait.matches;
+// ?scale=0.75 decodes every picture smaller (less to decode and hold: more pictures held, less work per picture, a little softer): for comparing on the phone
+const SCALE = clamp(Number(new URLSearchParams(location.search).get('scale')) || 1, 0.4, 1);
 const BUDGET = () => (phone() ? 72e6 : 200e6);
 let side = phone() ? 'p' : 'l';
 let off = [], total = 0;      // first global index of each chapter, all frames
+let arrived = 0;
 let files = [];               // global index -> Blob (arrived)
 let bitmaps = new Map();      // global index -> ImageBitmap (decoded)
 let busy = new Set();
@@ -33,8 +35,8 @@ function chapterOf(g) { let c = CH.length - 1; while (off[c] > g) c--; return c;
 function layout() {
   off = []; total = 0;
   for (const c of CH) { off.push(total); total += c[side].n; }
-  fw = CH[0][side].w; fh = CH[0][side].h;
-  files = new Array(total); bitmaps = new Map(); busy = new Set(); epoch++;
+  fw = Math.round(CH[0][side].w * SCALE); fh = Math.round(CH[0][side].h * SCALE);
+  arrived = 0; files = new Array(total); bitmaps = new Map(); busy = new Set(); epoch++;
 }
 layout();
 const maxBitmaps = () => clamp(Math.floor(BUDGET() / (fw * fh * 4)) - 1, 8, 60); // one more is always mid-decode
@@ -81,7 +83,7 @@ function pump() {
     inflight.add(g); fetching++;
     fetch(url(g)).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => {
       if (ep !== epoch) return;
-      S.loaded += b.size; files[g] = b;
+      S.loaded += b.size; files[g] = b; arrived++;
       want(); wake();
     }).catch(() => { if (ep === epoch) cursor[ci][t] = 0; }).finally(() => { if (ep === epoch) inflight.delete(g); fetching--; setTimeout(pump, 0); });
   }
@@ -91,7 +93,7 @@ function pump() {
 let dir = 1, wantKey = '', wanted = [];
 function window_() {
   const cap = maxBitmaps(), pos = Math.round(S.f);
-  const key = `${pos}|${dir}|${cap}|${files.filter(Boolean).length}`;
+  const key = `${pos}|${dir}|${cap}|${arrived}`;
   if (key === wantKey) return wanted;
   wantKey = key;
   const ahead = Math.round(cap * 0.7), behind = cap - ahead - 1; // the whole budget, mostly ahead of the finger
@@ -110,9 +112,9 @@ function want() {
     if (bitmaps.has(g) || busy.has(g)) continue;
     busy.add(g);
     const ep = epoch, t0 = performance.now();
-    createImageBitmap(files[g]).then((b) => {
+    createImageBitmap(files[g], SCALE < 1 ? { resizeWidth: fw, resizeHeight: fh, resizeQuality: 'medium' } : undefined).then((b) => {
       busy.delete(g);
-      S.decodes.push(performance.now() - t0); if (S.decodes.length > 400) S.decodes.shift();
+      S.scale = SCALE; S.decodes.push(performance.now() - t0); if (S.decodes.length > 400) S.decodes.shift();
       if (ep !== epoch || !wanted.includes(g)) return b.close();
       bitmaps.set(g, b);
       want(); wake();
@@ -254,8 +256,6 @@ if (motion) {
     b.addEventListener('click', () => { started = true; pump(); snap = true; scrollTo(0, i * chPx); wake(); });
     strip.append(b);
   }
-  // the drawn plan lies over the landing picture (white lines); the gold line is the way the flight takes
-  $('#b0').insertAdjacentHTML('afterbegin', `<svg class="lp" viewBox="${VIEW.join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${GROUND_BODY}</svg>`);
 }
 
 // ---------------------------------------------------------------- the rooms row and the dialogs

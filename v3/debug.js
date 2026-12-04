@@ -23,7 +23,7 @@ export function initDebug(S, info) {
   const text = () => {
     const mb = (S.loaded / 1e6).toFixed(2);
     const L = window.__landing || {};
-    const head = [`Cedar v3 debug · ${new Date().toISOString()}`, `network (typed by owner): ${netEl.value || 'NOT SET'} · blend: ${blend}`,
+    const head = [`Cedar v3 debug · ${new Date().toISOString()}`, `network (typed by owner): ${netEl.value || 'NOT SET'} · blend: ${blend} · decode scale: ${S.scale || 1}`,
       `LANDING PICTURE: decoded and ready ${L.decoded ? L.decoded.toFixed(0) : 'n/a'} ms · first paint ${L.paint ? L.paint.toFixed(0) : 'n/a'} ms (both from the start of the page load)`, `screen ${innerWidth}x${innerHeight} dpr ${devicePixelRatio} · ${navigator.userAgent}`,
       `loaded ${mb} MB so far · first flight frame drawn on the canvas ${S.firstDraw ? S.firstDraw.toFixed(0) : 'n/a'} ms after page start`,
       `decode time per picture: median ${q(S.decodes, .5).toFixed(1)} ms, p95 ${q(S.decodes, .95).toFixed(1)} ms, max ${Math.max(0, ...S.decodes).toFixed(1)} ms (${S.decodes.length} pictures)`,

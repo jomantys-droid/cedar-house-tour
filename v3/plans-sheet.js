@@ -9,11 +9,13 @@ export function openPlans(showPhoto) {
   const apply = () => { svgEl().style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; };
   const render = () => {
     const rooms = ROOMS[floor].map((r) => {
-      const [x, y, w, h] = r.box;
-      return `<g><rect class="room" tabindex="0" role="button" aria-label="${r.name}: show the room" data-room="${r.id}" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="rlabel" x="${x + w / 2}" y="${y + h / 2}">${r.name}</text><text class="rlabel" style="font-size:.36px;opacity:.6" x="${x + w / 2}" y="${y + h / 2 + .55}">– m²</text></g>`;
+      const [x, y, w, h] = r.box, [ax, ay] = r.at;
+      return `<g><rect class="room" tabindex="0" role="button" aria-label="${r.name}: show the room" data-room="${r.id}" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="rlabel" x="${ax}" y="${ay}">${r.name}</text><text class="rlabel area" x="${ax}" y="${ay + 0.62}">– m²</text></g>`;
     }).join('');
     const base = floor === 'ground' ? GROUND_BODY : `<g opacity=".14">${GROUND_BODY}</g>`;
-    sheet.innerHTML = `<svg viewBox="${VIEW.join(' ')}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${floor} floor plan">${base}${rooms}</svg>`;
+    // north arrow and a 5 m scale bar (stand-in: north is up, the terrace to the south)
+    const furniture = `<g class="furn"><path d="M7.7 6.8 L8.1 5.8 L8.5 6.8 L8.1 6.5 Z" fill="#111"/><text x="8.1" y="5.65" class="rlabel" style="font-size:.5px">N</text><path d="M-8.6 6.1 H-3.6 M-8.6 5.8 V6.4 M-6.1 5.9 V6.3 M-3.6 5.8 V6.4" stroke="#111" stroke-width=".07" fill="none"/><text x="-8.6" y="6.9" class="rlabel" style="font-size:.42px;text-anchor:start">0</text><text x="-3.6" y="6.9" class="rlabel" style="font-size:.42px">5 m</text></g>`;
+    sheet.innerHTML = `<svg viewBox="${VIEW.join(' ')}" preserveAspectRatio="xMidYMin meet" role="group" aria-label="${floor} floor plan">${base}${rooms}${furniture}</svg>`;
     s = 1; tx = ty = 0; apply();
     document.querySelectorAll('[data-floor]').forEach((b) => b.setAttribute('aria-selected', b.dataset.floor === floor));
   };
@@ -52,4 +54,5 @@ export function openPlans(showPhoto) {
   sheet.onwheel = (e) => { e.preventDefault(); const [x, y] = pos(e); zoomAt(x, y, e.deltaY < 0 ? 1.15 : 1 / 1.15); };
   render();
   if (!dlg.open) dlg.showModal();
+  document.activeElement?.blur?.(); // the first button must not start with a focus ring: one style for the active tab
 }
