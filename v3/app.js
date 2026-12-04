@@ -16,7 +16,8 @@ const debugOn = new URLSearchParams(location.search).has('debug');
 const portrait = matchMedia('(orientation: portrait)');
 
 // ---------------------------------------------------------------- the manifest and the frames
-const manifest = await fetch('manifest.json').then((r) => r.json());
+const manifestEl = document.getElementById('manifest');
+const manifest = manifestEl && manifestEl.textContent.trim().startsWith('{') ? JSON.parse(manifestEl.textContent) : await fetch('manifest.json').then((r) => r.json()); // inline: one round trip fewer
 const CH = manifest.chapters;
 const phone = () => portrait.matches;
 const BUDGET = () => (phone() ? 72e6 : 200e6);
@@ -39,7 +40,7 @@ layout();
 const maxBitmaps = () => clamp(Math.floor(BUDGET() / (fw * fh * 4)) - 1, 8, 60); // one more is always mid-decode
 
 // ---------------------------------------------------------------- state shared with the debug overlay
-const S = { f: 0, target: 0, G: 0, drawn: 0, key: '', draws: 0, loaded: 0, firstStill: 0, firstDraw: 0, decodes: [], stale: 0, lastScroll: 0, scrollY: 0 };
+const S = { f: 0, target: 0, G: 0, drawn: 0, key: '', draws: 0, loaded: 0, firstStill: 0, firstDraw: 0, decodes: [], fails: 0, lastFail: '', held: [], drawMs: [], stale: 0, lastScroll: 0, scrollY: 0 };
 window.__flight = S;
 
 // ---------------------------------------------------------------- delivery: what to download next
@@ -93,7 +94,7 @@ function window_() {
   const key = `${pos}|${dir}|${cap}|${files.filter(Boolean).length}`;
   if (key === wantKey) return wanted;
   wantKey = key;
-  const ahead = Math.round(cap * 0.62), behind = cap - ahead - 1;
+  const ahead = Math.round(cap * 0.7), behind = cap - ahead - 1; // the whole budget, mostly ahead of the finger
   const out = [];
   if (files[pos]) out.push(pos);
   // walk outwards counting only frames that have arrived: a sparse set still sees far
@@ -115,14 +116,16 @@ function want() {
       if (ep !== epoch || !wanted.includes(g)) return b.close();
       bitmaps.set(g, b);
       want(); wake();
-    }, () => busy.delete(g));
+    }, (e) => { busy.delete(g); S.fails++; S.lastFail = String(e && (e.name || e.message) || e); });
   }
 }
 
 // ---------------------------------------------------------------- drawing
-const reel = $('#reel'), still = $('#still');
-const ctx = motion ? reel.getContext('2d', { alpha: false }) : null;
-reel.width = fw; reel.height = fh; // set once; never again unless the screen turns
+const reel = $('#reel'), reel2 = $('#reel2'), still = $('#still');
+const ctx = motion ? reel.getContext('2d', { alpha: false }) : null, ctx2 = motion ? reel2.getContext('2d', { alpha: false }) : null;
+let idA = -1, idB = -1, opB = '0';
+function sizeCanvases() { reel.width = reel2.width = fw; reel.height = reel2.height = fh; idA = idB = -1; } // set once; never again unless the screen turns
+sizeCanvases();
 // The two pictures a moment is blended from: the nearest decoded ones before and after it, in the SAME chapter. Never across a cut (the end of one
 // chapter and the start of the next are different shots) and never after a jump to another chapter. ?blend=0 turns the blend off (nearest picture only).
 const blendOn = new URLSearchParams(location.search).get('blend') !== '0';
@@ -133,20 +136,26 @@ function nearest(f) {
   for (let d = (f === fl ? 0 : 1); d <= 14 && hi < 0; d++) if (fl + d <= end && bitmaps.has(fl + d)) hi = fl + d;
   return [lo, hi];
 }
+// The lower picture is drawn on canvas 1, the upper on canvas 2, and the blend is canvas 2's opacity: the compositor mixes them, so a refresh that
+// stays between the same two pictures costs the page one style change, not two full-size drawings. A drawing happens only when a picture changes.
 function draw(f) {
   let [lo, hi] = nearest(f);
   if (lo < 0 && hi < 0) { S.stale++; return false; }
   if (lo < 0) lo = hi;
   if (hi < 0 || hi === lo) hi = -1;
-  let frac = hi < 0 ? 0 : Math.round(clamp((f - lo) / (hi - lo)) * 64) / 64;
+  let frac = hi < 0 ? 0 : Math.round(clamp((f - lo) / (hi - lo)) * 128) / 128;
   if (!blendOn && hi >= 0) { if (frac >= 0.5) lo = hi; hi = -1; frac = 0; }
   const key = `${lo}:${hi}:${frac}`;
   S.drawn = hi < 0 ? lo : lo + frac * (hi - lo);
   if (key === S.key) return true;
   S.key = key;
-  ctx.globalAlpha = 1; ctx.drawImage(bitmaps.get(lo), 0, 0);
-  if (frac > 0) { ctx.globalAlpha = frac; ctx.drawImage(bitmaps.get(hi), 0, 0); ctx.globalAlpha = 1; }
-  S.draws++;
+  const t0 = performance.now();
+  let drew = false;
+  if (idA !== lo) { ctx.drawImage(bitmaps.get(lo), 0, 0); idA = lo; drew = true; }
+  if (hi >= 0 && idB !== hi) { ctx2.drawImage(bitmaps.get(hi), 0, 0); idB = hi; drew = true; }
+  const o = hi < 0 ? '0' : frac.toFixed(3);
+  if (o !== opB) { reel2.style.opacity = opB = o; }
+  if (drew) { S.draws++; S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 600) S.drawMs.shift(); }
   if (!S.firstDraw) { S.firstDraw = performance.now(); doc.classList.add('reel-on'); }
   return true;
 }
@@ -190,9 +199,9 @@ function tick(time) {
     S.f = Math.abs(aim - S.f) < 0.002 ? aim : S.f + step;
     // The end of one chapter and the start of the next are a cut, not a blend: the follower crosses the gap in one step instead of creeping over it.
     const fl = Math.floor(S.f), c = chapterOf(clamp(fl, 0, total - 1)), end = off[c] + CH[c][side].n - 1;
-    if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) S.f = dir > 0 ? off[c + 1] : end;
+    if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) { S.f = dir > 0 ? off[c + 1] : end; S.cut = true; }
   }
-  if (motion) { want(); draw(S.f); }
+  if (motion) { want(); const t0 = performance.now(); draw(S.f); S.drawCall = performance.now() - t0; if (S.held.length < 60000) S.held.push(bitmaps.size); }
   ui(time);
   if (debug) debug.frame(time);
   const moving = Math.abs(S.target - S.f) > 0.002 || time - S.lastScroll < 160 || busy.size || (debug && debug.recording());
@@ -204,7 +213,7 @@ addEventListener('touchstart', () => { if (!started) { started = true; pump(); }
 // Only a change of width (a turn of the phone) is re-measured: the address bar changes the height, and the picture must not notice.
 let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; measure(); wake(); });
-portrait.addEventListener('change', () => { if ((phone() ? 'p' : 'l') === side) return; side = phone() ? 'p' : 'l'; layout(); plan = orders(); cursor = CH.map(() => [0, 0, 0, 0, 0]); reel.width = fw; reel.height = fh; S.key = ''; measure(); pump(); wake(); });
+portrait.addEventListener('change', () => { if ((phone() ? 'p' : 'l') === side) return; side = phone() ? 'p' : 'l'; layout(); plan = orders(); cursor = CH.map(() => [0, 0, 0, 0, 0]); sizeCanvases(); S.key = ''; measure(); pump(); wake(); });
 
 // ---------------------------------------------------------------- words, progress, chapter strip
 const beats = [...document.querySelectorAll('.beat')];
@@ -220,11 +229,13 @@ function ui() {
     if (i === 0) o = 1 - smooth(0.004, 0.05, G);
     else { const c = i - 1; o = smooth(c + 0.8, c + 0.9, G) * (i < CH.length ? 1 - smooth(c + 1.0, c + 1.015, G) : 1); }
     o *= still_;
-    b.style.opacity = o.toFixed(3);
+    const os = o.toFixed(2);
+    if (b._o !== os) { b._o = os; b.style.opacity = os; }
     const on = o > 0.01;
     if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
   });
-  line.style.transform = `scaleX(${(G / CH.length).toFixed(4)})`;
+  const lt = `scaleX(${(G / CH.length).toFixed(4)})`;
+  if (lt !== line._t) { line._t = lt; line.style.transform = lt; }
   const idx = G < 0.04 ? 0 : clamp(Math.ceil(G - 0.0001), 1, CH.length);
   if (idx !== current) {
     current = idx;
@@ -261,13 +272,9 @@ document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('cli
 const bookDlg = $('#book'), form = $('#book-form');
 document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('click', () => { $('.thanks', form).hidden = true; bookDlg.showModal(); }));
 form.addEventListener('submit', (e) => { if (e.submitter?.value === 'send') { e.preventDefault(); $('.thanks', form).hidden = false; form.reset(); } });
-const { openPlans } = await import('./plans-sheet.js').catch(() => ({}));
-document.querySelectorAll('[data-plans]').forEach((b) => b.addEventListener('click', () => openPlans?.(showPhoto)));
-if (!openPlans) document.querySelectorAll('[data-plans]').forEach((b) => (b.hidden = true));
+document.querySelectorAll('[data-plans]').forEach((b) => b.addEventListener('click', async () => { const m = await import('./plans-sheet.js'); m.openPlans(showPhoto); }));
 
 // ---------------------------------------------------------------- start
 if (debugOn) { const m = await import('./debug.js'); debug = m.initDebug(S, () => ({ side, bitmaps: bitmaps.size, cap: maxBitmaps(), chPx })); }
 measure();
-still.addEventListener('load', () => (S.firstStill = performance.now()), { once: true });
-if (still.complete) S.firstStill = S.firstStill || performance.now();
 if (motion) { pump(); want(); wake(); }
