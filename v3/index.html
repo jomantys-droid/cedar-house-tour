@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cedar House: a flight through the house</title>
+<meta name="description" content="A demo property, flown through in one scroll: from the drawn plan to the house, the view, the living room and the whole house. Computer renderings, not photographs.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14161a">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'js';</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">The Cedar House</a>
+  <button class="book" type="button" data-book>Book a viewing</button>
+</header>
+
+<!-- The picture: one fixed layer sized to the large viewport, so Safari's address bar never resizes it. -->
+<div id="stage" aria-hidden="true">
+  <img id="still" alt="" src="landing-p.webp" fetchpriority="high" decoding="async">
+  <canvas id="reel"></canvas>
+  <div class="scrim"></div>
+</div>
+
+<main id="top">
+  <!-- Words: each block is shown at its rest only. Without script they are plain sections, one after the other. -->
+  <section class="beat" id="b0" data-chapter="0" aria-labelledby="h0">
+    <div class="words top">
+      <p class="eyebrow">Demo property</p>
+      <h1 id="h0">One plan.<br>An entire home.</h1>
+      <hr>
+      <p class="facts">Two floors · terrace · pool. <span>Figures from the model follow.</span></p>
+      <button class="ghost" type="button" data-plans>Floor plans</button>
+    </div>
+    <img class="plain" src="landing-p.webp" alt="The Cedar House seen from above, standing on its drawn plan." loading="lazy">
+  </section>
+  <section class="beat" id="b1" data-chapter="1" aria-labelledby="h1">
+    <div class="words top">
+      <p class="eyebrow">01 · The plan becomes a house</p>
+      <h2 id="h1">Drawn first.</h2>
+      <hr><p>Every wall begins as a line on the plan.</p>
+    </div>
+    <img class="plain" src="c1/p/119.webp" alt="The street front of the house in the evening." loading="lazy">
+  </section>
+  <section class="beat" id="b2" data-chapter="2" aria-labelledby="h2">
+    <div class="words top">
+      <p class="eyebrow">02 · The view</p>
+      <h2 id="h2">The view,<br>kept for evening.</h2>
+      <hr><p>The terrace, the pool and the open sea beyond.</p>
+    </div>
+    <img class="plain" src="c2/p/119.webp" alt="The terrace and pool seen from the water side at dusk." loading="lazy">
+  </section>
+  <section class="beat" id="b3" data-chapter="3" aria-labelledby="h3">
+    <div class="words top">
+      <p class="eyebrow">03 · Living</p>
+      <h2 id="h3">Built around<br>the fire.</h2>
+      <hr><p>A stone wall, a linear fire and a low, soft sofa.</p>
+    </div>
+    <img class="plain" src="c3/p/119.webp" alt="The living room: a pale sofa facing a stone wall with a long fire." loading="lazy">
+  </section>
+  <section class="beat" id="b4" data-chapter="4" aria-labelledby="h4">
+    <div class="words top final">
+      <p class="eyebrow">04 · The whole house</p>
+      <h2 id="h4">Room for all of it.</h2>
+      <hr>
+      <dl class="specs">
+        <div><dt>Floors</dt><dd>2</dd></div>
+        <div><dt>Outdoors</dt><dd>Terrace and pool</dd></div>
+        <div><dt>Area, rooms, plot</dt><dd>From the model (to follow)</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="solid" type="button" data-book>Book a viewing</button>
+        <a class="ghost" href="cedar-house-plans.pdf" download>Floor plans (PDF)</a>
+      </div>
+    </div>
+    <img class="plain" src="c4/p/000.webp" alt="The whole house with its roof lifted, every room visible." loading="lazy">
+  </section>
+  <div id="track" aria-hidden="true"></div>
+
+  <section id="rooms" aria-labelledby="hr">
+    <h2 id="hr">The rooms</h2>
+    <p class="note">Swipe. Each picture is a rendering of the model.</p>
+    <ul class="row" id="row"></ul>
+    <p class="fine">Demo property. The house, its setting and the views are computer renderings.</p>
+  </section>
+</main>
+
+<nav id="strip" aria-label="Chapters"></nav>
+<div id="line" aria-hidden="true"><i></i></div>
+<p id="name" aria-hidden="true"></p>
+
+<dialog id="plans" aria-label="Floor plans">
+  <div class="sheet-head">
+    <div role="tablist" aria-label="Floor"><button role="tab" data-floor="ground" aria-selected="true">Ground</button><button role="tab" data-floor="first" aria-selected="false">First</button></div>
+    <button class="ghost" type="button" data-close>Close</button>
+  </div>
+  <div class="sheet-view" id="sheet"></div>
+  <p class="sheet-note" id="sheet-note">Pinch to zoom. Tap a room to see it. Stand-in drawing: the measured plans replace it.</p>
+</dialog>
+
+<dialog id="photo" aria-label="Room">
+  <img alt="" id="photo-img"><p id="photo-name"></p>
+  <button class="ghost" type="button" data-close>Close</button>
+</dialog>
+
+<dialog id="book" aria-label="Book a viewing">
+  <form method="dialog" id="book-form">
+    <h2>Book a viewing</h2>
+    <p class="note">Demo form: nothing is sent anywhere.</p>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone or e-mail<input name="contact" autocomplete="email" required></label>
+    <label>Preferred time<input name="when" placeholder="e.g. Saturday morning"></label>
+    <div class="actions"><button class="solid" value="send">Send request</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+    <p class="thanks" hidden>Thank you. In the live version this would reach the agent.</p>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

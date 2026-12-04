@@ -1,0 +1,71 @@
+// ?debug=1: measures the scroll on the device and exports plain text. Pick a run name, press Start, scroll, press Stop. Three runs make a report.
+// Counts: refreshes while scrolling, refreshes where the picture should have moved but no new picture was drawn, the biggest jump (in pictures)
+// per refresh, how many times the picture changed size or position, how long a picture takes to decode, what was loaded and when the first picture came.
+export function initDebug(S, info) {
+  const box = document.createElement('div');
+  box.id = 'dbg';
+  box.style.cssText = 'position:fixed;z-index:99;left:6px;right:6px;bottom:6px;max-height:46vh;overflow:auto;background:rgba(0,0,0,.82);color:#cfe;font:11px/1.35 ui-monospace,Menlo,monospace;padding:6px;border-radius:4px;touch-action:pan-y';
+  box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <select id="dbg-name" style="font-size:13px;padding:6px;background:#234;color:#fff"><option>slow scroll</option><option>normal scroll</option><option>fast flick</option><option>address bar</option></select>
+    <button id="dbg-go" style="font-size:13px;padding:6px 10px;background:#234;color:#fff;border:1px solid #6a8">Start</button>
+    <button id="dbg-copy" style="font-size:13px;padding:6px 10px;background:#234;color:#fff;border:1px solid #6a8">Copy report</button>
+    <button id="dbg-share" style="font-size:13px;padding:6px 10px;background:#234;color:#fff;border:1px solid #6a8">Share</button>
+    <button id="dbg-hide" style="font-size:13px;padding:6px 10px;background:#234;color:#fff;border:1px solid #6a8">Hide</button></div><pre id="dbg-out" style="white-space:pre-wrap;margin:6px 0 0;user-select:text;-webkit-user-select:text"></pre>`;
+  document.body.append(box);
+  const out = box.querySelector('#dbg-out');
+  const runs = [];
+  let run = null, prev = null, lastBox = null, barH = innerHeight, rect0 = null;
+  const reel = document.querySelector('#reel');
+  const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * f))] : 0; };
+  const text = () => {
+    const mb = (S.loaded / 1e6).toFixed(2);
+    const head = [`Cedar v3 debug · ${new Date().toISOString()}`, `screen ${innerWidth}x${innerHeight} dpr ${devicePixelRatio} · ${navigator.userAgent}`,
+      `loaded ${mb} MB so far · first picture (landing still) ${S.firstStill ? S.firstStill.toFixed(0) : 'n/a'} ms · first drawn frame ${S.firstDraw ? S.firstDraw.toFixed(0) : 'n/a'} ms after page start`,
+      `decode time per picture: median ${q(S.decodes, .5).toFixed(1)} ms, p95 ${q(S.decodes, .95).toFixed(1)} ms, max ${Math.max(0, ...S.decodes).toFixed(1)} ms (${S.decodes.length} pictures)`,
+      `decoded pictures held ${JSON.stringify(info())}`];
+    const body = runs.concat(run ? [run] : []).map((r) => [
+      `-- ${r.name}: ${(r.ms / 1000).toFixed(1)} s`,
+      `refreshes while scrolling: ${r.refreshes}; picture should have moved but no new picture drawn: ${r.noNew} (${r.refreshes ? (100 * r.noNew / r.refreshes).toFixed(1) : 0}%)`,
+      `new picture on ${r.moving ? (100 * (r.moving - r.noNew) / r.moving).toFixed(1) : 100}% of ${r.moving} refreshes that should move`,
+      `biggest jump per refresh: ${r.maxJump.toFixed(2)} pictures (that refresh took ${r.maxAt.toFixed(0)} ms); biggest per 16.7 ms: ${r.maxNorm.toFixed(2)}; median ${q(r.jumps, .5).toFixed(2)}; p95 ${q(r.jumps, .95).toFixed(2)}`,
+      `picture size/position changes: ${r.sizeChanges}; window height changes seen: ${r.barChanges}; refreshes over 25 ms: ${r.slow}`,
+      `from ${r.loadedFrom.toFixed(2)} to ${(S.loaded / 1e6).toFixed(2)} MB loaded`].join('\n'));
+    return `${head.join('\n')}\n${body.join('\n')}`;
+  };
+  const show = () => { out.textContent = text(); };
+  const go = box.querySelector('#dbg-go');
+  go.onclick = () => {
+    if (run) { run.ms = performance.now() - run.t0; runs.push(run); run = null; go.textContent = 'Start'; show(); return; }
+    run = { name: box.querySelector('#dbg-name').value, t0: performance.now(), refreshes: 0, moving: 0, noNew: 0, maxJump: 0, maxAt: 0, maxNorm: 0, jumps: [], sizeChanges: 0, barChanges: 0, slow: 0, loadedFrom: S.loaded / 1e6, ms: 0 };
+    prev = null; rect0 = null; go.textContent = 'Stop'; window.dispatchEvent(new Event('scroll'));
+  };
+  box.querySelector('#dbg-copy').onclick = async () => { show(); try { await navigator.clipboard.writeText(text()); } catch { const r = document.createRange(); r.selectNodeContents(out); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+  box.querySelector('#dbg-share').onclick = () => { show(); navigator.share?.({ title: 'Cedar v3 debug', text: text() }).catch(() => {}); };
+  box.querySelector('#dbg-hide').onclick = () => { box.style.display = 'none'; };
+  show();
+  setInterval(() => { if (!run) show(); }, 1500);
+  return {
+    recording: () => !!run,
+    frame(time) {
+      if (!run) return;
+      const scrolling = time - S.lastScroll < 160;
+      const r = reel.getBoundingClientRect(), b = `${r.left}|${r.top}|${r.width}|${r.height}`;
+      if (rect0 && b !== rect0) run.sizeChanges++;
+      rect0 = b;
+      if (innerHeight !== barH) { run.barChanges++; barH = innerHeight; }
+      if (prev) {
+        const dt = time - prev.time;
+        if (dt > 25) run.slow++;
+        if (scrolling || Math.abs(S.target - prev.f) > 0.02) {
+          run.refreshes++;
+          const jump = Math.abs(S.drawn - prev.drawn);
+          // the picture should move when the target is away from where it was drawn, or the scroll moved and we are not at a rest
+          const shouldMove = Math.abs(S.target - prev.drawn) > 0.05;
+          if (shouldMove) { run.moving++; if (jump < 1e-6) run.noNew++; }
+          run.jumps.push(jump); if (jump > run.maxJump) { run.maxJump = jump; run.maxAt = dt; } run.maxNorm = Math.max(run.maxNorm, jump * 16.7 / Math.max(dt, 8));
+        }
+      }
+      prev = { time, f: S.f, drawn: S.drawn };
+    },
+  };
+}
