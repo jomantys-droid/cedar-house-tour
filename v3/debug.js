@@ -17,9 +17,13 @@ export function initDebug(S, info) {
   const netEl = box.querySelector('#dbg-net'); netEl.value = sessionStorage.getItem('dbg-net') || ''; netEl.onchange = () => { sessionStorage.setItem('dbg-net', netEl.value); show(); };
   const blend = new URLSearchParams(location.search).get('blend') === '0' ? 'OFF (nearest picture only)' : 'on';
   const runs = [];
+  let cum = null; // cumulative camera path per frame (metres, degrees) from B1's camera data, if the build has it
+  fetch('steps.json').then((r) => (r.ok ? r.json() : null)).then((j) => { cum = j; }).catch(() => {});
+  const at = (arr, g) => { const i = Math.max(0, Math.min(arr.length - 1, Math.floor(g))), j = Math.min(arr.length - 1, i + 1); return arr[i] + (arr[j] - arr[i]) * (g - i); };
   let run = null, prev = null, lastBox = null, barH = innerHeight, rect0 = null;
   const reelEl = () => document.querySelector('.reel');
   const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * f))] : 0; };
+  const run_cam = (r) => (r.stepM.length ? `CAMERA STEP per refresh (B1's path): median ${q(r.stepM, .5).toFixed(3)} m / ${q(r.stepD, .5).toFixed(2)} deg, p95 ${q(r.stepM, .95).toFixed(3)} m / ${q(r.stepD, .95).toFixed(2)} deg, biggest ${Math.max(...r.stepM).toFixed(3)} m / ${Math.max(...r.stepD).toFixed(2)} deg (x60 = m/s: median ${(q(r.stepM, .5) * 60).toFixed(1)}, p95 ${(q(r.stepM, .95) * 60).toFixed(1)}; the film peaks at 4.4 m/s outside, 0.8 indoors, and turns at most 12 deg/s = 0.2 deg per refresh)` : 'camera step: no steps.json in this build');
   const text = () => {
     const mb = (S.loaded / 1e6).toFixed(2);
     const L = window.__landing || {};
@@ -34,6 +38,7 @@ export function initDebug(S, info) {
       `refreshes while scrolling: ${r.refreshes}; picture should have moved but no new picture drawn: ${r.noNew} (${r.refreshes ? (100 * r.noNew / r.refreshes).toFixed(1) : 0}%)`,
       `new picture on ${r.moving ? (100 * (r.moving - r.noNew) / r.moving).toFixed(1) : 100}% of ${r.moving} refreshes that should move`,
       `biggest jump per refresh: ${r.maxJump.toFixed(2)} pictures (that refresh took ${r.maxAt.toFixed(0)} ms); biggest per 16.7 ms: ${r.maxNorm.toFixed(2)}; median ${q(r.jumps, .5).toFixed(2)}; p95 ${q(r.jumps, .95).toFixed(2)}`,
+      run_cam(r),
       `picture size/position changes: ${r.sizeChanges}; window height changes seen: ${r.barChanges}; refreshes over 25 ms: ${r.slow}`,
       `late refreshes (>25 ms): ${r.slow} = ${r.refreshes ? (100 * r.slow / r.refreshes).toFixed(1) : 0}% of ${r.refreshes}; drawing time per changed picture: median ${q(r.dm, .5).toFixed(1)} ms, p95 ${q(r.dm, .95).toFixed(1)}, max ${Math.max(0, ...r.dm).toFixed(1)} ms (${r.dm.length} drawings)`,
       `decoded pictures held during the run: min ${Math.min(...(r.hd.length ? r.hd : [0]))}, median ${q(r.hd, .5)}, of ${info().cap}; decode median ${q(r.dc, .5).toFixed(1)} ms, p95 ${q(r.dc, .95).toFixed(1)}, max ${Math.max(0, ...r.dc).toFixed(1)} ms`,
@@ -44,7 +49,7 @@ export function initDebug(S, info) {
   const go = box.querySelector('#dbg-go');
   go.onclick = () => {
     if (run) { run.ms = performance.now() - run.t0; run.dm = S.drawMs.slice(-Math.min(600, S.drawMs.length)); run.dc = S.decodes.slice(run.dc0 < S.decodes.length ? run.dc0 : 0); run.hd = S.held.slice(run.h0); runs.push(run); run = null; go.textContent = 'Start'; show(); return; }
-    run = { dm0: S.drawMs.length, dc0: S.decodes.length, h0: S.held.length, dm: [], dc: [], hd: [], name: box.querySelector('#dbg-name').value, t0: performance.now(), refreshes: 0, moving: 0, noNew: 0, maxJump: 0, maxAt: 0, maxNorm: 0, jumps: [], sizeChanges: 0, barChanges: 0, slow: 0, loadedFrom: S.loaded / 1e6, ms: 0 };
+    run = { dm0: S.drawMs.length, dc0: S.decodes.length, h0: S.held.length, dm: [], dc: [], hd: [], name: box.querySelector('#dbg-name').value, t0: performance.now(), refreshes: 0, moving: 0, noNew: 0, stepM: [], stepD: [], maxJump: 0, maxAt: 0, maxNorm: 0, jumps: [], sizeChanges: 0, barChanges: 0, slow: 0, loadedFrom: S.loaded / 1e6, ms: 0 };
     prev = null; rect0 = null; go.textContent = 'Stop'; window.dispatchEvent(new Event('scroll'));
   };
   box.querySelector('#dbg-copy').onclick = async () => { show(); try { await navigator.clipboard.writeText(text()); } catch { const r = document.createRange(); r.selectNodeContents(out); getSelection().removeAllRanges(); getSelection().addRange(r); } };
@@ -68,6 +73,7 @@ export function initDebug(S, info) {
           // the picture should move when the target is away from where it was drawn, or the scroll moved and we are not at a rest
           const shouldMove = Math.abs(S.target - prev.drawn) > 0.05;
           if (shouldMove) { run.moving++; if (jump < 1e-6) run.noNew++; }
+          if (cum && !S.cut) { run.stepM.push(Math.abs(at(cum.m, S.drawn) - at(cum.m, prev.drawn))); run.stepD.push(Math.abs(at(cum.d, S.drawn) - at(cum.d, prev.drawn))); }
           run.jumps.push(jump); if (jump > run.maxJump) { run.maxJump = jump; run.maxAt = dt; } run.maxNorm = Math.max(run.maxNorm, jump * 16.7 / Math.max(dt, 8));
         }
       }

@@ -222,6 +222,9 @@ function draw(f) {
 // ---------------------------------------------------------------- the scroll
 let chPx = 1;
 const track = $('#track'), stage = $('#stage');
+// ?ch=N: screens of scroll per chapter (default 3.8). More screens = a gentler picture speed (one swipe plays fewer frames).
+const chParam = Number(new URLSearchParams(location.search).get('ch'));
+if (chParam >= 1 && chParam <= 30) doc.style.setProperty('--ch', `${chParam * 100}${CSS.supports('height', '100lvh') ? 'lvh' : 'vh'}`);
 track.style.height = `calc(var(--ch) * ${TOTAL} + 100vh)`; track.style.height = `calc(var(--ch) * ${TOTAL} + 100lvh)`;
 function measure() { chPx = (track.offsetHeight - stage.offsetHeight) / TOTAL; }
 // Position on the timeline: chapter c plays while G goes c .. c+1, and its last fifth is a rest (the picture holds, its words show).
