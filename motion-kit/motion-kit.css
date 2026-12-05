@@ -1,0 +1,77 @@
+/* motion-kit.css: Framer-style motion in plain CSS. No build, no library. MIT-style: copy freely. Last checked 2026-12-05.
+   Rule: animate only transform + opacity (compositor). Every effect is off under prefers-reduced-motion. */
+:root {
+  /* easing tokens (cubic-bezier values are the standard Penner set; check at cubic-bezier.com) */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);       /* reveals, entrances (easeOutQuint-like) */
+  --ease-out-expo: cubic-bezier(.19, 1, .22, 1);
+  --ease-in-out: cubic-bezier(.645, .045, .355, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);   /* one overshoot: release of a press, toggles */
+  /* springs baked into linear() with MK.springLinear() (motion-kit.js). --spring = stiffness 170 / damping 26 (react-spring 'default', settles in 720 ms, no overshoot); --spring-bouncy = 180 / 12 ('wobbly', settles in 1140 ms, overshoots) */
+  --spring: linear(0, 0.0336, 0.1119, 0.2108, 0.3153, 0.4165, 0.5098, 0.5927, 0.6647, 0.7261, 0.7777, 0.8207, 0.856, 0.8849, 0.9083, 0.9272, 0.9424, 0.9546, 0.9642, 0.9719, 0.978, 0.9828, 0.9866, 0.9895, 0.9919, 0.9937, 0.9951, 0.9962, 0.9971, 0.9977, 0.9982, 0.9986, 0.999, 1);
+  --spring-bouncy: linear(0, 0.0924, 0.3102, 0.5732, 0.8207, 1.0152, 1.141, 1.1998, 1.2041, 1.1717, 1.1207, 1.0661, 1.0186, 0.984, 0.9639, 0.9569, 0.9597, 0.9685, 0.9798, 0.9907, 0.9995, 1.0054, 1.0084, 1.0089, 1.0077, 1.0056, 1.0032, 1.0011, 0.9995, 0.9985, 0.9982, 0.9982, 0.9986, 1);
+  --dur-ui: .2s; --dur-reveal: .8s; --dur-press: .08s;
+  --reveal-distance: 24px;
+}
+
+/* ---- 1. hover / press (Default -> Hover -> Pressed, like Framer variants) ---- */
+.mk-press {
+  transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out), background-color var(--dur-ui);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+@media (hover: hover) {  /* touch fakes hover and leaves it "stuck": mouse only */
+  .mk-press:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 20px rgb(0 0 0 / .18); }
+}
+.mk-press:active, .mk-press.is-pressed { transform: scale(.96); transition-duration: var(--dur-press); }
+.mk-press:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mk-press.spring { transition-timing-function: var(--spring-bouncy); transition-duration: .7s; } /* springy release */
+
+/* ---- 2. scroll reveal (JS adds .in; without JS nothing is hidden: .mk-js is set by motion-kit.js) ---- */
+.mk-js .mk-reveal { opacity: 0; transform: translateY(var(--reveal-distance));
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+.mk-js .mk-reveal[data-mk="left"]  { transform: translateX(calc(var(--reveal-distance) * -1)); }
+.mk-js .mk-reveal[data-mk="right"] { transform: translateX(var(--reveal-distance)); }
+.mk-js .mk-reveal[data-mk="scale"] { transform: scale(.94); }
+.mk-js .mk-reveal[data-mk="fade"]  { transform: none; }
+.mk-js .mk-reveal.in { opacity: 1; transform: none; }
+
+/* ---- 3. parallax, CSS only (scroll-driven; JS fallback in motion-kit.js for older browsers) ---- */
+.mk-parallax { position: relative; overflow: hidden; view-timeline: --mk-par; } /* the WRAPPER owns the timeline: the layer's own view() would track the wrapper (overflow:hidden is a scroll container) and never move */
+.mk-parallax > .mk-layer { position: absolute; inset: -15% 0; }  /* taller than the wrapper so edges never show */
+@supports (animation-timeline: view()) {
+  .mk-parallax > .mk-layer { animation: mk-drift linear both; animation-timeline: --mk-par; } /* after the shorthand */
+  @keyframes mk-drift { from { transform: translateY(-12%); } to { transform: translateY(12%); } }
+}
+
+/* ---- 4. micro-interactions ---- */
+.mk-spin { width: 1.5em; height: 1.5em; border: 3px solid #ccc; border-top-color: #111; border-radius: 50%; animation: mk-s .7s linear infinite; }
+@keyframes mk-s { to { transform: rotate(1turn); } }
+.mk-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.mk-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.mk-switch .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .4); transition: transform .7s var(--spring-bouncy); pointer-events: none; }
+.mk-switch .track { position: absolute; inset: 0; border-radius: 12px; background: #999; transition: background-color .2s; pointer-events: none; }
+.mk-switch input:checked ~ .track { background: #2a7; }
+.mk-switch input:checked ~ .knob { transform: translateX(20px); }
+.mk-switch input:focus-visible ~ .track { outline: 2px solid currentColor; outline-offset: 3px; }
+.mk-pop { animation: mk-pop .3s var(--ease-out); }  /* or el.animate(...) */
+@keyframes mk-pop { 50% { transform: scale(1.15); } }
+/* dialogs that animate in and out (@starting-style: Baseline 2024; older browsers just show it, no animation) */
+dialog.mk-dialog { opacity: 0; transform: scale(.94); transition: opacity .25s, transform .25s var(--ease-out), display .25s allow-discrete, overlay .25s allow-discrete; }
+dialog.mk-dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog.mk-dialog[open] { opacity: 0; transform: scale(.94); } }
+
+/* ---- 5. page transitions (multi-page site, no JS): put this on EVERY page, same origin only ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: mk-out .25s var(--ease-out) both; }
+::view-transition-new(root) { animation: mk-in .35s var(--ease-out) both; }
+@keyframes mk-out { to { opacity: 0; } }
+@keyframes mk-in { from { opacity: 0; } }
+
+/* ---- reduced motion: everything off, content stays visible ---- */
+@media (prefers-reduced-motion: reduce) {
+  .mk-js .mk-reveal { opacity: 1; transform: none; transition: none; }
+  .mk-press, .mk-press:hover, .mk-press:active, .mk-switch .knob { transition: none; transform: none; }
+  .mk-parallax > .mk-layer, .mk-pop { animation: none; }
+  .mk-spin { animation-duration: 2s; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

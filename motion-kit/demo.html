@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>motion-kit demo</title>
+<!-- 1 line in <head>: hides reveal targets only when JS runs; no JS = everything visible -->
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mk-js')</script>
+<link rel="stylesheet" href="motion-kit.css"><script src="motion-kit.js" defer></script>
+<style>
+body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#f6f3ee;color:#1b1b1b}
+section{min-height:90vh;display:grid;place-content:center;gap:1rem;padding:2rem;text-align:center}
+.btn{padding:.8em 1.6em;border:0;border-radius:999px;background:#1b1b1b;color:#fff;font:inherit;cursor:pointer}
+.card{background:#fff;padding:2rem;border-radius:16px;max-width:22rem;margin:auto}
+.cards{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.hero{height:60vh}.hero .mk-layer{background:linear-gradient(135deg,#c9a66b,#355c7d)}
+</style></head><body>
+<section><h1 class="mk-reveal">motion-kit</h1><p class="mk-reveal" data-delay="120">Scroll down. Everything here is plain CSS + JS.</p>
+<p><button class="btn mk-press" id="b1">Press me</button> <button class="btn mk-press spring" id="b2">Springy release</button></p></section>
+<section><div class="cards" data-mk-stagger><div class="card mk-reveal" id="c1">One</div><div class="card mk-reveal" data-mk="scale" id="c2">Two</div><div class="card mk-reveal" data-mk="right" id="c3">Three</div></div></section>
+<div class="mk-parallax hero" id="par"><div class="mk-layer" data-speed="0.6"></div></div>
+<section><label><span class="mk-switch"><input type="checkbox" role="switch" id="sw"><span class="track"></span><span class="knob"></span></span> Switch</label>
+<p><span class="mk-spin" role="status" aria-label="Loading"></span></p>
+<p><a href="page2.html" class="btn mk-press" style="text-decoration:none;display:inline-block">Next page (cross-fade)</a></p></section>
+</body></html>
