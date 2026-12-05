@@ -1,0 +1,159 @@
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("fonts/cormorant.woff2") format("woff2"); }
+:root { --ink: #14161a; --paper: #f4f1eb; --gold: #b89a62; --ch: 500vh; --ch: 500lvh; --top: max(env(safe-area-inset-top), .5rem); --serif: "Cormorant Garamond", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); color: var(--paper); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+body { min-height: 100vh; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* header: thin, brand left, small outlined button right */
+header { position: fixed; z-index: 10; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: calc(var(--top) + .55rem) 1.1rem .55rem; }
+.brand { font: 500 1.02rem/1.1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: inherit; text-decoration: none; }
+.book { border: 1px solid currentColor; background: transparent; padding: .42rem .8rem; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; border-radius: 2px; min-height: 36px; }
+body[data-tone="dark"] header { color: var(--ink); }
+
+/* no script: plain sections one after the other */
+.beat { padding: 5rem 1.2rem 2rem; text-align: center; }
+.plain { display: block; width: 100%; max-width: 30rem; margin: 1.5rem auto 0; height: auto; }
+#stage, #strip, #line, #name, #track { display: none; }
+
+.words h1, .words h2 { font: 500 clamp(1.7rem, 7.4vw, 1.95rem)/1.1 var(--serif); letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+.words h2 { font-size: clamp(1.7rem, 7.4vw, 1.95rem); }
+.eyebrow { font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; margin-bottom: .9rem; opacity: .85; }
+.words hr { width: 3.2rem; height: 1px; border: 0; background: var(--gold); margin: 1.1rem auto; }
+.words p { font-size: .9rem; opacity: .92; }
+.facts span { display: block; opacity: .7; font-size: .78rem; }
+.ghost, .solid { display: inline-block; text-decoration: none; border-radius: 2px; padding: .7rem 1.2rem; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; min-height: 44px; }
+.ghost { border: 1px solid currentColor; background: transparent; color: inherit; margin-top: 1.1rem; }
+.solid { border: 1px solid var(--gold); background: var(--gold); color: #1d1608; font-weight: 600; margin-top: 1.1rem; }
+.specs { display: grid; gap: .5rem; margin: .4rem auto 0; max-width: 20rem; text-align: left; }
+.specs div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgb(128 128 128 / .35); padding-bottom: .4rem; font-size: .82rem; }
+.specs dt { opacity: .7; letter-spacing: .06em; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+
+/* the flight: everything fixed, the page only supplies the scroll */
+.js #stage { display: block; position: fixed; z-index: 0; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; background: #14161a; pointer-events: none; }
+.js #stage img, .js #stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.js #stage canvas { visibility: hidden; }
+.js.reel-on #stage canvas { visibility: visible; }
+canvas.b { opacity: 0; will-change: opacity; } /* the second picture of a blend: the compositor mixes it in, the page does not redraw */
+#still-l { display: none; }
+@media (orientation: landscape) { #still { display: none; } #still-l { display: block; } }
+.js #track { display: block; height: calc(var(--ch) * 4 + 100vh); height: calc(var(--ch) * 4 + 100lvh); }
+.js main { position: relative; z-index: 2; }
+.js .beat { position: fixed; z-index: 3; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; padding: 0; opacity: 0; visibility: hidden; pointer-events: none; color: var(--paper); }
+.js .beat::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(10 12 16 / .66), rgb(10 12 16 / .38) 30%, transparent 52%); }
+.js .beat[data-chapter="0"]::before { background: radial-gradient(ellipse 120% 60% at 50% 22%, rgb(10 12 16 / .78), rgb(10 12 16 / .55) 55%, transparent 100%); }
+.js .beat[data-tone="light"]::before { background: linear-gradient(rgb(244 241 235 / .85), rgb(244 241 235 / .55) 32%, transparent 56%); }
+.js .beat[data-tone="light"] { color: var(--ink); }
+.js .plain { display: none; }
+.js .words { position: absolute; top: calc(var(--top) + 4.2rem); left: 0; right: 0; padding: 0 1.4rem; text-align: center; }
+.js .beat.on { visibility: visible; }
+.js .beat.on .words > *, .js .beat.on .words button, .js .beat.on .words a { pointer-events: auto; }
+.js #strip { display: flex; position: fixed; z-index: 8; left: 50%; translate: -50% 0; bottom: max(.55rem, env(safe-area-inset-bottom)); gap: .4rem; }
+#strip button { width: 52px; height: 66px; padding: 0; border: 1px solid rgb(255 255 255 / .35); border-radius: 2px; background: #222 center / cover no-repeat; opacity: .78; }
+#strip button[aria-current="step"] { border-color: var(--gold); opacity: 1; }
+.js #line { display: block; position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 2px; background: rgb(255 255 255 / .12); }
+#line i { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+.js #name { display: block; position: fixed; z-index: 8; left: 50%; translate: -50% 0; bottom: calc(max(.55rem, env(safe-area-inset-bottom)) + 74px); font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--paper); opacity: .85; white-space: nowrap; }
+body[data-tone="dark"] #name { color: var(--ink); }
+
+/* the rooms row, over the picture once the flight is done */
+#rooms { position: relative; z-index: 6; background: var(--ink); padding: 3rem 0 6rem; }
+#rooms h2 { font: 500 1.7rem/1.1 var(--serif); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+#rooms .note { text-align: center; opacity: .7; font-size: .8rem; margin: .5rem 0 1.4rem; }
+.row { display: flex; gap: .9rem; overflow-x: auto; padding: 0 1.2rem; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.row li { flex: 0 0 72%; max-width: 22rem; scroll-snap-align: center; }
+.row button { display: block; width: 100%; border: 0; background: none; text-align: left; }
+.row img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; background: #222; }
+.row span { display: block; margin-top: .5rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+.fine { text-align: center; font-size: .72rem; opacity: .55; margin: 2rem 1.2rem 0; }
+
+dialog { border: 0; padding: 0; background: var(--paper); color: var(--ink); max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(10 12 16 / .7); }
+#plans, #photo { width: 100%; height: 100%; inset: 0; margin: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--top) + .6rem) 1rem .6rem; border-bottom: 1px solid rgb(0 0 0 / .12); }
+.sheet-head .ghost { margin: 0; padding: .45rem .9rem; min-height: 40px; }
+[role="tablist"] { display: flex; gap: .3rem; }
+[role="tab"] { background: none; border: 1px solid transparent; padding: .5rem .9rem; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; border-radius: 2px; min-height: 40px; }
+[role="tab"][aria-selected="true"] { border-color: var(--ink); }
+[role="tab"]:focus-visible { outline: 0; border-color: rgb(0 0 0 / .4); }
+.sheet-view { position: absolute; top: 4.4rem; bottom: 3rem; left: 0; right: 0; overflow: hidden; touch-action: none; background: #fff; }
+.sheet-view svg { width: 100%; height: 100%; display: block; transform-origin: 0 0; }
+.sheet-view .wall { fill: #111; } .sheet-view .thin { fill: none; stroke: #111; stroke-width: .05; } .sheet-view .walk { fill: none; stroke: var(--gold); stroke-width: .12; }
+.room { fill: transparent; stroke: transparent; cursor: pointer; } .room:hover, .room:focus-visible { fill: rgb(184 154 98 / .22); stroke: var(--gold); stroke-width: .05; outline: none; }
+.rlabel { font: 500 .6px var(--serif); fill: #111; pointer-events: none; text-anchor: middle; letter-spacing: .02em; }
+.rlabel.area { font-size: .4px; fill: #555; }
+.sheet-note { position: absolute; bottom: 0; left: 0; right: 0; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); font-size: .72rem; opacity: .75; text-align: center; }
+#photo { display: none; background: var(--ink); color: var(--paper); text-align: center; }
+#photo[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 1rem; }
+#photo img { max-width: 100%; max-height: 74vh; border-radius: 2px; }
+#photo p { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+#book { width: min(92vw, 26rem); margin: 0 auto; padding: 1.4rem; border-radius: 2px; }
+#book[open] { top: var(--vvt, 0px); bottom: auto; max-height: var(--vvh, 100vh); overflow-y: auto; overscroll-behavior: contain; margin-top: .5rem; max-height: calc(var(--vvh, 100vh) - 1rem); }
+#book[open]:not(:focus-within) { margin-top: max(.5rem, calc((var(--vvh, 100vh) - 24rem) / 2)); } /* centred while no keyboard is up, at the top while typing */
+#book h2 { font: 500 1.6rem var(--serif); letter-spacing: .1em; text-transform: uppercase; }
+#book label { display: block; margin-top: .9rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+#book input { display: block; width: 100%; margin-top: .3rem; padding: .7rem; border: 1px solid rgb(0 0 0 / .3); border-radius: 2px; background: #fff; font-size: 16px; }
+#book .actions { justify-content: flex-start; }
+.thanks { margin-top: 1rem; font-size: .85rem; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .js .words { left: 50%; translate: -50% 0; max-width: 38rem; }
+  .words h1, .words h2 { font-size: 2.6rem; }
+  .row li { flex-basis: 30%; }
+  #strip button { width: 84px; height: 54px; }
+  .js #name { bottom: calc(max(.55rem, env(safe-area-inset-bottom)) + 62px); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the final screen: the words (specs) above the house, the buttons below it, above the chapter strip */
+.js .beat .final-actions { position: absolute; left: 0; right: 0; bottom: calc(max(.55rem, env(safe-area-inset-bottom)) + 66px + 2.4rem); padding: 0 1.4rem; margin: 0; }
+.js .beat .final-actions .ghost, .js .beat .final-actions .solid { margin-top: 0; }
+.js .beat.on .final-actions a, .js .beat.on .final-actions button { pointer-events: auto; }
+.js .beat[data-chapter="4"]::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgb(10 12 16 / .55)); }
+.js .beat[data-chapter="4"][data-tone="light"]::after { background: linear-gradient(transparent, rgb(244 241 235 / .75)); }
+
+/* ---- a phone turned sideways (about 932 x 430): a left-hand text column over a side gradient, a slim header, no chapter strip on the flight ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --sl: max(env(safe-area-inset-left), .9rem); --sr: max(env(safe-area-inset-right), .9rem); --top: 0px; }
+  header { height: 40px; padding: 0 var(--sr) 0 var(--sl); }
+  .brand { font-size: .85rem; letter-spacing: .16em; }
+  .book { min-height: 30px; padding: .2rem .65rem; font-size: .6rem; }
+  .js .beat::before { background: linear-gradient(to right, rgb(10 12 16 / .82), rgb(10 12 16 / .58) 36%, transparent 62%); }
+  .js .beat[data-tone="light"]::before { background: linear-gradient(to right, rgb(244 241 235 / .9), rgb(244 241 235 / .62) 36%, transparent 62%); }
+  .js .beat[data-chapter="0"]::before { background: linear-gradient(to right, rgb(10 12 16 / .82), rgb(10 12 16 / .58) 36%, transparent 62%); }
+  .js .beat[data-chapter="4"]::after { display: none; }
+  .js .words { top: 50%; translate: 0 -44%; left: var(--sl); right: auto; width: min(40%, 22rem); padding: 0; text-align: left; }
+  .words h1, .words h2 { font-size: 1.3rem; line-height: 1.12; letter-spacing: .06em; }
+  .eyebrow { display: none; }
+  .words hr { margin: .6rem 0; }
+  .words p { font-size: .8rem; }
+  .facts span { display: none; }
+  .specs { margin: .1rem 0 0; max-width: none; gap: .3rem; }
+  .specs div { font-size: .74rem; padding-bottom: .25rem; }
+  .ghost, .solid { min-height: 40px; padding: .5rem .9rem; margin-top: .6rem; }
+  .js .beat .final-actions { left: var(--sl); right: auto; width: min(40%, 22rem); bottom: .8rem; padding: 0; justify-content: flex-start; gap: .5rem; }
+  .js body[data-at="flight"] #strip, .js[class] body[data-at="flight"] #strip { display: none; }
+  .js #strip { left: auto; right: var(--sr); translate: none; bottom: .6rem; gap: .3rem; }
+  #strip button { width: 56px; height: 36px; }
+  .js #name { left: auto; right: var(--sr); translate: none; bottom: .7rem; font-size: .58rem; }
+  .js body[data-at="landing"] #name { display: none; }
+  .js #hint { display: none; }
+  /* plan sheet: tabs and Close in a narrow column on the left, the drawing fitted to the height */
+  #plans .sheet-head { position: absolute; top: 0; bottom: 0; left: 0; width: calc(6.8rem + env(safe-area-inset-left)); flex-direction: column; align-items: stretch; justify-content: flex-start; gap: .4rem; padding: .6rem .5rem .6rem max(env(safe-area-inset-left), .6rem); border-bottom: 0; border-right: 1px solid rgb(0 0 0 / .12); }
+  #plans [role="tablist"] { flex-direction: column; }
+  #plans .sheet-head .ghost { margin-top: .3rem; }
+  #plans .sheet-view { top: 0; bottom: 0; left: calc(6.8rem + env(safe-area-inset-left)); right: env(safe-area-inset-right); }
+  #plans .sheet-note { top: auto; bottom: 0; left: 0; right: auto; width: calc(6.8rem + env(safe-area-inset-left)); text-align: left; font-size: .56rem; padding: .4rem .5rem .5rem max(env(safe-area-inset-left), .6rem); }
+  #photo[open] { gap: .4rem; padding: .5rem var(--sr) .5rem var(--sl); }
+  #photo img { max-height: 76vh; }
+  /* the booking form: two columns, scrolls inside itself */
+  #book { width: min(94vw, 40rem); padding: .8rem 1rem; }
+  #book h2 { font-size: 1.2rem; }
+  #book form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  #book form > h2, #book form > .note, #book form > .actions, #book form > .thanks { grid-column: 1 / -1; }
+  #book label { margin-top: .5rem; }
+  #book input { padding: .5rem; }
+}
