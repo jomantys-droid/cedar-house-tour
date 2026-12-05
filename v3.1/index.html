@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cedar House: a flight through the house</title>
+<meta name="description" content="A demo property, flown through in one scroll: from the drawn plan to the house, the view, the living room and the whole house. Computer renderings, not photographs.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14161a">
+<link rel="modulepreload" href="app.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'js';</script>
+</head>
+<body>
+<script type="application/json" id="manifest">{"standIn":true,"source":"real renders where landed, B1 preview elsewhere","chapters":[{"id":"drawn","name":"Drawn first","src":"preview","p":{"n":150,"w":720,"h":1280,"bytes":1809796},"l":{"n":150,"w":1280,"h":720,"bytes":2211532},"weight":1,"tone":"dark"},{"id":"view","name":"The view","src":"preview","p":{"n":150,"w":720,"h":1280,"bytes":1988034},"l":{"n":150,"w":1280,"h":720,"bytes":2876238},"weight":1,"tone":"light"},{"id":"living","name":"Living","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":5713260},"l":{"n":150,"w":1280,"h":720,"bytes":5659890},"weight":1,"tone":"dark"},{"id":"whole","name":"The whole house","src":"preview","p":{"n":210,"w":720,"h":1280,"bytes":2632586},"l":{"n":210,"w":1280,"h":720,"bytes":3113080},"weight":1.4,"tone":"dark"}],"rooms":[{"id":"hall","name":"Hall"},{"id":"stairs","name":"Stair"},{"id":"kitchen","name":"Kitchen"},{"id":"bedroom","name":"Bedroom"},{"id":"bathroom","name":"Bathroom"},{"id":"terrace","name":"Terrace"}],"landingTone":"dark","crop":true}</script>
+<header>
+  <a class="brand" href="#top">The Cedar House</a>
+  <button class="book" type="button" data-book>Book a viewing</button>
+</header>
+
+<!-- The picture: one fixed layer sized to the large viewport, so Safari's address bar never resizes it. -->
+<div id="stage" aria-hidden="true">
+  <img id="still" alt="" src="data:image/webp;base64,UklGRvoXAABXRUJQVlA4IO4XAAAwAQGdASrgASADPsFcqFAnpLEqJNA5eiAYCWdu+FJJyyx3F9HDC4EzrS7SbfVf+NHw/p70ZeSmZmv9xX/Hdl+Ny8q/ktKu2351lQbJL8/BI25CcUaK4Mi2C+pWt0axSuRtKKEvLbLJ60EMQnafu6SDC5ypeu9aCF1i4DMs6sShoMnoKQ8vnkC4Tir+/zE3IF0XusdVCdeHliwvuPFpPWghiE7jitqocIZRoriE7kD9VCjYNplMfoWoenY/LRl3OKNGCTEraTaNefndGxuDKGBf9vFeuKv74d3zzCMCZ2UaK4Mi2I7c/AuE5KliStjthf9vFo5Rp1/L3OBO6LQsyluCOvQpLCHe01acx5/dFepcwiTvaapuY9AXCvUuYRAPtNWlb0xF/Ts/goamD7TVpzHoC3oak4CJO/XNphDvaatKcGmtcc9R1tRLXlMTwwbdH0JG/8Of07gz8dAQAUP/9taX//oZ1rgkHOs8tbRpH6Gg2/+1UC4SMJtvGUh84o9V3L451n/+9ddh/+Xz4lJcx3ITkkoe9gTfTONss3//yn/iBpZmTZ4j4YoJ53qDfH62XX/1IGDrW/QEWyrFC/J7h31h9/+XpBxLTFNexLQwnjpODnpSdllnw3rJJPD0hbi9YVeTD9sF8meNybEYNAjI+eMQy5bjO2yMFad3xaZ82LgnqO3iCo3vr8wVc0CvJpVq40VwNwd9mZX4QWiJS/7EaZa3R4Yov8Pp/LZO9xCR88jRreHl1CyJF6gTzzHFGipo0zcvvOu0DGdr/rRSm3KWUIKpJB/u93cXMdrj//xXHJbhI6z4FjKuG70kEDKxKddZNM32oaoE9lsdUIWs0vGK9Uj5NXK/GM3hPXT+k7J7oOeqn0pRjSHj2Yop2TY+nhg69PAjz8NFcGRnPF+X297nYkHMiAtO4bGf51v/9DP/8HUev37T6PS+cTmwl3a1f+S+/Xkw1SQSjoX4XDeRtxLN4f/ykr6c+79IjkX6VjzMZklrlgaPvPUFkYktCyhQyzySCUdI5TsmDhHMf3dw2v51Z8eXZeCnvES2MBuPYB3pywKArK4yGbdSXda/zdSNquKNFcGRbA1EkhdT3r45BDmcpwMmCyKV9OT85lAkze1komrgQ/nnjo38qfwRHIX05+Bb7o4JspioJFZQeYCkpJDfOlTRPPS9Tv99rbHAvh+IRhwMFYvoOFaIXvgHjBd4zAk3KnpwGQJUoJ90suhtX4wuzZ9RJMPZEDJcjAXff796DqTOLRakOm3JEV+L6y07dnGf5MYhbjN9pg0FFZUggaRHIMmQ46D9GWaNtKT5znqNEpMM5CLM7xkXZpPJ2FS2NT0dYWP2wXYVmJiO1MpXvj59Kkcc9JreOlMVdGeJ5cBrWslXnZauQX+oifSMnLY9XhGwvViSeqg0+/D4hvlQD1cVBVYJkw4b/p+Jz5SCfhQPD2Ow5G4RImLOqAl6z+7SuKIjXTmFvN9R4xqbOU/fO+0YfaK41zyeVLPYqvRgKmvwcUY7b2ez/aPAJfXPuvzunnhL7RChPPy6VEBEI0zy5uqo7o2sAlVTqTU0BTRXXhEXxpxjndKNNGMmG02IsaAC5Sc8tFV79E63axR3AJxsG1PxH6owzZ0MLvbs3ARUrMZJ40YCcj8f1Y4ZSx0QoJRzRR6ZX2dRDJ4dBGLJC3LjWLUF/6UNfNJR/hkWSiFBgmXqymM18MooXqQSj7t3UUa8Ho+bUKwkhrnDmAxOlE75wLhJH7YL6XOOmtG8B2PcApSLYOy3MQJDWuFDXxm9snwQToIE0kUg8IHq4o0PyYrN05M3WHEDst7LBEP9mdKDbKW6KcJtiI/csvB+UU1Ywcpv1NoW1bx2QVmpUnfbJSpO+EMQmgwB7T3Ry9559EHiCxlDmFxVLk44rBCKT1p8MOwDE3ao7wc2IUUOBjV54s5ljB1ukYS8t0i/GtIGjHcPIna1qQp9X+KmWXHCm+UolXhYgrgXCdq0C+nYfDS4fgArw15qujMMlhyfscWLFYvRQ6qvflGiudgti4TbSetxYJbYymhnx8HXLudfLJrTKEYXZmkWu5JBKOhfIb8lV+0F7GeFj6yAsgocUZhFzfEkkGTPloOyQLPuXKUNV/WQgQ6pZZN3zeLSetBP5st66+Hjdu3uozQ9gB9TDeXQ0lyLyutULUH4KYX/AMUUDp7uEE4CcS/nWT1oJ/lXc8u2LhhBwwQ0XSE7IsFO6texV6JpZD48OY5DQhVDmK0J5OHMZLE/Sh670loaK4MUll+RLgsZN5na8w2oarybxUVle7sX66nYUTeWO2kev93HHfsq1p+ei1lqGRZIlw/H6LJ1tMXY+LXtnbu81glVACkCUKnFDJmXH3kxTHStWWg3zXJTPR6xjLxtdCUl94MEGhzrug2cdYxB+L5r3fqDTUyNfG6MkJ4gow+VY9NvslPTnLgX3auK3LN74r5gthqj9OkMjNDp52d64H+x+bQT3Xu39hMsSkPcwMAMdTSd1Gi5GSxD7bmWIRz0m7S1eFY59JSAgtW4jiYBqzyR933uqOExD2EtkcENnhRrBtEcKFV37xlgQE0mzfcBW0lWjkl9aMwDF2WryUEokoIEWxb8fDkETIEpeUDV/HGBsxIWwfntczpGlGQzASAau8N/Lpd6K9z2Ej9k+bJIO91FIAi1tZYx+pPDkxIT0iW+FOlE5MltEwJOUfm5l9dC4Tjx4m1ChRPg0Kq3vbi3Z+g1Ru+okRpSHD3+jMf/hBhDPFyK+AD++jJitxkJpgQ8hwOnRZcfElhtJnXHxNCvmBEAAAG06GRJgAAAAAAAAAAAANxWyAAAABEil96frkCbHWn63HmoBjt2rkGQE7gkAAAiZIzgAAAAAAAAABKCAAAAAGTcayD/NpzePFH4VAkU/zxme0VnzNR2X5EwgKJIoIcoXI8DF0WxYdshiSPya1kuxQoIFtMn38n343Rf4H3a+j5doFovL3rTGqVN3hyXRzMjdCIGPtpRDQ8hZCjiABHA0TYLacg8JsEwGiv3P4bd2eMRa5NOpF3bDPLPsA5zRDZU45fOI4JrRLM1ub0g5+yjYhVj+t415D/eNxZnh+tg69DHGyoWe7G4EHNICG1ArLtK3KgKWe8b+ABuwMF7SsPaQNgQ29sxAXmfO++p1XcRrKEkfThJiCIbh3mjmQN7HnD1BSWj1tPTQs3lBcj+meCh8yakM7stFjf+9jmmHR0AyWr6XpZPF8hVtmh7j8jPAA3rOfYJn3/iH64FHqP6wo6kS34M8kXSdNPMuLUg+z6wCSalgZs2HAYncRo7o9ow9fUoWZg8/hXApd/CA38XK6acjG6dYA+d5YQ0LUJn3SZeJhm3OnM6M8/y3lDQl3+tZp8my1INlkr9W5Lrbl+S7SV4jmI+jeRfP2KUEVJvzpN2OqG08Ox7bHvsTz3uRwgS+H+CJrlUsxqfawZ4gUj651Rapr8xDLHbdqTvEd7PxsJTAFg0mChW3sfk7YO/XmV83BAZZZQEzXlNtRvsPWrgMMGCUrVv3kJVrejDi2Y9Tf8Bn9vq0GgAA4UiP7S2VvqffzG4Ow8woQwceQ9kgojXa/o7sX7Q5H31Ex37LXEeHxlwSuS1dIILXh1Ne12/l/+rhRbmDCQ6MnIozL6QYrg1ZjqwnVEgAFtKYtBIvdZrl8ECtCfGsSvQWG5++cht9LABwxqZmdxLuFrqvNgsmiir8x1JB95Jo7DYkMWqMPQXsW9leKhhL6QIi8Z5CFYbMAj9KorJgPHZxa8HzU8RWZ1BpABHsWgXMtYA0ElSQXMXAeL8P6pHJnsad+8JuC1jlsugtYjfodae/FBc45PJzahQxAStyQKsFIicwqHx2W2rFYIDHTCR+4xdbFqVxQHMkIMK0qCrJAxzy29x1JfwhrSYuSih22ICE+puGpqsFKWW3B/KG1H9/t/hwi0DWIZHT2maahxBIAk/TANDuCyLI7PcUfJgXpx/eL5qspukHTDndMQB3Ya7UbWO9rV5CXMf9ecnIrucczvn9Do0eC5lhbYl0H4myjTF+bf3aLB64G5uudxDQY5WzJKCVloIGwS4apg0GBCWlqq82XSa1OSOPAcW7PU0lGRnv47G0FX40F+Xu/DFQI9KDxmiKvK5/q/sO+cW7DvnGf2GOpD0BimNhx47RbqGuVP4Bzyd9OIRP6FtLpwApXh3gMYTBgTtZV1shpCex3kmQmJBORgpeH/OnD+oco0mpNuW4zKd+h32xqVJhcp+pzSp+8qQwWh74EigBX65mkW1QanGgkv9QMhDoSip+B3m3mVJcLVZBAnBda/CPTwgfGpM6jTxwsXVTTZJc/xQPFReWEWuKVqhjJ7qNjZa/M3K/2u+4D/WcQMjaVYViyfbdlSoKChBCsTRaOLUOVD/dOq+vM016cULZPotVYcK/Uv3hvhp8z7YZVf5poHROFOZKkTzl7w/wAAAGzoPlAgu9n0C+FTJ0U6Q8in+HN0wHkbqRBxNUO5yKzNhu+57eTDow782DKZO7OhYPCIe7rYNDgJFby/lTsBPz7L2wCHAmbhWFCZWdV+iQAnKGST9QVUZR3aMM9ASHKXk8A0ge46g/xRExflF1QMaOSDPRC1NNMFA3RvYeNoaGLPGPYrcAAdKlIjokzA3kHkg45Xen8ABskTajygCRH7lhv1aLAQOC7LvyOcr35W0bcAUAKVZhPA4ABG9JMeoZP4JtRGSRe66dQB40hyOKKVf7Xj0oKoAJlAQ+BqqRPDukvyG2Krqr+6GEP5vjIGJa+YCfk4xokV4004FxcFSeJI4eflz3f/WDmWzKs49/N4Wf90g2GlcROaLnNcT7o3cYi2w42lOoTtN34qIqBMUisi/XbEVFhCkeAdAOjVW0ULslenWKB2oKQEsG6MzdoDyc4Ou1Qoj84hkalqcJO2C+VdSzu36CqHS8LSsniLHvOggZjZrGcMWr4ckvezK4lwzZnZi70vY+OQtYWtdKdRjhfXScSlgg1P2fWq0c7OLAi0zuW/2DjRJD6LTxCfHySGdkmtwg/nYWkJsdlq07i/qGWvDU8YD+uuaC8foew1RcskG+FkxIjdBgTE4EWW1BVJY1U8ar/568WtdS88FMGRFUJYdBZDWQ8LcDV40HGKe8pHDgBqixUnDPOvptCeuVKEAYhnzMpn1Ziiq9k8onTLyvV+/y3FUix8n+0/1+bD/SKgapVWY8dDAhqNk5hjWvbU9D3xey1zLYP2eN6tFDM6SIt2iTzMB+cjvoDOn0yrjstssL1kNaH2lGjVW0THDK9pklGWv35QhrDAdYoRZHN8WtgE3VkaYxWEI9zYZfeAk2BVuQozcDugYY/mg/flDjFJFIdUeRqFjWdiaTyQe74oxNKYnAlmAbRW5FUOBf7p3UnG21R8yhIlZUodjGAc9Ui/4xz5hW1ovtQkcKjS9pWura2QJxi7zu+49bQJnQOOVXNPHF2NJp5X6fx0G3YK73vxm8m2zQ6BUC+CT2JR4KPy5OC67rLatAJyvnfWlqU01WFi5aamAmzCLk1rsK8TjrTnYVKiw6Jjg9TrJ9zvVQBt/a/so2E/Nd1kaD1eLwBwlwtxZSIh4nEDyD9XSUG6lGG7oTQDNyFOZDb6rkBHE+9PbbrmyFg0e426iLtAg7ivDMXyj0Ti3X3jiWigjmIz9EkJjIaz/f9FkbiN0YtBgWggXPeEEemFTMo6UXM+SIWvY3Pltw00glLQBJz/bTezcTo7UYWts2jIhBrb7BPPdRSTDk6eHCqGFIpPjVwc7amTrFcI9NcfeGIAxPp17N0KTFFKjA/bbRkodKpb7RwmvKAKSGdFKKuJJmczxfBAVlrG2BnZkcZlAScXNWwPSZ1A3PKOvfToY/TwIs90WugSdLiTX5paV0dDl5trHctehoch5zMvJNf00i3HlgxRymZz2W9zt0apfDUN31NfAwG4XOtaSAVbLD0eV8oM/JHlYrOwD/frk4aWtKa3L7dN9dxCgjl1e17k/PJZQx1mKODJ9CW/g4WoATYtqmQFyaT965tsAIk+c3iWWHVhVzebtdYPLvqPA5s0rUX6pd72fOTA7pBmeR672axQbgdu3JMd9JfAPdRwxVLBjD934uHzyHl+ByrJUoOXG3/Gr7F9tsfN99s6K6zXDnrXIu2H9/DlcmRVq6TB4ac7YtjQbrGBts5NWFH+5ivFxY9qqilQVRdX3F/qiX4j3v2K0ESMwzj1XdBA74JjxSEb+Lem5kOTq5/xqpVOZQeKmzIVZPxAsjVxSIUqaB5fnU4yH0xlp3aaisMBr4eTGalR/uy3A19lfD+uQV0+K06ASHH6B8CvZyp0YkycXPyTnLfD2hKCW615LSKy+0D2AaWoSe+X/U5HAX8Jr9Nv9U3HoH2dnR8iWloYg/Moqdi/VAQmgIBgwYHd/6E1qYpVPhKhwixpbvf70gsfpdeFU4pGBji02QY0hpnwZgzWIIrHBMjvsLA8NZeFKYYEIPNsdLVpfDScUWv/N1Tm/e2R5k6pK5nakKZ312ZNQyEjMvT3IirlszUz/vi/Fy9cgLymL3oLDEgmxLKSdweuGfkqdiawRLemoWmUlKz/n5G71pQn7gp3PcrVGQr1402AbuUJ6ZI87q8L3h4xpl+K6b/7OGLz8o6JIMIFH7xKbd337umh98ijvXSiz92IdBmt0zSDoSzLwPkCSJHwUFp4Wiws8jh67kN4rBu0V8u54xzrFzjuGFw3w59c2J+BPge2Cwn5rHfrjxPV2iN+32FuX6CTsjOUwNMFLhBLr1VF7sp/GeD6Td+KskpgPpnW064PtaHW9ngkNZNYmahUsmYZN6CiMu9mNWtQHjLhLkCh7j+y7N67flUxmqxSW5XlaTuXRhf9xp7SLf5DYZ12vIZw5JPIenRkKyr2hoqMDjwSQk7iPR/OPNvo40ogU9I4kfibpHLuJYk2PltdInQaNwkrQCLssKQnFhuTrY4K8tv5EZEm5nTnG3GMemezsKG3TSWflM953c77PgtHO9irP4QqqM0aJA1UFCtHQoqt0RxAOmjvSXb4Ao8Jk7QoasSVK0aEL/HGyzy8dlS98ytp1ZJppQ2ABTYkIqzJT6n4sWMX9GKsEVaV3LgNADHzvUMfgXUxQ1tAp43rlak6pvUnTCmGZSVLE0s7RBbgAN7t7sZH5LFbdN6poSAZpt8cqiW2yHbgw6ByYIXYJENXnWzsvjrVMFlg7bFAAPmSeWSthw6Y4uWhPkbxIjSpuGaidt4dPt5pYEIKn/nTJRjl/wxs6axuFfA34G/A33jY7+ZP3My8flvPiwAAZVDtJhNZCb6UKYMY6WpmS0JNCqkvkNKGX83HiFpZMu7lYt82S7RIfkLtAnIGmSVc7W9BB7erFAJJHMx09pAGbeJCOcQACFyAM6DExmKnCHkueLUFgNk2ibpdgExFO3mFzegPpTohkcVkblWARtp4PVJwVYhugH4A3E3M9PCaz9/iahntWzT4B47JAFzG9mQgBR7DUmEVe5eU+yVNBYhXoxg4tWVDtyaYnW+e+T7GhRtkQzIr5k/U7oIIvUgFIpnd1qSTUeBABgQy/bilkrNZjca5d7DqK8RqIpTYBWYKfnxd55UfiyKYXpRTT0YIRG4wDxdMKpMuyBByx+M78E5nRRcAANTrIY8kXfJnR6l19yKHtNAlAWZeaBkWOW8Z0dtB33EXwjDSb72ZyBXg5A07v/QEgCda1Q4g+ZeXyCHGqVf1Yiw6khxZjRRgpYOOUvWugYf5jbXYUBmnl6+HtSBIA5CeMyUI4sRXEA7kKiW8Xdpmn20JtxIsmvXdwzq1FV4Kxy3xN5ZjdNP0kX6GsjpimIgiARz9+cNsQuHqOWJ5+tmV5sBkdACTCU2dVSAoJQbJGzoTxqO3IDeukqYKdZschGgfbJJEoR9sNSWwObjhuzVr72kT5H6JYpPBi5a2nZFKlYd1ki4qkgOmRq2WzKS18mitjk9JnRExIi1vuVjncMQoT7apCl+IGFJdOA0QuXy2zvzTq7/j3EDXqI6OIFTms3oeL+dd+N54kce4qAtmgehijitd9/P1bQTctOONDIIgQuM/yAq9vVvJwfThwQ9Y4I012upmVcmnZYQMKCHY+6mCex2j3oYKXwJEo6zTL+Fd78Vcu+cKE5JKJkYcIW4u2q7bV/gkO/CgHDfdEvc72S/do3UkNEPYgAAA=" width="480" height="800">
+  <img id="still-l" alt="" src="landing-l.webp" fetchpriority="high">
+  <script>(function(){var L=window.__landing={},i=document.getElementById(matchMedia("(orientation: portrait)").matches?"still":"still-l");function m(){L.decoded=performance.now()}i.decode?i.decode().then(m,m):(i.onload=m);try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.name==="first-contentful-paint")L.paint=e.startTime})}).observe({type:"paint",buffered:true})}catch(e){}})()</script>
+  <canvas id="reel"></canvas><canvas id="reel2"></canvas>
+  <div class="scrim"></div>
+</div>
+
+<main id="top">
+  <!-- Words: each block is shown at its rest only. Without script they are plain sections, one after the other. -->
+  <section class="beat" id="b0" data-chapter="0" aria-labelledby="h0">
+    <div class="words top">
+      <p class="eyebrow">Demo property</p>
+      <h1 id="h0">One plan.<br>An entire home.</h1>
+      <hr>
+      <p class="facts">Two floors · terrace · pool</p>
+      <button class="ghost" type="button" data-plans>Floor plans</button>
+    </div>
+    <img class="plain" src="landing-p.webp" alt="The Cedar House seen from above, standing on its drawn plan." loading="lazy">
+  </section>
+  <section class="beat" id="b1" data-chapter="1" aria-labelledby="h1">
+    <div class="words top">
+      <p class="eyebrow">01 · The plan becomes a house</p>
+      <h2 id="h1">Drawn first.</h2>
+      <hr><p>Every wall begins as a line on the plan.</p>
+    </div>
+    <img class="plain" src="c1/p/149.webp" alt="The house from the south, above its terrace and the pool, with the sea behind." loading="lazy">
+  </section>
+  <section class="beat" id="b2" data-chapter="2" aria-labelledby="h2">
+    <div class="words top">
+      <p class="eyebrow">02 · The view</p>
+      <h2 id="h2">The view,<br>kept for evening.</h2>
+      <hr><p>The terrace, the pool and the open sea beyond.</p>
+    </div>
+    <img class="plain" src="c2/p/149.webp" alt="The terrace and the infinity pool in front of the open glass of the living room." loading="lazy">
+  </section>
+  <section class="beat" id="b3" data-chapter="3" aria-labelledby="h3">
+    <div class="words top">
+      <p class="eyebrow">03 · Living</p>
+      <h2 id="h3">Built around<br>the fire.</h2>
+      <hr><p>A stone wall, a linear fire and a low, soft sofa.</p>
+    </div>
+    <img class="plain" src="c3/p/149.webp" alt="The living room with the kitchen beyond." loading="lazy">
+  </section>
+  <section class="beat" id="b4" data-chapter="4" aria-labelledby="h4">
+    <div class="words top final">
+      <p class="eyebrow">04 · The whole house</p>
+      <h2 id="h4">Room for all of it.</h2>
+      <hr>
+      <dl class="specs">
+        <div><dt>Floors</dt><dd>2</dd></div>
+        <div><dt>Outdoors</dt><dd>Terrace and pool</dd></div>
+        <div><dt>Area, rooms, plot</dt><dd>From the model (to follow)</dd></div>
+      </dl>
+    </div>
+    <div class="actions final-actions">
+      <button class="solid" type="button" data-book>Book a viewing</button>
+      <a class="ghost" href="cedar-house-plans.pdf" download>Floor plans (PDF)</a>
+    </div>
+    <img class="plain" src="c4/p/209.webp" alt="The whole house seen from above." loading="lazy">
+  </section>
+  <div id="track" aria-hidden="true"></div>
+
+  <section id="rooms" aria-labelledby="hr">
+    <h2 id="hr">The rooms</h2>
+    <p class="note">Swipe. Each picture is a rendering of the model.</p>
+    <ul class="row" id="row"></ul>
+    <p class="fine">Demo property. The house, its setting and the views are computer renderings.</p>
+  </section>
+</main>
+
+<nav id="strip" aria-label="Chapters"></nav>
+<div id="line" aria-hidden="true"><i></i></div>
+<p id="name" aria-hidden="true"></p>
+
+<dialog id="plans" aria-label="Floor plans">
+  <div class="sheet-head">
+    <div role="tablist" aria-label="Floor"><button role="tab" data-floor="ground" aria-selected="true">Ground</button><button role="tab" data-floor="first" aria-selected="false">First</button></div>
+    <button class="ghost" type="button" data-close>Close</button>
+  </div>
+  <div class="sheet-view" id="sheet"></div>
+  <p class="sheet-note" id="sheet-note">Pinch to zoom. Tap a room to see it. Stand-in drawing: the measured plans replace it.</p>
+</dialog>
+
+<dialog id="photo" aria-label="Room">
+  <img alt="" id="photo-img"><p id="photo-name"></p>
+  <button class="ghost" type="button" data-close>Close</button>
+</dialog>
+
+<dialog id="book" aria-label="Book a viewing">
+  <form method="dialog" id="book-form">
+    <h2>Book a viewing</h2>
+    <p class="note">Demo form: nothing is sent anywhere.</p>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone or e-mail<input name="contact" autocomplete="email" required></label>
+    <label>Preferred time<input name="when" placeholder="e.g. Saturday morning"></label>
+    <div class="actions"><button class="solid" value="send">Send request</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+    <p class="thanks" hidden>Thank you. In the live version this would reach the agent.</p>
+  </form>
+</dialog>
+</body>
+</html>
