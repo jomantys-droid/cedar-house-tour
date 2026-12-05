@@ -222,7 +222,7 @@ function draw(f) {
 // ---------------------------------------------------------------- the scroll
 let chPx = 1;
 const track = $('#track'), stage = $('#stage');
-// ?ch=N: screens of scroll per chapter (default 3.8). More screens = a gentler picture speed (one swipe plays fewer frames).
+// ?ch=N: screens of scroll per chapter (default 5, was 3.8). More screens = a gentler picture speed (one swipe plays fewer frames).
 const chParam = Number(new URLSearchParams(location.search).get('ch'));
 if (chParam >= 1 && chParam <= 30) doc.style.setProperty('--ch', `${chParam * 100}${CSS.supports('height', '100lvh') ? 'lvh' : 'vh'}`);
 track.style.height = `calc(var(--ch) * ${TOTAL} + 100vh)`; track.style.height = `calc(var(--ch) * ${TOTAL} + 100lvh)`;
@@ -236,7 +236,13 @@ function frameAt(G) {
   return off[c] + (n - 1) * ease(clamp(u / REST));
 }
 let snap = false, last = 0, running = false, runUntil = 0;
-const TAU = 0.085, MAXV = 100; // follower time constant (s); the most pictures a second a flick may play
+// The picture follows the scroll at a limited speed: CAP pictures a second at most (default 36 = 1.5 x the film's own 24, under 1 picture per refresh at 60 Hz,
+// so no picture is skipped), speeding up and braking at ACCEL x CAP pictures/s^2 along v = sqrt(2 A d): it stops ON the target in about 0.1-0.25 s (no long exponential crawl).
+// ?cap=N (6-200) for comparing; the old follower was exponential (0.085 s) with a cap of 100.
+const capParam = Number(new URLSearchParams(location.search).get('cap'));
+const CAP = capParam >= 6 && capParam <= 200 ? capParam : 36, ACCEL = 4;
+S.cap = CAP;
+let vel = 0;
 const barDone = [];
 function tick(time) {
   running = false;
@@ -248,7 +254,7 @@ function tick(time) {
   if (innerWidth === width) S.goodG = S.G; // the position on the flight as long as the window width is the one we measured for
   const tg = frameAt(S.G);
   S.target = tg;
-  if (snap) { S.f = tg; snap = false; } else {
+  if (snap) { S.f = tg; vel = 0; snap = false; } else {
     const diff = tg - S.f;
     if (diff) dir = diff > 0 ? 1 : -1;
     // never run ahead of the decoded pictures: the aim stops at the last decoded one in the direction of travel (gaps up to 8 are bridged by the blend)
@@ -258,12 +264,14 @@ function tick(time) {
       for (let d = Math.round(S.f) + dir; d >= 0 && d < total && gap <= 8; d += dir) { if (bitmaps.has(d)) { reach = d; gap = 0; } else gap++; if ((d - tg) * dir >= 0) break; }
       aim = dir > 0 ? Math.min(tg, reach) : Math.max(tg, reach);
     }
-    let step = (aim - S.f) * (1 - Math.exp(-dt / TAU));
-    const cap = MAXV * dt; step = clamp(step, -cap, cap);
-    S.f = Math.abs(aim - S.f) < 0.002 ? aim : S.f + step;
+    const A = CAP * ACCEL, d = aim - S.f, ad = Math.abs(d);
+    const vd = Math.min(CAP, Math.sqrt(2 * A * ad)) * Math.sign(d); // the fastest speed from which the picture can still stop on the aim
+    vel += clamp(vd - vel, -A * dt, A * dt);
+    const nf = S.f + vel * dt;
+    if (ad < 0.003 || (nf - aim) * (S.f - aim) < 0) { S.f = aim; vel = 0; } else S.f = nf; // arrives on the aim: no crossing, no chatter
     // The end of one chapter and the start of the next are a cut, not a blend: the follower crosses the gap in one step instead of creeping over it.
     const fl = Math.floor(S.f), c = chapterOf(clamp(fl, 0, total - 1)), end = off[c] + CH[c][side].n - 1;
-    if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) { S.f = dir > 0 ? off[c + 1] : end; S.cut = true; }
+    if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) { S.f = dir > 0 ? off[c + 1] : end; S.cut = true; vel = 0; }
   }
   if (motion) { want(); const t0 = performance.now(); draw(S.f); S.drawCall = performance.now() - t0; if (S.held.length < 60000) S.held.push(bitmaps.size); }
   crop();

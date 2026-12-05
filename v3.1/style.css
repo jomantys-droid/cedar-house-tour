@@ -1,5 +1,5 @@
 @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("fonts/cormorant.woff2") format("woff2"); }
-:root { --ink: #14161a; --paper: #f4f1eb; --gold: #b89a62; --ch: 380vh; --ch: 380lvh; --top: max(env(safe-area-inset-top), .5rem); --serif: "Cormorant Garamond", Georgia, serif; }
+:root { --ink: #14161a; --paper: #f4f1eb; --gold: #b89a62; --ch: 500vh; --ch: 500lvh; --top: max(env(safe-area-inset-top), .5rem); --serif: "Cormorant Garamond", Georgia, serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--ink); color: var(--paper); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
 body { min-height: 100vh; }
