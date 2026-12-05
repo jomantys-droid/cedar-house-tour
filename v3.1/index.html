@@ -9,11 +9,13 @@
 <meta name="theme-color" content="#14161a">
 <link rel="modulepreload" href="app.js">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 <script type="module" src="app.js"></script>
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'js';</script>
 </head>
 <body>
-<script type="application/json" id="manifest">{"standIn":true,"source":"real renders where landed, B1 preview elsewhere","chapters":[{"id":"drawn","name":"Drawn first","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":4115596},"l":{"n":150,"w":1280,"h":720,"bytes":4555954},"weight":1,"tone":"light"},{"id":"view","name":"The view","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":9784242},"l":{"n":150,"w":1280,"h":720,"bytes":8276074},"weight":1,"tone":"dark"},{"id":"living","name":"Living","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":5713260},"l":{"n":150,"w":1280,"h":720,"bytes":5659890},"weight":1,"tone":"dark"},{"id":"whole","name":"The whole house","src":"preview","p":{"n":210,"w":720,"h":1280,"bytes":2632586},"l":{"n":210,"w":1280,"h":720,"bytes":3113080},"weight":1.4,"tone":"dark"}],"rooms":[{"id":"hall","name":"Hall"},{"id":"stairs","name":"Stair"},{"id":"kitchen","name":"Kitchen"},{"id":"bedroom","name":"Bedroom"},{"id":"bathroom","name":"Bathroom"},{"id":"terrace","name":"Terrace"}],"landingTone":"light","crop":true}</script>
+<script>document.addEventListener("touchstart",function(){},{passive:true})</script><!-- iOS applies :active (the press effect) only when the page listens for touches -->
+<script type="application/json" id="manifest">{"standIn":true,"source":"real renders where landed, B1 preview elsewhere","chapters":[{"id":"drawn","name":"Drawn first","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":4115596},"l":{"n":150,"w":1280,"h":720,"bytes":4555954},"weight":1,"tone":"light"},{"id":"view","name":"The view","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":9784242},"l":{"n":150,"w":1280,"h":720,"bytes":8276074},"weight":1,"tone":"dark"},{"id":"living","name":"Living","src":"real","p":{"n":150,"w":720,"h":1280,"bytes":5713260},"l":{"n":150,"w":1280,"h":720,"bytes":5659890},"weight":1,"tone":"dark"},{"id":"whole","name":"The whole house","src":"real","p":{"n":210,"w":720,"h":1280,"bytes":6022220},"l":{"n":210,"w":1280,"h":720,"bytes":5914930},"weight":1.4,"tone":"light"}],"rooms":[{"id":"hall","name":"Hall"},{"id":"stairs","name":"Stair"},{"id":"kitchen","name":"Kitchen"},{"id":"bedroom","name":"Bedroom"},{"id":"bathroom","name":"Bathroom"},{"id":"terrace","name":"Terrace"}],"landingTone":"light","crop":true}</script>
 <header>
   <a class="brand" href="#top">The Cedar House</a>
   <button class="book" type="button" data-book>Book a viewing</button>
