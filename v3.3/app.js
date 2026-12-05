@@ -287,7 +287,10 @@ let snap = false, last = 0, running = false, runUntil = 0;
 // so no picture is skipped), speeding up and braking at ACCEL x CAP pictures/s^2 along v = sqrt(2 A d): it stops ON the target in about 0.1-0.25 s (no long exponential crawl).
 // ?cap=N (6-200) for comparing; the old follower was exponential (0.085 s) with a cap of 100.
 const capParam = Number(new URLSearchParams(location.search).get('cap'));
-const CAP = capParam >= 6 && capParam <= 200 ? capParam : 36, ACCEL = 4; // CAP counts MASTER frames a second: a chapter with in-between pictures (step 2) moves 2 x CAP pictures a second
+const qs = new URLSearchParams(location.search), FEEL_OLD = qs.get('feel') === 'old';
+// ?st=S: the spring's settle time in seconds (0.05-1, default 0.16): lower = lighter and quicker, higher = heavier and floatier. ?feel=old = the braking follower of v3.1-v3.3.
+const stParam = Number(qs.get('st')), SMOOTH = stParam >= 0.05 && stParam <= 1 ? stParam : 0.16;
+const CAP = capParam >= 6 && capParam <= 200 ? capParam : (FEEL_OLD ? 36 : 60), ACCEL = 4; // CAP counts MASTER frames a second: a chapter with in-between pictures (step 2) moves 2 x CAP pictures a second
 S.cap = CAP;
 const stepAt = (f) => CH[chapterOf(clamp(Math.floor(f), 0, total - 1))].step || 1; // pictures per master frame at picture f
 // picture position -> master frame position on B1's camera path (continuous): crop.json and steps.json are indexed by master frame
@@ -316,11 +319,23 @@ function tick(time) {
       for (let d = Math.round(S.f) + dir; d >= 0 && d < total && gap <= 8; d += dir) { if (bitmaps.has(d)) { reach = d; gap = 0; } else gap++; if ((d - tg) * dir >= 0) break; }
       aim = dir > 0 ? Math.min(tg, reach) : Math.max(tg, reach);
     }
-    const cp = CAP * stepAt(S.f), A = cp * ACCEL, d = aim - S.f, ad = Math.abs(d);
-    const vd = Math.min(cp, Math.sqrt(2 * A * ad)) * Math.sign(d); // the fastest speed from which the picture can still stop on the aim
-    vel += clamp(vd - vel, -A * dt, A * dt);
-    const nf = S.f + vel * dt;
-    if (ad < 0.003 || (nf - aim) * (S.f - aim) < 0) { S.f = aim; vel = 0; } else S.f = nf; // arrives on the aim: no crossing, no chatter
+    const cp = CAP * stepAt(S.f), d = aim - S.f, ad = Math.abs(d);
+    if (FEEL_OLD) {
+      const A = cp * ACCEL, vd = Math.min(cp, Math.sqrt(2 * A * ad)) * Math.sign(d); // the fastest speed from which the picture can still stop on the aim
+      vel += clamp(vd - vel, -A * dt, A * dt);
+      const nf = S.f + vel * dt;
+      if (ad < 0.003 || (nf - aim) * (S.f - aim) < 0) { S.f = aim; vel = 0; } else S.f = nf; // arrives on the aim: no crossing, no chatter
+    } else {
+      // A critically damped spring (smooth damp): it picks up and settles softly, with no hard stop at the end. The distance it
+      // chases is limited to cp * SMOOTH, so the speed stays near cp pictures a second at most.
+      const w = 2 / SMOOTH, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+      const ch = clamp(S.f - aim, -cp * SMOOTH, cp * SMOOTH), to = S.f - ch, t = (vel + w * ch) * dt;
+      vel = (vel - w * t) * e;
+      let nf = to + (ch + t) * e;
+      if ((aim - S.f > 0) === (nf > aim)) { nf = aim; vel = 0; } // never crosses the aim
+      if (Math.abs(nf - aim) < 0.002 && Math.abs(vel) < 0.05) { nf = aim; vel = 0; }
+      S.f = nf;
+    }
     // The end of one chapter and the start of the next are a cut, not a blend: the follower crosses the gap in one step instead of creeping over it.
     const fl = Math.floor(S.f), c = chapterOf(clamp(fl, 0, total - 1)), end = off[c] + CH[c][side].n - 1;
     if (S.f > end && c < CH.length - 1 && S.f < off[c + 1]) { S.f = dir > 0 ? off[c + 1] : end; S.cut = true; vel = 0; }
