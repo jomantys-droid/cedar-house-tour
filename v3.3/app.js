@@ -166,16 +166,16 @@ const stageEl = $('#stage');
 let reel = $('#reel'), reel2 = $('#reel2'), ctx = null, ctx2 = null, oldPair = null;
 // ---- motion-aware blend (v3.3 test): chapters with flow maps (manifest chapter.flow) blend by warping along the flow in a WebGL canvas above the pair; ?flow=0 turns it off
 const flowParam = new URLSearchParams(location.search).get('flow');   // 0: off; force: on and never drops back; default: on, drops back to the cross-fade if refreshes run late
-const FLOW_CH = flowParam === '0' ? -1 : CH.findIndex((c) => c.flow);
+const FLOW_ANY = flowParam !== '0' && CH.some((c) => c.flow); // every chapter with flow maps blends along them
 let flowLate = [];
 const flowSync = new URLSearchParams(location.search).get('flowsync') === '1';
 let fb = null, glc = null, glOK = null; // glOK: null = not tried, true = on, false = off for good (no WebGL, or the refreshes ran late)
-if (FLOW_CH >= 0) { try { fb = (await import('./flowblend.js')).makeFlowBlend(); } catch { fb = null; } }
-const flowFiles = { p: [], l: [] }, flowStarted = { p: false, l: false }, flowBmps = new Map(), flowBusy = new Set();
-async function flowFetch(sd) {
-  flowStarted[sd] = true;
-  const n = CH[FLOW_CH].flow[sd].n; let next = 0;
-  const worker = async () => { while (next < n) { const k = next++; try { const r = await fetch(`c${FLOW_CH + 1}/f${sd}/${String(k).padStart(3, '0')}.webp`); const b = await r.blob(); S.flowBytes += b.size; flowFiles[sd][k] = b; } catch { /* a missing map: that pair cross-fades */ } } };
+if (FLOW_ANY) { try { fb = (await import('./flowblend.js')).makeFlowBlend(); } catch { fb = null; } }
+const flowFiles = {}, flowStarted = {}, flowBmps = new Map(), flowBusy = new Set(); // keyed by side + chapter, e.g. 'p2'
+async function flowFetch(sd, c) {
+  const sc = sd + c; flowStarted[sc] = true; flowFiles[sc] = [];
+  const n = CH[c].flow[sd].n; let next = 0;
+  const worker = async () => { while (next < n) { const k = next++; try { const r = await fetch(`c${c + 1}/f${sd}/${String(k).padStart(3, '0')}.webp`); const b = await r.blob(); S.flowBytes += b.size; flowFiles[sc][k] = b; } catch { /* a missing map: that pair cross-fades */ } } };
   await Promise.all([worker(), worker(), worker()]);
 }
 let glFailed = false;
@@ -186,17 +186,20 @@ function ensureGL() {
   S.glRenderer = fb.renderer;
   return !!glc;
 }
-function flowLoad(k) { // is the flow map of pair k decoded? asks for it and the next ones; null until it is
-  if (!flowStarted[side]) flowFetch(side);
-  const key = (kk) => `${side}${kk}`;
+function flowLoad(c, k) { // is the flow map of pair k of chapter c decoded? asks for it and the next ones; null until it is
+  const sc = side + c;
+  if (!flowStarted[sc]) flowFetch(side, c);
+  // the next chapter's maps start loading when this one is past half way
+  const nc = c + dir; if (nc >= 0 && nc < CH.length && CH[nc].flow && !flowStarted[side + nc] && (dir > 0 ? k > CH[c].flow[side].n / 2 : k < CH[c].flow[side].n / 2)) flowFetch(side, nc);
+  const key = (kk) => `${sc}:${kk}`;
   for (let i = 0; i <= 12; i++) {
-    const kk = k + i * dir; if (kk < 0 || kk >= CH[FLOW_CH].flow[side].n) break;
-    if (!flowBmps.has(key(kk)) && flowFiles[side][kk] && !flowBusy.has(key(kk))) {
+    const kk = k + i * dir; if (kk < 0 || kk >= CH[c].flow[side].n) break;
+    if (!flowBmps.has(key(kk)) && flowFiles[sc][kk] && !flowBusy.has(key(kk))) {
       flowBusy.add(key(kk));
-      createImageBitmap(flowFiles[side][kk], { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then((bm) => { flowBmps.set(key(kk), bm); flowBusy.delete(key(kk)); }, () => flowBusy.delete(key(kk)));
+      createImageBitmap(flowFiles[sc][kk], { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then((bm) => { flowBmps.set(key(kk), bm); flowBusy.delete(key(kk)); }, () => flowBusy.delete(key(kk)));
     }
   }
-  for (const [kk, bm] of flowBmps) if (Math.abs(Number(kk.slice(1)) - k) > 40 || kk[0] !== side) { bm.close(); flowBmps.delete(kk); }
+  for (const [kk, bm] of flowBmps) { const [a, b] = kk.split(':'); if (a !== sc || Math.abs(Number(b) - k) > 40) { bm.close(); flowBmps.delete(kk); } }
   return flowBmps.get(key(k)) || null;
 }
 const still = $('#still');
@@ -238,8 +241,8 @@ function draw(f) {
   if (hi < 0 || hi === lo) hi = -1;
   let frac = hi < 0 ? 0 : Math.round(clamp((f - lo) / (hi - lo)) * 128) / 128;
   if (!blendOn && hi >= 0) { if (frac >= 0.5) lo = hi; hi = -1; frac = 0; }
-  let useFlow = false, fbm = null, fk = 0;
-  if (fb && glOK !== false && hi === lo + 1 && frac > 0 && frac < 1 && chapterOf(lo) === FLOW_CH && ensureGL()) { fk = lo - off[FLOW_CH]; fbm = flowLoad(fk); useFlow = !!fbm; }
+  let useFlow = false, fbm = null, fk = 0, fc = -1;
+  if (fb && glOK !== false && hi === lo + 1 && frac > 0 && frac < 1 && CH[fc = chapterOf(lo)].flow && ensureGL()) { fk = lo - off[fc]; fbm = flowLoad(fc, fk); useFlow = !!fbm; }
   const key = `${lo}:${hi}:${frac}:${useFlow ? 1 : 0}`;
   S.drawn = hi < 0 ? lo : lo + frac * (hi - lo);
   if (key === S.key) return true;
@@ -247,8 +250,8 @@ function draw(f) {
   const t0 = performance.now();
   let drew = false;
   if (useFlow) {
-    const fl = CH[FLOW_CH].flow, c = CH[FLOW_CH][side];
-    useFlow = fb.render(lo, bitmaps.get(lo), hi, bitmaps.get(hi), fk + (side === 'p' ? 0 : 1e6), fbm, frac, c.w, c.h, fl.vmax, flowSync);
+    const fl = CH[fc].flow, c = CH[fc][side];
+    useFlow = fb.render(lo, bitmaps.get(lo), hi, bitmaps.get(hi), fc * 1e4 + fk + (side === 'p' ? 0 : 1e6), fbm, frac, c.w, c.h, fl.vmax, flowSync);
     if (useFlow) { glc.style.display = ''; drew = true; S.flowDraws++; S.flowMs.push(performance.now() - t0); if (S.flowMs.length > 600) S.flowMs.shift(); }
   }
   S.flowOn = useFlow;
