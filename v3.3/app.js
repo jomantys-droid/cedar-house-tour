@@ -181,7 +181,7 @@ async function flowFetch(sd, c) {
 let glFailed = false;
 function ensureGL() {
   if (glc || glFailed || !fb) return !!glc;
-  const c = document.createElement('canvas'); c.className = 'reel'; c.setAttribute('aria-hidden', 'true'); c.style.display = 'none'; c.width = fw; c.height = fh;
+  const c = document.createElement('canvas'); c.className = 'reel gl'; c.setAttribute('aria-hidden', 'true'); c.style.display = 'none'; c.width = fw; c.height = fh;
   if (fb.attach(c)) { glc = c; stageEl.insertBefore(glc, reel2.nextSibling); glOK = true; } else glFailed = true;
   S.glRenderer = fb.renderer;
   return !!glc;
