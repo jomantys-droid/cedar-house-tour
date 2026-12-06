@@ -1,0 +1,671 @@
+{
+ "tris": 234400,
+ "mb": 5.37,
+ "materials": [
+  "anthurium_botany_01",
+  "c:mirror",
+  "calathea_orbifolia_01",
+  "cliff",
+  "f:potted_plant_01:potted_plant_01_leaves",
+  "f:potted_plant_01:potted_plant_01_pot",
+  "f:potted_plant_02:potted_plant_02_leaves",
+  "f:potted_plant_02:potted_plant_02_pot",
+  "flat_vc",
+  "furniture_atlas",
+  "garden",
+  "glass",
+  "grass",
+  "m:concrete",
+  "m:curtainCream",
+  "m:drive",
+  "m:led",
+  "m:oak",
+  "m:shade",
+  "m:stone",
+  "m:stoneWall",
+  "m:travertine",
+  "m:walnut",
+  "metal_vc",
+  "pachira_aquatica_01_bark",
+  "pachira_aquatica_01_leaves",
+  "pool tile",
+  "pool water",
+  "potted_plant_04",
+  "roof gravel",
+  "sea",
+  "terrace travertine",
+  "x:embers",
+  "x:flameCore",
+  "x:lampGlow",
+  "x:wick"
+ ],
+ "n_materials": 36,
+ "sun": {
+  "dir_to_sun_gltf": [
+   -0.337,
+   0.174,
+   0.925
+  ],
+  "light_travel_dir_gltf": [
+   0.337,
+   -0.174,
+   -0.925
+  ],
+  "color_linear": [
+   1.0,
+   0.42,
+   0.15
+  ],
+  "blender_strength_W_m2": 10.0,
+  "elevation_deg": 10.0,
+  "azimuth_deg_from_north_cw": 200.0,
+  "hdri": {
+   "file": "venice_sunset_2k.hdr",
+   "blender_mapping_rotation_deg": [
+    0.0,
+    0.0,
+    105.9
+   ],
+   "note": "film world = this HDRI under a node gradient (deep blue top -> pink-gold band low over the sea); sky fill 0.3"
+  }
+ },
+ "nodes": [
+  {
+   "name": "glass_ground",
+   "tris": 2651,
+   "mats": [
+    "glass"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "house_ground",
+   "tris": 50138,
+   "mats": [
+    "metal_vc",
+    "m:concrete",
+    "flat_vc",
+    "m:walnut",
+    "m:travertine",
+    "m:stone",
+    "m:oak",
+    "m:drive",
+    "m:stoneWall"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "curtains_ground",
+   "tris": 424,
+   "mats": [
+    "m:curtainCream"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "furniture",
+   "tris": 31392,
+   "mats": [
+    "furniture_atlas"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -3.15
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "still_plant_p03_potted_plant_02",
+   "tris": 3142,
+   "mats": [
+    "f:potted_plant_02:potted_plant_02_pot",
+    "f:potted_plant_02:potted_plant_02_leaves"
+   ],
+   "pivot_gltf": [
+    7.587,
+    0.021,
+    -7.508
+   ],
+   "where": "indoor",
+   "height_m": 0.92
+  },
+  {
+   "name": "still_plant_p01_potted_plant_01",
+   "tris": 3836,
+   "mats": [
+    "f:potted_plant_01:potted_plant_01_pot",
+    "f:potted_plant_01:potted_plant_01_leaves"
+   ],
+   "pivot_gltf": [
+    1.778,
+    0.021,
+    1.688
+   ],
+   "where": "indoor",
+   "height_m": 1.33
+  },
+  {
+   "name": "ground_garden",
+   "tris": 12,
+   "mats": [
+    "garden"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "terrace_pool",
+   "tris": 3504,
+   "mats": [
+    "terrace travertine",
+    "pool tile"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "pool_water",
+   "tris": 12,
+   "mats": [
+    "pool water"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "cliffs",
+   "tris": 17454,
+   "mats": [
+    "cliff"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "gold_line",
+   "tris": 0,
+   "mats": [],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "glass_first",
+   "tris": 544,
+   "mats": [
+    "glass"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "glass_upper",
+   "tris": 224,
+   "mats": [
+    "glass"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "house_first",
+   "tris": 40618,
+   "mats": [
+    "metal_vc",
+    "m:concrete",
+    "flat_vc",
+    "m:walnut",
+    "m:travertine",
+    "m:oak",
+    "m:stoneWall",
+    "c:mirror"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "house_roof",
+   "tris": 14478,
+   "mats": [
+    "metal_vc",
+    "m:concrete",
+    "roof gravel",
+    "flat_vc"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "house_rings",
+   "tris": 2096,
+   "mats": [
+    "metal_vc"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "curtains_first",
+   "tris": 3640,
+   "mats": [
+    "m:curtainCream"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "curtains_upper",
+   "tris": 840,
+   "mats": [
+    "m:curtainCream"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "still_plant_p04_potted_plant_02",
+   "tris": 5429,
+   "mats": [
+    "f:potted_plant_02:potted_plant_02_pot",
+    "f:potted_plant_02:potted_plant_02_leaves"
+   ],
+   "pivot_gltf": [
+    2.331,
+    3.321,
+    0.326
+   ],
+   "where": "indoor",
+   "height_m": 0.84
+  },
+  {
+   "name": "still_plant_p02_potted_plant_01",
+   "tris": 3836,
+   "mats": [
+    "f:potted_plant_01:potted_plant_01_pot",
+    "f:potted_plant_01:potted_plant_01_leaves"
+   ],
+   "pivot_gltf": [
+    7.48,
+    3.321,
+    -4.21
+   ],
+   "where": "indoor",
+   "height_m": 1.2
+  },
+  {
+   "name": "sun_direction",
+   "pos_gltf": [
+    -26.946,
+    13.892,
+    74.033
+   ]
+  },
+  {
+   "name": "wind_tree_01_pachira_aquatica_01",
+   "tris": 2958,
+   "mats": [
+    "pachira_aquatica_01_bark"
+   ],
+   "pivot_gltf": [
+    -7.067,
+    -0.545,
+    -5.507
+   ],
+   "where": "covered",
+   "height_m": 0.71
+  },
+  {
+   "name": "wind_tree_02_pachira_aquatica_01",
+   "tris": 1577,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    -6.492,
+    -0.53,
+    -5.401
+   ],
+   "where": "covered",
+   "height_m": 0.36
+  },
+  {
+   "name": "wind_tree_03_pachira_aquatica_01",
+   "tris": 1223,
+   "mats": [
+    "pachira_aquatica_01_bark"
+   ],
+   "pivot_gltf": [
+    -4.997,
+    -0.53,
+    -5.436
+   ],
+   "where": "covered",
+   "height_m": 0.75
+  },
+  {
+   "name": "wind_tree_04_pachira_aquatica_01",
+   "tris": 1317,
+   "mats": [
+    "pachira_aquatica_01_bark"
+   ],
+   "pivot_gltf": [
+    -3.496,
+    -0.53,
+    -5.342
+   ],
+   "where": "covered",
+   "height_m": 1.27
+  },
+  {
+   "name": "wind_tree_05_pachira_aquatica_01",
+   "tris": 2557,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    -2.236,
+    -0.53,
+    -5.473
+   ],
+   "where": "covered",
+   "height_m": 0.71
+  },
+  {
+   "name": "wind_plant_01_pachira_aquatica_01",
+   "tris": 1577,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    -7.6,
+    3.31,
+    3.7
+   ],
+   "where": "covered",
+   "height_m": 0.28
+  },
+  {
+   "name": "wind_plant_02_pachira_aquatica_01",
+   "tris": 3651,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    -6.9,
+    3.31,
+    3.7
+   ],
+   "where": "covered",
+   "height_m": 0.91
+  },
+  {
+   "name": "wind_plant_03_pachira_aquatica_01",
+   "tris": 2137,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    6.6,
+    3.31,
+    3.7
+   ],
+   "where": "covered",
+   "height_m": 0.41
+  },
+  {
+   "name": "wind_plant_04_pachira_aquatica_01",
+   "tris": 1577,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    7.0,
+    3.31,
+    3.7
+   ],
+   "where": "covered",
+   "height_m": 0.28
+  },
+  {
+   "name": "still_plant_01_anthurium_botany_01",
+   "tris": 2371,
+   "mats": [
+    "anthurium_botany_01"
+   ],
+   "pivot_gltf": [
+    4.15,
+    0.003,
+    0.35
+   ],
+   "where": "indoor",
+   "height_m": 0.8
+  },
+  {
+   "name": "still_plant_02_potted_plant_04",
+   "tris": 411,
+   "mats": [
+    "potted_plant_04"
+   ],
+   "pivot_gltf": [
+    7.6,
+    0.495,
+    -2.3
+   ],
+   "where": "indoor",
+   "height_m": 0.02
+  },
+  {
+   "name": "still_plant_03_pachira_aquatica_01",
+   "tris": 3651,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    3.2,
+    0.02,
+    1.75
+   ],
+   "where": "indoor",
+   "height_m": 1.57
+  },
+  {
+   "name": "still_plant_05_anthurium_botany_01",
+   "tris": 1995,
+   "mats": [
+    "anthurium_botany_01"
+   ],
+   "pivot_gltf": [
+    7.35,
+    3.32,
+    -3.0
+   ],
+   "where": "indoor",
+   "height_m": 0.61
+  },
+  {
+   "name": "still_plant_06_pachira_aquatica_01",
+   "tris": 2557,
+   "mats": [
+    "pachira_aquatica_01_leaves"
+   ],
+   "pivot_gltf": [
+    2.9,
+    3.32,
+    -7.4
+   ],
+   "where": "indoor",
+   "height_m": 0.63
+  },
+  {
+   "name": "still_plant_07_calathea_orbifolia_01",
+   "tris": 1206,
+   "mats": [
+    "calathea_orbifolia_01"
+   ],
+   "pivot_gltf": [
+    -0.6,
+    0.02,
+    -7.2
+   ],
+   "where": "indoor",
+   "height_m": 0.58
+  },
+  {
+   "name": "still_plant_08_potted_plant_04",
+   "tris": 1380,
+   "mats": [
+    "potted_plant_04"
+   ],
+   "pivot_gltf": [
+    3.2,
+    4.2,
+    -7.55
+   ],
+   "where": "indoor",
+   "height_m": 0.03
+  },
+  {
+   "name": "wind_plant_05_potted_plant_04",
+   "tris": 1187,
+   "mats": [
+    "potted_plant_04"
+   ],
+   "pivot_gltf": [
+    6.35,
+    0.95,
+    -5.75
+   ],
+   "where": "covered",
+   "height_m": 0.2
+  },
+  {
+   "name": "sea",
+   "tris": 8192,
+   "mats": [
+    "sea"
+   ],
+   "pivot_gltf": [
+    0.0,
+    -14.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "emissive_leds_fire",
+   "tris": 8592,
+   "mats": [
+    "m:led",
+    "m:shade",
+    "x:embers",
+    "x:flameCore",
+    "x:lampGlow",
+    "x:wick"
+   ],
+   "pivot_gltf": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  },
+  {
+   "name": "TEMPLATE_grass_clump",
+   "tris": 14,
+   "mats": [
+    "grass"
+   ],
+   "pivot_gltf": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "where": null,
+   "height_m": null
+  }
+ ],
+ "ao_samples": 64,
+ "ao_distance": 1.6,
+ "secs": 170
+}
