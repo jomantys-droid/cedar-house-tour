@@ -166,3 +166,8 @@ dialog::backdrop { background: rgb(10 12 16 / .7); }
 .lab b { position: absolute; left: 0; top: -22px; width: 1px; height: 22px; background: var(--ink); opacity: .55; transform: rotate(0deg); }
 .lab span { position: absolute; left: 6px; top: -34px; white-space: nowrap; font: 500 .6rem/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); text-shadow: 0 0 6px rgb(236 238 239 / .95), 0 0 2px rgb(236 238 239 / .9); }
 @media (prefers-reduced-motion: reduce) { #labels { display: none; } }
+
+/* link to the anatomy explorer (../anatomy/): the header one only where it fits */
+.hdr-r { display: flex; gap: .6rem; align-items: center; }
+.anat-link { order: -1; display: none; text-decoration: none; color: inherit; align-items: center; }
+@media (min-width: 900px) { .anat-link { display: inline-flex; } }

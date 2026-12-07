@@ -1,0 +1,2 @@
+Inter (variable, latin) by Rasmus Andersson, SIL Open Font License 1.1. File: @fontsource-variable/inter 5.3.1 via jsdelivr, 2026-12-07.
+OFL text: https://openfontlicense.org/open-font-license-official-text/
