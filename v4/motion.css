@@ -1,0 +1,51 @@
+/* motion.css: calm motion for the Cedar page, from agent-7/skills/motion-kit (tokens and values copied from motion-kit.css, 2026-12-05).
+   Rules: only transform/opacity; nothing touches the picture layer, the canvases or the engine's own styles (the beats' opacity is still set by app.js);
+   mouse-only hover; everything off under prefers-reduced-motion. No script is needed for any of it. */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  /* react-spring "default" (stiffness 170, damping 26) baked into linear() by MK.springLinear: settles in 720 ms, no overshoot (calm) */
+  --spring: linear(0, 0.0336, 0.1119, 0.2108, 0.3153, 0.4165, 0.5098, 0.5927, 0.6647, 0.7261, 0.7777, 0.8207, 0.856, 0.8849, 0.9083, 0.9272, 0.9424, 0.9546, 0.9642, 0.9719, 0.978, 0.9828, 0.9866, 0.9895, 0.9919, 0.9937, 0.9951, 0.9962, 0.9971, 0.9977, 0.9982, 0.9986, 0.999, 1);
+}
+
+/* ---- hover / press: buttons and the chapter strip ---- */
+.book, .ghost, .solid, #strip button, [role="tab"] {
+  transition: transform .2s var(--ease-out), background-color .2s, border-color .2s, opacity .2s, box-shadow .2s;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  .book:hover, .ghost:hover, .solid:hover { transform: translateY(-1px) scale(1.03); }
+  .solid:hover { box-shadow: 0 6px 18px rgb(89 99 109 / .35); }
+  #strip button:hover { transform: translateY(-3px); opacity: 1; }
+}
+.book:active, .ghost:active, .solid:active, #strip button:active, [role="tab"]:active { transform: scale(.96); transition-duration: .08s; }
+#strip button:not(:active):not(:hover) { transition-timing-function: var(--spring); transition-duration: .72s, .72s, .2s, .2s, .2s; } /* a soft spring back */
+
+/* ---- the chapter words arrive with each rest (app.js adds .on when a beat starts to show) ---- */
+.js .beat .words > *, .js .beat .final-actions { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
+.js .beat .words > hr { transform: scaleX(0); }
+.js .beat.on .words > *, .js .beat.on .final-actions { opacity: 1; transform: none; }
+.js .beat.on .words > :nth-child(2), .js .beat.on .final-actions { transition-delay: .07s; }
+.js .beat.on .words > :nth-child(3) { transition-delay: .14s; }
+.js .beat.on .words > :nth-child(4) { transition-delay: .21s; }
+.js .beat.on .words > :nth-child(5) { transition-delay: .28s; }
+.js .beat.on .words > :nth-child(n+6) { transition-delay: .35s; }
+
+/* ---- plan sheet, room photo, booking form: open and close smoothly (display and overlay switch at the end of the close) ---- */
+dialog { opacity: 0; transform: translateY(14px); transition: opacity .3s var(--ease-out), transform .32s var(--ease-out), display .32s allow-discrete, overlay .32s allow-discrete; }
+dialog[open] { opacity: 1; transform: none; }
+#book { transform: translateY(14px) scale(.97); }
+#book[open] { transform: none; }
+dialog::backdrop { background-color: rgb(10 12 16 / 0); transition: background-color .3s, display .32s allow-discrete, overlay .32s allow-discrete; }
+dialog[open]::backdrop { background-color: rgb(10 12 16 / .7); }
+@starting-style {
+  dialog[open] { opacity: 0; transform: translateY(14px); }
+  #book[open] { transform: translateY(14px) scale(.97); }
+  dialog[open]::backdrop { background-color: rgb(10 12 16 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book, .ghost, .solid, #strip button, [role="tab"], dialog, dialog::backdrop { transition: none !important; }
+  .book:hover, .ghost:hover, .solid:hover, #strip button:hover, .book:active, .ghost:active, .solid:active, #strip button:active { transform: none; }
+  .js .beat .words > *, .js .beat .final-actions, .js .beat .words > hr { opacity: 1; transform: none; transition: none; }
+  dialog, #book { transform: none; }
+}
