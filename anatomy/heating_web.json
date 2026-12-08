@@ -1,0 +1,5042 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "arrangement_note": "illustrative arrangement, not verified engineering design",
+ "conceptual": true,
+ "not_claimed": "No specifications, pipe diameters, operating temperatures, heating capacity, outputs, flow rates or verified engineering routes are claimed. Plate thickness (0.015) and lead / riser section are DISPLAY SIZES ONLY, chosen for legibility.",
+ "documented": "Nothing about Cedar heating is documented. Only the existing architectural geometry is \"existing-geometry\" (basis field).",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_heating.glb",
+ "display_size_note": "zone plate thickness (0.015) and lead / riser sections are display sizes only, not specifications",
+ "note": "append these records to explode_web.json objects (or load explode_web_h1.json, which already has the A1 + E1 + P1 + H1 records). opacity fade_in: invisible at e = 0.",
+ "switching": "independently switchable by sub-collection (zones / manifolds / risers / leads / open ends), by floor (h1_floor GF / FF) and by manifold (record field \"manifold\")",
+ "groups": [
+  {
+   "id": "zones",
+   "collection": "H1 zones",
+   "objects": 13,
+   "tris": 424
+  },
+  {
+   "id": "manifolds",
+   "collection": "H1 manifolds",
+   "objects": 3,
+   "tris": 36
+  },
+  {
+   "id": "risers",
+   "collection": "H1 risers",
+   "objects": 4,
+   "tris": 48
+  },
+  {
+   "id": "leads",
+   "collection": "H1 leads",
+   "objects": 49,
+   "tris": 1332
+  },
+  {
+   "id": "open ends",
+   "collection": "H1 open ends",
+   "objects": 2,
+   "tris": 24
+  }
+ ],
+ "toggles": {
+  "by_group": [
+   "zones",
+   "manifolds",
+   "risers",
+   "leads",
+   "open ends"
+  ],
+  "by_floor": [
+   "GF",
+   "FF"
+  ],
+  "by_manifold": [
+   "MF-G",
+   "MF-FW",
+   "MF-FE"
+  ]
+ },
+ "unresolved": [
+  {
+   "id": "UN-H-X-G1-S-C05a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "e1_object": "E1_S-C05a",
+   "cutout_xy": [
+    1.138,
+    1.262,
+    -1.95,
+    0.7
+   ],
+   "area_m2": 0.329,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G1-S-C05a-3",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "e1_object": "E1_S-C05a",
+   "cutout_xy": [
+    1.138,
+    2.012,
+    -1.95,
+    -1.838
+   ],
+   "area_m2": 0.098,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G1-S-C05b-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "e1_object": "E1_S-C05b",
+   "cutout_xy": [
+    -0.95,
+    1.262,
+    0.488,
+    0.612
+   ],
+   "area_m2": 0.274,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G1-S-C05d-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "e1_object": "E1_S-C05d",
+   "cutout_xy": [
+    1.138,
+    2.15,
+    -0.762,
+    -0.638
+   ],
+   "area_m2": 0.125,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-1",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    0.282,
+    0.422,
+    -0.293,
+    -0.198
+   ],
+   "area_m2": 0.013,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-2",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    0.277,
+    0.422,
+    -0.242,
+    0.238
+   ],
+   "area_m2": 0.07,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-3",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    -0.418,
+    -0.278,
+    -0.293,
+    -0.198
+   ],
+   "area_m2": 0.013,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-4",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    -0.423,
+    -0.278,
+    -0.242,
+    0.238
+   ],
+   "area_m2": 0.07,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-5",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    -0.423,
+    -0.283,
+    0.198,
+    0.293
+   ],
+   "area_m2": 0.013,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-Ottoman-6",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "Ottoman_01",
+   "cutout_xy": [
+    0.277,
+    0.417,
+    0.198,
+    0.293
+   ],
+   "area_m2": 0.013,
+   "reason": "existing hole in the screed cut by Ottoman_01 (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-anthurium-7",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "anthurium_botany_01_c",
+   "cutout_xy": [
+    0.961,
+    1.036,
+    -0.042,
+    0.038
+   ],
+   "area_m2": 0.006,
+   "reason": "existing hole in the screed cut by anthurium_botany_01_c (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-calathea-8",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "calathea_orbifolia_01_b",
+   "cutout_xy": [
+    -0.041,
+    0.039,
+    -0.043,
+    0.037
+   ],
+   "area_m2": 0.006,
+   "reason": "existing hole in the screed cut by calathea_orbifolia_01_b (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G1-pachira-9",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G1",
+   "zone": "UFH-G1",
+   "cut_by": "pachira_aquatica_01_bark_c",
+   "cutout_xy": [
+    1.921,
+    2.036,
+    -0.059,
+    0.056
+   ],
+   "area_m2": 0.013,
+   "reason": "existing hole in the screed cut by pachira_aquatica_01_bark_c (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G2-S-C05a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G2",
+   "zone": "UFH-G2",
+   "e1_object": "E1_S-C05a",
+   "cutout_xy": [
+    1.138,
+    1.75,
+    7.338,
+    7.462
+   ],
+   "area_m2": 0.076,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G2-S-C05a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G2",
+   "zone": "UFH-G2",
+   "e1_object": "E1_S-C05a",
+   "cutout_xy": [
+    1.138,
+    1.262,
+    1.75,
+    7.462
+   ],
+   "area_m2": 0.708,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G3a-S-C05f-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G3",
+   "zone": "UFH-G3a",
+   "e1_object": "E1_S-C05f",
+   "cutout_xy": [
+    6.938,
+    7.062,
+    0.85,
+    3.2
+   ],
+   "area_m2": 0.291,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G3b-S-C05e-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G3",
+   "zone": "UFH-G3b",
+   "e1_object": "E1_S-C05e",
+   "cutout_xy": [
+    2.85,
+    7.3,
+    -0.762,
+    -0.638
+   ],
+   "area_m2": 0.552,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G3b-S-C05f-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G3",
+   "zone": "UFH-G3b",
+   "e1_object": "E1_S-C05f",
+   "cutout_xy": [
+    6.938,
+    7.062,
+    -0.762,
+    0.65
+   ],
+   "area_m2": 0.175,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-HOLE-G3b-pachira-10",
+   "type": "screed-hole",
+   "decision": 11,
+   "floor": "GF",
+   "room": "G3",
+   "zone": "UFH-G3b",
+   "cut_by": "pachira_aquatica_01_bark_d",
+   "cutout_xy": [
+    3.915,
+    4.096,
+    -0.07,
+    0.063
+   ],
+   "area_m2": 0.024,
+   "reason": "existing hole in the screed cut by pachira_aquatica_01_bark_d (A1): zone goes around it; the spot is unresolved for heating; architecture unchanged",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-G4b-S-C07b-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "G4",
+   "zone": "UFH-G4b",
+   "e1_object": "E1_S-C07b",
+   "cutout_xy": [
+    3.138,
+    3.262,
+    6.25,
+    7.15
+   ],
+   "area_m2": 0.112,
+   "reason": "two-level crossing under an E1 conduit (3 mm): vertical separation and compatibility not verified; not approved, left as a gap",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4b-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4b-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4a-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4a-F-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4a-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G4a-R-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G4a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3a-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3a-F-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3a-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3a-R-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3a lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3b-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3b-F-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3b-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G3b-R-S-C07a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G3b lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-F-S-C05a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C05a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-F-S-C05c-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C05c",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-R-S-C05a-2",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C05a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-R-S-C05c-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C05c",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G1-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G1 lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G2-F-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G2 lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-X-LEAD-G2-R-S-C07a-1",
+   "type": "crossing-gap",
+   "decision": 4,
+   "floor": "GF",
+   "room": "-",
+   "zone": "UFH-G2 lead",
+   "e1_object": "E1_S-C07a",
+   "reason": "lead would pass over/under an E1 conduit (3 mm two-level crossing): not approved; the lead is interrupted here",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-BREAK-G4b-F-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G4b-R-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G4a-F-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G4a-R-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3a-F-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3a-F-INT_05",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3a-R-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3a-R-INT_05",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3b-F-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3b-F-INT_05",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3b-R-INT_03",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G3b-R-INT_05",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G1-F-INT_01",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-BREAK-G1-R-INT_01",
+   "type": "passage-break",
+   "decision": "-",
+   "floor": "GF",
+   "room": "-",
+   "basis": "unresolved",
+   "status": "unresolved",
+   "conceptual": true,
+   "reason": "open passage without screed (as E1): the pass is not modelled"
+  },
+  {
+   "id": "UN-H-SOURCE",
+   "type": "record",
+   "decision": 1,
+   "basis": "unresolved",
+   "reason": "heat source undrawn and unresolved (SRC-A); separate from the P1 hot-water source; only two open-end markers at MF-G",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-SLAB-CROSSING",
+   "type": "record",
+   "decision": 5,
+   "basis": "unresolved",
+   "reason": "riser crossing of the FF slab build-up (z 2.84-3.31) not drawn",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-MANIFOLD-LINKS",
+   "type": "record",
+   "decision": 3,
+   "basis": "unresolved",
+   "reason": "manifold <-> riser links through the wall finish and manifold -> screed drops are point crossings: not drawn",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-TOWEL-RAIL",
+   "type": "record",
+   "decision": 8,
+   "basis": "existing-geometry",
+   "reason": "x:rail exists in the model; heated or not unknown; nothing invented, no connection",
+   "status": "unresolved",
+   "conceptual": false
+  },
+  {
+   "id": "UN-H-FIREPLACE",
+   "type": "record",
+   "decision": 9,
+   "basis": "existing-geometry",
+   "reason": "x:flameCore / hearth GF_BUILTIN_09 exist; type unknown, no flue; excluded from the heating system",
+   "status": "unresolved",
+   "conceptual": false
+  },
+  {
+   "id": "UN-H-GLASS-BEHIND-HEARTH",
+   "type": "record",
+   "decision": 10,
+   "basis": "existing-geometry",
+   "reason": "GF_GLASS_EXT_E_01 preserved untouched behind the travertine cladding; window or not unresolved",
+   "status": "unresolved",
+   "conceptual": false
+  },
+  {
+   "id": "UN-H-CONTROLS",
+   "type": "record",
+   "decision": "-",
+   "basis": "unresolved",
+   "reason": "no thermostats or controls modelled; no positions guessed",
+   "status": "unresolved",
+   "conceptual": true
+  },
+  {
+   "id": "UN-H-UNHEATED-OUTDOOR",
+   "type": "record",
+   "decision": 7,
+   "basis": "existing-geometry",
+   "reason": "G5 west wing, G6 porch, F5 balcony: unheated by decision (no zones)",
+   "status": "unresolved",
+   "conceptual": false
+  },
+  {
+   "id": "UN-H-UNDER-FIXTURES",
+   "type": "record",
+   "decision": 6,
+   "basis": "existing-geometry",
+   "reason": "no zones under the bath, hearth, kitchen units, bed platform",
+   "status": "unresolved",
+   "conceptual": false
+  },
+  {
+   "id": "UN-H-KITCHEN-STRIPS",
+   "type": "record",
+   "decision": 13,
+   "basis": "existing-geometry",
+   "reason": "floor strips beside the island (x 2.85-3.6 and 6.8-7.75, y 5.0-6.2): unheated",
+   "status": "unresolved",
+   "conceptual": false
+  }
+ ],
+ "area_by_room_m2": {
+  "G1": {
+   "planned": 8.215,
+   "removed_by_decision_4": 0.782,
+   "removed_by_decision_11_extra": 0.194,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 7.239,
+   "removed_total": 0.976
+  },
+  "G2": {
+   "planned": 9.3,
+   "removed_by_decision_4": 0.769,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 8.531,
+   "removed_total": 0.769
+  },
+  "G3": {
+   "planned": 22.027,
+   "removed_by_decision_4": 1.003,
+   "removed_by_decision_11_extra": 0.024,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 21.0,
+   "removed_total": 1.027
+  },
+  "G4": {
+   "planned": 9.345,
+   "removed_by_decision_4": 0.112,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 9.233,
+   "removed_total": 0.112
+  },
+  "F1": {
+   "planned": 34.76,
+   "removed_by_decision_4": 0.0,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 34.76,
+   "removed_total": 0.0
+  },
+  "F2": {
+   "planned": 16.318,
+   "removed_by_decision_4": 0.0,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.013,
+   "after": 16.305,
+   "removed_total": 0.013
+  },
+  "F3": {
+   "planned": 13.52,
+   "removed_by_decision_4": 0.0,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 13.52,
+   "removed_total": 0.0
+  },
+  "F4": {
+   "planned": 14.2,
+   "removed_by_decision_4": 0.0,
+   "removed_by_decision_11_extra": 0.0,
+   "removed_by_a1_seam_split": 0.0,
+   "after": 14.2,
+   "removed_total": 0.0
+  }
+ },
+ "owner_decisions": {
+  "1": "heat source: open, UNDRAWN, unresolved end (SRC-A); NOT connected to or shared with the plumbing hot-water source",
+  "2": "conceptual underfloor heating in all heated rooms",
+  "3": "three conceptual manifolds (D-A), risers in the INT_03/INT_07 stack: illustrative arrangement, not verified engineering design",
+  "4": "the GF two-level crossings under the E1 conduits are NOT approved: gaps / cut-outs, recorded unresolved",
+  "5": "riser slab crossing unresolved, not drawn through the slab",
+  "6": "no zones under the bath, fireplace/hearth, kitchen units or bed platform",
+  "7": "west wing, porch and balcony unheated",
+  "8": "towel rail unresolved; nothing invented, no connection",
+  "9": "fireplace excluded from the heating system",
+  "10": "glass behind the fireplace (GF_GLASS_EXT_E_01) preserved, classification unresolved",
+  "11": "zones go around the screed holes (ottoman, plants); those spots unresolved",
+  "12": "flat zone plates (not serpentine tubes); leads as thin prisms where they cross nothing refused",
+  "13": "kitchen strips beside the island unheated"
+ },
+ "objects": {
+  "H1_ZONE-G1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -0.95,
+     -0.068,
+     -0.7
+    ],
+    [
+     2.15,
+     -0.053,
+     1.95
+    ]
+   ],
+   "id": "H1_ZONE-G1",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G1 (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 7.239,
+   "area_planned_m2": 8.215,
+   "cutouts": [
+    "UN-H-X-G1-S-C05a-2",
+    "UN-H-X-G1-S-C05a-3",
+    "UN-H-X-G1-S-C05b-1",
+    "UN-H-X-G1-S-C05d-1",
+    "UN-H-HOLE-G1-Ottoman-1",
+    "UN-H-HOLE-G1-Ottoman-2",
+    "UN-H-HOLE-G1-Ottoman-3",
+    "UN-H-HOLE-G1-Ottoman-4",
+    "UN-H-HOLE-G1-Ottoman-5",
+    "UN-H-HOLE-G1-Ottoman-6",
+    "UN-H-HOLE-G1-anthurium-7",
+    "UN-H-HOLE-G1-calathea-8",
+    "UN-H-HOLE-G1-pachira-9"
+   ],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-G2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.2,
+     -0.068,
+     -7.75
+    ],
+    [
+     1.75,
+     -0.053,
+     -1.75
+    ]
+   ],
+   "id": "H1_ZONE-G2",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G2 (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 8.531,
+   "area_planned_m2": 9.3,
+   "cutouts": [
+    "UN-H-X-G2-S-C05a-1",
+    "UN-H-X-G2-S-C05a-2"
+   ],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-G3a": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.85,
+     -0.068,
+     -3.2
+    ],
+    [
+     7.3,
+     -0.053,
+     -0.85
+    ]
+   ],
+   "id": "H1_ZONE-G3a",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G3a (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 10.166,
+   "area_planned_m2": 10.457,
+   "cutouts": [
+    "UN-H-X-G3a-S-C05f-1"
+   ],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-G3b": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.85,
+     -0.068,
+     -0.65
+    ],
+    [
+     7.3,
+     -0.053,
+     1.95
+    ]
+   ],
+   "id": "H1_ZONE-G3b",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G3b (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 10.834,
+   "area_planned_m2": 11.57,
+   "cutouts": [
+    "UN-H-X-G3b-S-C05e-1",
+    "UN-H-X-G3b-S-C05f-1",
+    "UN-H-HOLE-G3b-pachira-10"
+   ],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-G4a": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.05,
+     -0.068,
+     -4.95
+    ],
+    [
+     7.75,
+     -0.053,
+     -3.9
+    ]
+   ],
+   "id": "H1_ZONE-G4a",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G4a (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 4.935,
+   "area_planned_m2": 4.935,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-G4b": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.85,
+     -0.068,
+     -7.15
+    ],
+    [
+     7.75,
+     -0.053,
+     -6.25
+    ]
+   ],
+   "id": "H1_ZONE-G4b",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-G4b (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 4.298,
+   "area_planned_m2": 4.41,
+   "cutouts": [
+    "UN-H-X-G4b-S-C07b-1"
+   ],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F1a": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.65,
+     3.222,
+     -7.25
+    ],
+    [
+     -1.7,
+     3.237,
+     -2.85
+    ]
+   ],
+   "id": "H1_ZONE-F1a",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F1a (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 17.38,
+   "area_planned_m2": 17.38,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F1b": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.65,
+     3.222,
+     -2.65
+    ],
+    [
+     -1.7,
+     3.237,
+     1.75
+    ]
+   ],
+   "id": "H1_ZONE-F1b",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F1b (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 17.38,
+   "area_planned_m2": 17.38,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F2a": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.42,
+     3.222,
+     -5.95
+    ],
+    [
+     1.95,
+     3.237,
+     -1.35
+    ]
+   ],
+   "id": "H1_ZONE-F2a",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F2a (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 7.038,
+   "area_planned_m2": 7.038,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F2b": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -0.95,
+     3.222,
+     -1.25
+    ],
+    [
+     1.95,
+     3.237,
+     1.95
+    ]
+   ],
+   "id": "H1_ZONE-F2b",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F2b (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 9.267,
+   "area_planned_m2": 9.28,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F3a": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.55,
+     3.222,
+     -1.15
+    ],
+    [
+     7.75,
+     3.237,
+     1.45
+    ]
+   ],
+   "id": "H1_ZONE-F3a",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F3a (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 10.92,
+   "area_planned_m2": 10.92,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F3b": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.45,
+     3.222,
+     -3.25
+    ],
+    [
+     7.75,
+     3.237,
+     -1.25
+    ]
+   ],
+   "id": "H1_ZONE-F3b",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F3b (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 2.6,
+   "area_planned_m2": 2.6,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_ZONE-F4": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.75,
+     3.222,
+     -7.75
+    ],
+    [
+     6.3,
+     3.237,
+     -3.75
+    ]
+   ],
+   "id": "H1_ZONE-F4",
+   "type": "zone-plate",
+   "toggle_group": "zones",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "underfloor heating zone UFH-F4 (flat plate in the floor screed; plate thickness is a display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": 14.2,
+   "area_planned_m2": 14.2,
+   "cutouts": [],
+   "material": "h1_E8A66A",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4b-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -6.258
+    ],
+    [
+     3.05,
+     -0.0525,
+     -5.992
+    ]
+   ],
+   "id": "H1_LEAD-G4b-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G4b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4b-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -6.298
+    ],
+    [
+     3.05,
+     -0.0525,
+     -6.032
+    ]
+   ],
+   "id": "H1_LEAD-G4b-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G4b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4a-F1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.102,
+     -0.0685,
+     -6.298
+    ],
+    [
+     2.13,
+     -0.0525,
+     -5.892
+    ]
+   ],
+   "id": "H1_LEAD-G4a-F1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G4a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4a-F2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.908
+    ],
+    [
+     2.788,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G4a-F2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G4a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4a-F3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.772,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.05,
+     -0.0525,
+     -3.892
+    ]
+   ],
+   "id": "H1_LEAD-G4a-F3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G4a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4a-R1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.948
+    ],
+    [
+     2.828,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G4a-R1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G4a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G4a-R2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.812,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.05,
+     -0.0525,
+     -3.932
+    ]
+   ],
+   "id": "H1_LEAD-G4a-R2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G4a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-F1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.012,
+     -0.0685,
+     -6.388
+    ],
+    [
+     2.13,
+     -0.0525,
+     -5.792
+    ]
+   ],
+   "id": "H1_LEAD-G3a-F1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-F2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.808
+    ],
+    [
+     2.698,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G3a-F2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-F3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.682,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.868,
+     -0.0525,
+     -3.611
+    ]
+   ],
+   "id": "H1_LEAD-G3a-F3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-F4": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.852,
+     -0.0685,
+     -3.389
+    ],
+    [
+     3.868,
+     -0.0525,
+     -3.2
+    ]
+   ],
+   "id": "H1_LEAD-G3a-F4",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-R1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.052,
+     -0.0685,
+     -6.348
+    ],
+    [
+     2.13,
+     -0.0525,
+     -5.832
+    ]
+   ],
+   "id": "H1_LEAD-G3a-R1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-R2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.848
+    ],
+    [
+     2.738,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G3a-R2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-R3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.722,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.908,
+     -0.0525,
+     -3.611
+    ]
+   ],
+   "id": "H1_LEAD-G3a-R3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3a-R4": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.892,
+     -0.0685,
+     -3.389
+    ],
+    [
+     3.908,
+     -0.0525,
+     -3.2
+    ]
+   ],
+   "id": "H1_LEAD-G3a-R4",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-F1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.922,
+     -0.0685,
+     -6.478
+    ],
+    [
+     2.13,
+     -0.0525,
+     -5.692
+    ]
+   ],
+   "id": "H1_LEAD-G3b-F1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-F2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.708
+    ],
+    [
+     2.608,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G3b-F2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-F3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.592,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.708,
+     -0.0525,
+     -3.611
+    ]
+   ],
+   "id": "H1_LEAD-G3b-F3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-F4": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.692,
+     -0.0685,
+     -3.389
+    ],
+    [
+     3.708,
+     -0.0525,
+     -0.642
+    ]
+   ],
+   "id": "H1_LEAD-G3b-F4",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-R1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.962,
+     -0.0685,
+     -6.438
+    ],
+    [
+     2.13,
+     -0.0525,
+     -5.732
+    ]
+   ],
+   "id": "H1_LEAD-G3b-R1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-R2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.511,
+     -0.0685,
+     -5.748
+    ],
+    [
+     2.648,
+     -0.0525,
+     -5.67
+    ]
+   ],
+   "id": "H1_LEAD-G3b-R2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-R3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.632,
+     -0.0685,
+     -5.53
+    ],
+    [
+     3.748,
+     -0.0525,
+     -3.611
+    ]
+   ],
+   "id": "H1_LEAD-G3b-R3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G3b-R4": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.732,
+     -0.0685,
+     -3.389
+    ],
+    [
+     3.748,
+     -0.0525,
+     -0.682
+    ]
+   ],
+   "id": "H1_LEAD-G3b-R4",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G1-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.27,
+     -0.0685,
+     -6.568
+    ],
+    [
+     2.13,
+     -0.0525,
+     -1.492
+    ]
+   ],
+   "id": "H1_LEAD-G1-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G1 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G1-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.27,
+     -0.0685,
+     -6.528
+    ],
+    [
+     2.13,
+     -0.0525,
+     -1.452
+    ]
+   ],
+   "id": "H1_LEAD-G1-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G1 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G2-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.75,
+     -0.0685,
+     -6.658
+    ],
+    [
+     2.13,
+     -0.0525,
+     -6.642
+    ]
+   ],
+   "id": "H1_LEAD-G2-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-G2 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-G2-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.75,
+     -0.0685,
+     -6.618
+    ],
+    [
+     2.13,
+     -0.0525,
+     -6.602
+    ]
+   ],
+   "id": "H1_LEAD-G2-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-G2 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F2a-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.892,
+     3.2215,
+     -6.208
+    ],
+    [
+     2.24,
+     3.2375,
+     -5.95
+    ]
+   ],
+   "id": "H1_LEAD-F2a-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F2a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F2a-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.932,
+     3.2215,
+     -6.168
+    ],
+    [
+     2.24,
+     3.2375,
+     -5.95
+    ]
+   ],
+   "id": "H1_LEAD-F2a-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F2a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F2b-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.282,
+     3.2215,
+     -6.308
+    ],
+    [
+     2.24,
+     3.2375,
+     -1.25
+    ]
+   ],
+   "id": "H1_LEAD-F2b-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F2b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F2b-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.322,
+     3.2215,
+     -6.268
+    ],
+    [
+     2.24,
+     3.2375,
+     -1.25
+    ]
+   ],
+   "id": "H1_LEAD-F2b-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F2b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-F1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.11,
+     3.2215,
+     -6.708
+    ],
+    [
+     2.24,
+     3.2375,
+     -6.692
+    ]
+   ],
+   "id": "H1_LEAD-F1b-F1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-F2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.09,
+     3.2215,
+     -6.708
+    ],
+    [
+     0.09,
+     3.2375,
+     -6.692
+    ]
+   ],
+   "id": "H1_LEAD-F1b-F2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-F3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.7,
+     3.2215,
+     -6.708
+    ],
+    [
+     -1.11,
+     3.2375,
+     1.608
+    ]
+   ],
+   "id": "H1_LEAD-F1b-F3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-R1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.11,
+     3.2215,
+     -6.668
+    ],
+    [
+     2.24,
+     3.2375,
+     -6.652
+    ]
+   ],
+   "id": "H1_LEAD-F1b-R1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-R2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.09,
+     3.2215,
+     -6.668
+    ],
+    [
+     0.09,
+     3.2375,
+     -6.652
+    ]
+   ],
+   "id": "H1_LEAD-F1b-R2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1b-R3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.7,
+     3.2215,
+     -6.668
+    ],
+    [
+     -1.11,
+     3.2375,
+     1.648
+    ]
+   ],
+   "id": "H1_LEAD-F1b-R3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-F1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.11,
+     3.2215,
+     -6.808
+    ],
+    [
+     2.24,
+     3.2375,
+     -6.792
+    ]
+   ],
+   "id": "H1_LEAD-F1a-F1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-F2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.09,
+     3.2215,
+     -6.808
+    ],
+    [
+     0.09,
+     3.2375,
+     -6.792
+    ]
+   ],
+   "id": "H1_LEAD-F1a-F2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-F3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.7,
+     3.2215,
+     -6.808
+    ],
+    [
+     -1.11,
+     3.2375,
+     -6.292
+    ]
+   ],
+   "id": "H1_LEAD-F1a-F3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-R1": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.11,
+     3.2215,
+     -6.768
+    ],
+    [
+     2.24,
+     3.2375,
+     -6.752
+    ]
+   ],
+   "id": "H1_LEAD-F1a-R1",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-R2": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.09,
+     3.2215,
+     -6.768
+    ],
+    [
+     0.09,
+     3.2375,
+     -6.752
+    ]
+   ],
+   "id": "H1_LEAD-F1a-R2",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F1a-R3": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.7,
+     3.2215,
+     -6.768
+    ],
+    [
+     -1.11,
+     3.2375,
+     -6.252
+    ]
+   ],
+   "id": "H1_LEAD-F1a-R3",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F1",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F1a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F3a-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.552,
+     3.2215,
+     -6.2
+    ],
+    [
+     6.308,
+     3.2375,
+     -1.15
+    ]
+   ],
+   "id": "H1_LEAD-F3a-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F3a-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.592,
+     3.2215,
+     -6.2
+    ],
+    [
+     6.348,
+     3.2375,
+     -1.15
+    ]
+   ],
+   "id": "H1_LEAD-F3a-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F3a (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F3b-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.56,
+     3.2215,
+     -6.328
+    ],
+    [
+     6.958,
+     3.2375,
+     -3.25
+    ]
+   ],
+   "id": "H1_LEAD-F3b-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F3b-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.56,
+     3.2215,
+     -6.368
+    ],
+    [
+     6.998,
+     3.2375,
+     -3.25
+    ]
+   ],
+   "id": "H1_LEAD-F3b-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F3",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F3b (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F4-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.56,
+     3.2215,
+     -6.558
+    ],
+    [
+     2.75,
+     3.2375,
+     -6.542
+    ]
+   ],
+   "id": "H1_LEAD-F4-F",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "flow lead of UFH-F4 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_LEAD-F4-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.56,
+     3.2215,
+     -6.598
+    ],
+    [
+     2.75,
+     3.2375,
+     -6.582
+    ]
+   ],
+   "id": "H1_LEAD-F4-R",
+   "type": "lead",
+   "toggle_group": "leads",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "return lead of UFH-F4 (thin prism, display size only) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_C9702F",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_MF-G": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.181,
+     0.25,
+     -6.95
+    ],
+    [
+     2.299,
+     0.85,
+     -6.15
+    ]
+   ],
+   "id": "H1_MF-G",
+   "type": "manifold",
+   "toggle_group": "manifolds",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "conceptual manifold MF-G on GF_WALL_INT_03 stair-hall face x 2.301 (surface object) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_MF-FW": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.181,
+     3.55,
+     -6.88
+    ],
+    [
+     2.299,
+     4.15,
+     -6.15
+    ]
+   ],
+   "id": "H1_MF-FW",
+   "type": "manifold",
+   "toggle_group": "manifolds",
+   "floor": "FF",
+   "manifold": "MF-FW",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_07_L3_FINISH_B",
+   "conceptual": true,
+   "label": "conceptual manifold MF-FW on FF_WALL_INT_07 landing face x 2.301 (surface object) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_MF-FE": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.501,
+     3.55,
+     -6.6
+    ],
+    [
+     2.619,
+     4.15,
+     -6.15
+    ]
+   ],
+   "id": "H1_MF-FE",
+   "type": "manifold",
+   "toggle_group": "manifolds",
+   "floor": "FF",
+   "manifold": "MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F4",
+   "host_layer": "FF_WALL_INT_07_L1_FINISH_A",
+   "conceptual": true,
+   "label": "conceptual manifold MF-FE on FF_WALL_INT_07 bathroom face x 2.499 (surface object) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_HR-F-GF": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.33,
+     0.86,
+     -6.26
+    ],
+    [
+     2.35,
+     2.84,
+     -6.24
+    ]
+   ],
+   "id": "H1_HR-F-GF",
+   "type": "riser",
+   "toggle_group": "risers",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser HR-F (flow) in the wall structure; its crossing of the FF slab is NOT drawn (unresolved) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_HR-F-FF": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.33,
+     3.31,
+     -6.26
+    ],
+    [
+     2.35,
+     3.86,
+     -6.24
+    ]
+   ],
+   "id": "H1_HR-F-FF",
+   "type": "riser",
+   "toggle_group": "risers",
+   "floor": "FF",
+   "manifold": "MF-FW/MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2/F4",
+   "host_layer": "FF_WALL_INT_07_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser HR-F (flow) in the wall structure; its crossing of the FF slab is NOT drawn (unresolved) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_HR-R-GF": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.45,
+     0.86,
+     -6.26
+    ],
+    [
+     2.47,
+     2.84,
+     -6.24
+    ]
+   ],
+   "id": "H1_HR-R-GF",
+   "type": "riser",
+   "toggle_group": "risers",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser HR-R (return) in the wall structure; its crossing of the FF slab is NOT drawn (unresolved) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_HR-R-FF": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.45,
+     3.31,
+     -6.26
+    ],
+    [
+     2.47,
+     3.86,
+     -6.24
+    ]
+   ],
+   "id": "H1_HR-R-FF",
+   "type": "riser",
+   "toggle_group": "risers",
+   "floor": "FF",
+   "manifold": "MF-FW/MF-FE",
+   "status": "modelled",
+   "basis": "conceptual",
+   "room": "F2/F4",
+   "host_layer": "FF_WALL_INT_07_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser HR-R (return) in the wall structure; its crossing of the FF slab is NOT drawn (unresolved) - illustrative arrangement, not verified engineering design",
+   "reason": null,
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_9C4F1E",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_OE-SRC-F": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.23,
+     0.44,
+     -6.971
+    ],
+    [
+     2.25,
+     0.46,
+     -6.951
+    ]
+   ],
+   "id": "H1_OE-SRC-F",
+   "type": "open-end",
+   "toggle_group": "open ends",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "unresolved",
+   "basis": "unresolved",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "open, unresolved end at MF-G: the heat source is UNDRAWN (SRC-A) and is NOT connected to or shared with the plumbing hot-water source",
+   "reason": "heat source unresolved (decision 1)",
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_8C8C8C",
+   "view": [
+    "heating"
+   ]
+  },
+  "H1_OE-SRC-R": {
+   "glb": "cedar_heating.glb",
+   "web_group": "heating",
+   "group": "h1_heating",
+   "kind": "heating",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.23,
+     0.64,
+     -6.971
+    ],
+    [
+     2.25,
+     0.66,
+     -6.951
+    ]
+   ],
+   "id": "H1_OE-SRC-R",
+   "type": "open-end",
+   "toggle_group": "open ends",
+   "floor": "GF",
+   "manifold": "MF-G",
+   "status": "unresolved",
+   "basis": "unresolved",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "open, unresolved end at MF-G: the heat source is UNDRAWN (SRC-A) and is NOT connected to or shared with the plumbing hot-water source",
+   "reason": "heat source unresolved (decision 1)",
+   "area_m2": null,
+   "area_planned_m2": null,
+   "cutouts": null,
+   "material": "h1_8C8C8C",
+   "view": [
+    "heating"
+   ]
+  }
+ }
+}
