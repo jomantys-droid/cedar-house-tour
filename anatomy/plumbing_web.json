@@ -1,0 +1,1078 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "conceptual": true,
+ "not_claimed": "No pipe diameters, gradients, connections, equipment specifications, products or compliance are claimed. Pipe thickness in the model is a DISPLAY SIZE ONLY (display_size_m), chosen for legibility.",
+ "verification": "WS1 and every modelled run are conceptual and require technical verification.",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_plumbing.glb",
+ "display_size_note": "pipe thickness in the GLB is a display size only (display_size_m); it is not a pipe diameter",
+ "note": "append these records to explode_web.json objects (or load explode_web_p1.json, which already has the A1 + E1 + P1 records). opacity fade_in: invisible at e = 0.",
+ "systems": [
+  {
+   "id": "supply-cold",
+   "colour": "#4F86C6",
+   "collection": "P1 supply-cold",
+   "objects": 6,
+   "tris": 168
+  },
+  {
+   "id": "hot",
+   "colour": "#C8574B",
+   "collection": "P1 hot",
+   "objects": 5,
+   "tris": 140
+  },
+  {
+   "id": "waste",
+   "colour": "#8A7560",
+   "collection": "P1 waste",
+   "objects": 6,
+   "tris": 168
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "UN-BASIN-SUPPLY",
+   "decision": 9,
+   "room": "F4",
+   "reason": "basin cold / hot connections: no tap modelled; the gap behind the vanity is not a pipe route"
+  },
+  {
+   "id": "UN-BASIN-WASTE",
+   "decision": "2, 9",
+   "room": "F4",
+   "reason": "basin wastes: no route outside the slab and no route behind the vanity"
+  },
+  {
+   "id": "UN-BATH-WASTE-ROUTE",
+   "decision": 2,
+   "room": "F4",
+   "reason": "from the bath connection stub to WS1: would need the FF slab; no other layer fits"
+  },
+  {
+   "id": "UN-BATH-TRAP",
+   "decision": 6,
+   "room": "F4",
+   "reason": "no void under the freestanding bath; trap not modelled"
+  },
+  {
+   "id": "UN-BATH-FILLER",
+   "decision": "4, 9 (context)",
+   "room": "F4",
+   "reason": "no bath tap / filler modelled: cold and hot end at open ends inside the bath footprint (screed)"
+  },
+  {
+   "id": "UN-HOT-SOURCE",
+   "decision": 4,
+   "room": "-",
+   "reason": "no hot-water unit anywhere: the hot pipe starts at an open end in the E wall"
+  },
+  {
+   "id": "UN-SUPPLY-OUTSIDE",
+   "decision": 3,
+   "room": "-",
+   "reason": "outside / below the E wall: no route, meter or stop valve in the model"
+  },
+  {
+   "id": "UN-SLAB-CROSSINGS",
+   "decision": 2,
+   "room": "-",
+   "reason": "cold / hot risers and WS1 between the GF wall top and the FF screed / FF wall: not modelled (no geometry in the FF slab); a penetration would need technical verification"
+  },
+  {
+   "id": "UN-WS1-BOTTOM",
+   "decision": 7,
+   "room": "-",
+   "reason": "how waste leaves the house below the E wall base: unresolved, no underground connection"
+  },
+  {
+   "id": "UN-WS1-VENT",
+   "decision": 7,
+   "room": "-",
+   "reason": "no roof vent in the model: stack top open"
+  },
+  {
+   "id": "UN-OUTDOOR-TAPS",
+   "decision": 8,
+   "room": "G5 / F5 / garden",
+   "reason": "none modelled; interface: would need a supply branch from the E wall entry zone (not drawn)"
+  },
+  {
+   "id": "UN-BALCONY-DRAIN",
+   "decision": 8,
+   "room": "F5",
+   "reason": "no drain or outlet on the cantilever balcony; interface: the roof/balcony drainage layer (A1 downpipes are on the E/N facades)"
+  },
+  {
+   "id": "UN-POOL-EQUIPMENT",
+   "decision": 8,
+   "room": "site",
+   "reason": "pump / filter / heating / backwash not modelled; interface: site, ~9 m south of the house"
+  },
+  {
+   "id": "UN-TOWEL-RAIL",
+   "decision": "-",
+   "room": "F4",
+   "reason": "heated or not (water / electric) unknown"
+  },
+  {
+   "id": "UN-GUTTER-OUTLETS",
+   "decision": "-",
+   "room": "roof",
+   "reason": "A1: gutter outlets and downpipe ground connection unresolved, unchanged"
+  }
+ ],
+ "interfaces": [
+  {
+   "item": "outdoor taps",
+   "with_": "supply entry zone, E wall",
+   "status": "unresolved"
+  },
+  {
+   "item": "balcony drain",
+   "with_": "A1 roof drainage (gutter + downpipes)",
+   "status": "unresolved"
+  },
+  {
+   "item": "pool equipment",
+   "with_": "site (pool basin)",
+   "status": "unresolved"
+  }
+ ],
+ "dropped_runs": [
+  {
+   "run": "SUP-B",
+   "decision": 3,
+   "why": "N-side entry through the NE corner element: the supply is on the E side and the NE corner is not touched"
+  },
+  {
+   "run": "CW-BAS",
+   "decision": 9,
+   "why": "cold to the basins: basin connections unresolved"
+  },
+  {
+   "run": "HW-BAS",
+   "decision": 9,
+   "why": "hot to the basins: basin connections unresolved"
+  },
+  {
+   "run": "WB-1",
+   "decision": "2, 9",
+   "why": "basin 1 waste: basin connections unresolved; no slab route"
+  },
+  {
+   "run": "WB-2",
+   "decision": "2, 9",
+   "why": "basin 2 waste: basin connections unresolved; no slab route"
+  },
+  {
+   "run": "W-COL",
+   "decision": 2,
+   "why": "waste collector in the FF slab structure: not inside the FF slab"
+  },
+  {
+   "run": "W-BATH",
+   "decision": "2, 6",
+   "why": "bath waste in the slab: replaced by the short connection stub on the slab top (decision 6); the route to the stack is unresolved"
+  },
+  {
+   "run": "slab crossings of CW / HW risers and WS1",
+   "decision": 2,
+   "why": "no plumbing geometry inside the FF slab: the vertical crossings (GF wall top -> FF screed / FF wall) are not modelled, each piece stops in its own layer"
+  }
+ ],
+ "not_in_model": [
+  "WC",
+  "shower",
+  "kitchen sink (decision 5: left out entirely, no placeholders)"
+ ],
+ "owner_decisions": {
+  "1": "WS1 in the E exterior wall, 15 mm each side preserved, conceptual, requires technical verification",
+  "2": "bath and basin waste pipes NOT inside the FF concrete slab: unresolved (records, no route)",
+  "3": "supply on the E side, reaches the exterior wall and stops there; the NE corner is not touched",
+  "4": "hot-water unit unresolved: no unit; hot pipes start at a visible open end",
+  "5": "no WC, shower or kitchen sink: left out entirely",
+  "6": "bath waste shown starting at the slab top surface (short connection at the outlet); trap unresolved",
+  "7": "stack ends open and unresolved: no underground connection, no roof vent",
+  "8": "outdoor taps, balcony drain, pool equipment: unresolved records only",
+  "9": "basin connections (supply and waste) unresolved; the gap behind the vanity is not a route"
+ },
+ "objects": {
+  "P1_SUP-A": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.92845,
+     0.08845,
+     -7.4
+    ],
+    [
+     7.95155,
+     0.11155,
+     -7.03
+    ]
+   ],
+   "id": "P1_SUP-A",
+   "system": "supply-cold",
+   "type": "supply-entry",
+   "status": "modelled",
+   "room": "E wall (G4 kitchen)",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "water supply entry: arrives at the E exterior wall here; outside / below the wall: unresolved",
+   "display_size_m": 0.025,
+   "material": "p1_3A6EA8",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-SUP-A": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.92568,
+     0.08568,
+     -7.42
+    ],
+    [
+     7.95432,
+     0.11432,
+     -7.4
+    ]
+   ],
+   "id": "P1_OE-SUP-A",
+   "system": "supply-cold",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "E wall (G4 kitchen)",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: where the supply comes from (outside / below the wall) is unresolved",
+   "display_size_m": 0.031,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_CW_01": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.92845,
+     0.1,
+     -7.04155
+    ],
+    [
+     7.95155,
+     2.84,
+     -7.01845
+    ]
+   ],
+   "id": "P1_CW_01",
+   "system": "supply-cold",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "cold water: E wall structure riser (GF), then FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_4F86C6",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_CW_02": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.95,
+     3.23845,
+     -7.04155
+    ],
+    [
+     7.94,
+     3.26155,
+     -7.01845
+    ]
+   ],
+   "id": "P1_CW_02",
+   "system": "supply-cold",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "cold water: E wall structure riser (GF), then FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_4F86C6",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_CW_03": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.93845,
+     3.23845,
+     -7.03
+    ],
+    [
+     6.96155,
+     3.26155,
+     -6.2
+    ]
+   ],
+   "id": "P1_CW_03",
+   "system": "supply-cold",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "cold water: E wall structure riser (GF), then FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_4F86C6",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-CW-BATH": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.93568,
+     3.23568,
+     -6.2
+    ],
+    [
+     6.96432,
+     3.26432,
+     -6.18
+    ]
+   ],
+   "id": "P1_OE-CW-BATH",
+   "system": "supply-cold",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: bath filler / tap not modelled: connection unresolved",
+   "display_size_m": 0.031,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_HW_01": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.98845,
+     0.6,
+     -6.94155
+    ],
+    [
+     8.01155,
+     2.84,
+     -6.91845
+    ]
+   ],
+   "id": "P1_HW_01",
+   "system": "hot",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "hot water: starts at an open end (hot-water source unresolved), E wall riser, FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_C8574B",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_HW_02": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.05,
+     3.23845,
+     -6.94155
+    ],
+    [
+     8.0,
+     3.26155,
+     -6.91845
+    ]
+   ],
+   "id": "P1_HW_02",
+   "system": "hot",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "hot water: starts at an open end (hot-water source unresolved), E wall riser, FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_C8574B",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_HW_03": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.03845,
+     3.23845,
+     -6.93
+    ],
+    [
+     7.06155,
+     3.26155,
+     -6.2
+    ]
+   ],
+   "id": "P1_HW_03",
+   "system": "hot",
+   "type": "pipe",
+   "status": "modelled",
+   "room": "E wall / F4 bathroom",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "hot water: starts at an open end (hot-water source unresolved), E wall riser, FF screed to the bath",
+   "display_size_m": 0.025,
+   "material": "p1_C8574B",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-HW-SOURCE": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.98568,
+     0.58,
+     -6.94432
+    ],
+    [
+     8.01432,
+     0.6,
+     -6.91568
+    ]
+   ],
+   "id": "P1_OE-HW-SOURCE",
+   "system": "hot",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "E wall (G4 kitchen)",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: the hot-water source is UNRESOLVED (no unit modelled anywhere)",
+   "display_size_m": 0.031,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-HW-BATH": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.03568,
+     3.23568,
+     -6.2
+    ],
+    [
+     7.06432,
+     3.26432,
+     -6.18
+    ]
+   ],
+   "id": "P1_OE-HW-BATH",
+   "system": "hot",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: bath filler / tap not modelled: connection unresolved",
+   "display_size_m": 0.031,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_WS1_01": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.93351,
+     0.07,
+     -6.88649
+    ],
+    [
+     8.00649,
+     2.84,
+     -6.81351
+    ]
+   ],
+   "id": "P1_WS1_01",
+   "system": "waste",
+   "type": "stack",
+   "status": "modelled",
+   "room": "E wall (G4 kitchen / F4 bathroom)",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": true,
+   "label": "waste stack WS1 in the E exterior wall structure: conceptual, REQUIRES TECHNICAL VERIFICATION",
+   "display_size_m": 0.079,
+   "material": "p1_8A7560",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_WS1_02": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.93351,
+     3.31,
+     -6.88649
+    ],
+    [
+     8.00649,
+     5.45,
+     -6.81351
+    ]
+   ],
+   "id": "P1_WS1_02",
+   "system": "waste",
+   "type": "stack",
+   "status": "modelled",
+   "room": "E wall (G4 kitchen / F4 bathroom)",
+   "host_layer": "FF_WALL_EXT_E_02_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": true,
+   "label": "waste stack WS1 in the E exterior wall structure: conceptual, REQUIRES TECHNICAL VERIFICATION",
+   "display_size_m": 0.079,
+   "material": "p1_8A7560",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-WS1-BOTTOM": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.93351,
+     0.05,
+     -6.88649
+    ],
+    [
+     8.00649,
+     0.07,
+     -6.81351
+    ]
+   ],
+   "id": "P1_OE-WS1-BOTTOM",
+   "system": "waste",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "E wall (G4 kitchen)",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: below the wall base (footing / soil): unresolved, no underground connection",
+   "display_size_m": 0.079,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-WS1-TOP": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.93351,
+     5.45,
+     -6.88649
+    ],
+    [
+     8.00649,
+     5.47,
+     -6.81351
+    ]
+   ],
+   "id": "P1_OE-WS1-TOP",
+   "system": "waste",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "E wall (F4 bathroom)",
+   "host_layer": "FF_WALL_EXT_E_02_L3_STRUCTURE",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: stack top, no roof vent in the model: unresolved",
+   "display_size_m": 0.079,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_OE-BATH-TRAP": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.87413,
+     3.301,
+     -5.97587
+    ],
+    [
+     6.92587,
+     3.309,
+     -5.92413
+    ]
+   ],
+   "id": "P1_OE-BATH-TRAP",
+   "system": "waste",
+   "type": "open-end",
+   "status": "unresolved",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L1_FINISH",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "open end: bath trap UNRESOLVED; the connection beyond (to the stack) is unresolved",
+   "display_size_m": 0.056,
+   "material": "p1_8C8C8C",
+   "view": [
+    "plumbing"
+   ]
+  },
+  "P1_BATH-WASTE-STUB": {
+   "glb": "cedar_plumbing.glb",
+   "web_group": "plumbing",
+   "group": "p1_plumbing",
+   "kind": "plumbing",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.8769,
+     3.309,
+     -5.9731
+    ],
+    [
+     6.9231,
+     3.368,
+     -5.9269
+    ]
+   ],
+   "id": "P1_BATH-WASTE-STUB",
+   "system": "waste",
+   "type": "connection-stub",
+   "status": "modelled",
+   "room": "F4",
+   "host_layer": "FF_SLAB_01_L1_FINISH",
+   "conceptual": true,
+   "needs_verification": false,
+   "label": "bath waste connection on the top surface of the FF slab (on the floor, not in it), at an illustrative outlet position: conceptual, not a confirmed installation detail",
+   "display_size_m": 0.05,
+   "material": "p1_8A7560",
+   "view": [
+    "plumbing"
+   ]
+  }
+ }
+}
