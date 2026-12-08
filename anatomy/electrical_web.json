@@ -1,0 +1,6045 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "conceptual": true,
+ "not_claimed": "No code, standard or compliance claim; no circuit specifications, ratings, cable sizes or products.",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_electrical.glb",
+ "note": "append these records to explode_web.json objects (or load explode_web_e1.json, which already has them). opacity fade_in: invisible at e = 0.",
+ "circuits": [
+  {
+   "id": "DB",
+   "name": "distribution: board option A, riser R1, supply entry (stops at the N wall)",
+   "colour": "#8A6A1E",
+   "collection": "E1 DB",
+   "status": "modelled",
+   "objects": 7,
+   "tris": 196
+  },
+  {
+   "id": "C01",
+   "name": "GF lighting, inside",
+   "colour": "#E8C84A",
+   "collection": "E1 C01",
+   "status": "modelled",
+   "objects": 20,
+   "tris": 604
+  },
+  {
+   "id": "C02",
+   "name": "GF lighting, covered outdoor (wing soffit, porch soffit, pier light line)",
+   "colour": "#D9B23A",
+   "collection": "E1 C02",
+   "status": "modelled",
+   "objects": 6,
+   "tris": 360
+  },
+  {
+   "id": "C03",
+   "name": "FF lighting, inside",
+   "colour": "#F0D66E",
+   "collection": "E1 C03",
+   "status": "modelled",
+   "objects": 18,
+   "tris": 440
+  },
+  {
+   "id": "C04",
+   "name": "FF / roof lighting, outside (balcony soffit, W roof edge strip)",
+   "colour": "#C9A535",
+   "collection": "E1 C04",
+   "status": "modelled",
+   "objects": 2,
+   "tris": 200
+  },
+  {
+   "id": "C05",
+   "name": "GF sockets: hall, stair hall, living",
+   "colour": "#E3BD52",
+   "collection": "E1 C05",
+   "status": "modelled",
+   "objects": 24,
+   "tris": 728
+  },
+  {
+   "id": "C07",
+   "name": "kitchen worktop + island sockets",
+   "colour": "#CFA640",
+   "collection": "E1 C07",
+   "status": "modelled",
+   "objects": 7,
+   "tris": 272
+  },
+  {
+   "id": "C08",
+   "name": "kitchen appliances (positions unresolved: no appliances modelled)",
+   "colour": "#BF9A3A",
+   "collection": null,
+   "status": "not modelled (unresolved)",
+   "objects": 0,
+   "tris": 0
+  },
+  {
+   "id": "C09",
+   "name": "FF sockets: bedrooms + landing",
+   "colour": "#EED078",
+   "collection": "E1 C09",
+   "status": "modelled",
+   "objects": 20,
+   "tris": 628
+  },
+  {
+   "id": "C10",
+   "name": "bathroom points (towel rail, ventilation: unresolved)",
+   "colour": "#E0C068",
+   "collection": null,
+   "status": "not modelled (unresolved)",
+   "objects": 0,
+   "tris": 0
+  },
+  {
+   "id": "C11",
+   "name": "outdoor: path lights + outdoor sockets (routes beyond the house unresolved)",
+   "colour": "#B8963A",
+   "collection": "E1 C11",
+   "status": "stub only (unresolved)",
+   "objects": 1,
+   "tris": 120
+  },
+  {
+   "id": "C12",
+   "name": "pool equipment (unresolved: not modelled)",
+   "colour": "#A88A3A",
+   "collection": null,
+   "status": "not modelled (unresolved)",
+   "objects": 0,
+   "tris": 0
+  },
+  {
+   "id": "C13",
+   "name": "fireplace (unresolved: type unknown)",
+   "colour": "#A88A3A",
+   "collection": null,
+   "status": "not modelled (unresolved)",
+   "objects": 0,
+   "tris": 0
+  }
+ ],
+ "highlighted_fittings": {
+  "C01": {
+   "element_ids": [
+    "FF_LIGHT_02",
+    "GF_LIGHT_01",
+    "GF_LIGHT_03",
+    "f:modern_ceiling_lamp_01:modern_ceiling_globe#GONE",
+    "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE"
+   ],
+   "in_web_glbs": [
+    "FF_LIGHT_02",
+    "GF_LIGHT_01",
+    "GF_LIGHT_03",
+    "f:modern_ceiling_lamp_01:modern_ceiling_globe#GONE",
+    "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE"
+   ],
+   "not_in_web_glbs": [],
+   "fittings_yup": [
+    {
+     "element": "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE",
+     "point": "LP-001",
+     "kind": "pendant",
+     "room": "G4",
+     "xyz_yup": [
+      4.4,
+      2.82,
+      -5.6
+     ]
+    },
+    {
+     "element": "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE",
+     "point": "LP-002",
+     "kind": "pendant",
+     "room": "G4",
+     "xyz_yup": [
+      6.0,
+      2.82,
+      -5.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-030",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      3.01,
+      -5.64
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-031",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      3.21,
+      -5.92
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-041",
+     "kind": "downlight",
+     "room": "G1",
+     "xyz_yup": [
+      0.0,
+      2.89,
+      0.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-055",
+     "kind": "downlight",
+     "room": "G1",
+     "xyz_yup": [
+      0.6,
+      2.89,
+      1.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-056",
+     "kind": "downlight",
+     "room": "G2",
+     "xyz_yup": [
+      0.6,
+      2.89,
+      -2.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-057",
+     "kind": "downlight",
+     "room": "G2",
+     "xyz_yup": [
+      0.6,
+      2.89,
+      -5.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-058",
+     "kind": "downlight",
+     "room": "G3",
+     "xyz_yup": [
+      3.4,
+      2.89,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-059",
+     "kind": "downlight",
+     "room": "G3",
+     "xyz_yup": [
+      5.2,
+      2.89,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-060",
+     "kind": "downlight",
+     "room": "G3",
+     "xyz_yup": [
+      7.0,
+      2.89,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-061",
+     "kind": "downlight",
+     "room": "G3",
+     "xyz_yup": [
+      3.4,
+      2.89,
+      -2.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-062",
+     "kind": "downlight",
+     "room": "G3",
+     "xyz_yup": [
+      7.0,
+      2.89,
+      -2.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-063",
+     "kind": "downlight",
+     "room": "G4",
+     "xyz_yup": [
+      3.4,
+      2.89,
+      -7.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-064",
+     "kind": "downlight",
+     "room": "G4",
+     "xyz_yup": [
+      5.2,
+      2.89,
+      -7.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-065",
+     "kind": "downlight",
+     "room": "G4",
+     "xyz_yup": [
+      7.0,
+      2.89,
+      -7.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-066",
+     "kind": "downlight",
+     "room": "G4",
+     "xyz_yup": [
+      3.4,
+      2.89,
+      -4.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-067",
+     "kind": "downlight",
+     "room": "G4",
+     "xyz_yup": [
+      7.0,
+      2.89,
+      -4.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-068",
+     "kind": "linear strip",
+     "room": "G3",
+     "xyz_yup": [
+      5.2,
+      2.86,
+      -3.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-069",
+     "kind": "linear strip",
+     "room": "G4",
+     "xyz_yup": [
+      5.2,
+      2.86,
+      -7.9
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-069",
+     "kind": "linear strip",
+     "room": "G4",
+     "xyz_yup": [
+      5.2,
+      2.86,
+      -7.9
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-070",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      0.12,
+      -1.6
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-071",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      0.32,
+      -1.87
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-072",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      0.51,
+      -2.13
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-073",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      0.7,
+      -2.41
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-074",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      0.9,
+      -2.67
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-075",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      1.08,
+      -2.95
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-076",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      1.28,
+      -3.21
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-077",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      1.48,
+      -3.49
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-078",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      1.67,
+      -3.75
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-079",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      1.85,
+      -4.03
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-080",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      2.05,
+      -4.29
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-081",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      2.25,
+      -4.56
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-082",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      2.44,
+      -4.83
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-083",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      2.63,
+      -5.11
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-084",
+     "kind": "stair step light",
+     "room": "G2",
+     "xyz_yup": [
+      -0.5,
+      2.83,
+      -5.38
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-085",
+     "kind": "linear strip",
+     "room": "G4",
+     "xyz_yup": [
+      5.2,
+      0.13,
+      -5.12
+     ]
+    },
+    {
+     "element": "GF_LIGHT_03",
+     "point": "LP-086",
+     "kind": "ceiling fitting (large)",
+     "room": "G3",
+     "xyz_yup": [
+      6.02,
+      2.56,
+      -0.9
+     ]
+    }
+   ]
+  },
+  "C02": {
+   "element_ids": [
+    "FF_LIGHT_02",
+    "GF_LIGHT_01"
+   ],
+   "in_web_glbs": [
+    "FF_LIGHT_02",
+    "GF_LIGHT_01"
+   ],
+   "not_in_web_glbs": [],
+   "fittings_yup": [
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-032",
+     "kind": "vertical light line",
+     "room": "G6",
+     "xyz_yup": [
+      7.28,
+      4.43,
+      4.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-033",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -7.2,
+      2.89,
+      0.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-034",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -7.2,
+      2.89,
+      2.8
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-035",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -5.4,
+      2.89,
+      0.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-036",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -5.4,
+      2.89,
+      2.8
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-037",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -3.6,
+      2.89,
+      0.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-038",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -3.6,
+      2.89,
+      2.8
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-039",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -1.8,
+      2.89,
+      0.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-040",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -1.8,
+      2.89,
+      2.8
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-042",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      1.2,
+      2.89,
+      3.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-043",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      4.0,
+      2.89,
+      3.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-044",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      6.4,
+      2.89,
+      3.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-045",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      0.1,
+      2.89,
+      2.78
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-046",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      1.5,
+      2.89,
+      2.75
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-047",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      2.9,
+      2.89,
+      2.75
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-048",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      4.4,
+      2.89,
+      2.75
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-049",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      5.8,
+      2.89,
+      2.75
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-050",
+     "kind": "downlight",
+     "room": "G6",
+     "xyz_yup": [
+      7.0,
+      2.89,
+      2.75
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-051",
+     "kind": "linear strip",
+     "room": "G5",
+     "xyz_yup": [
+      -4.7,
+      2.87,
+      -5.9
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-052",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -7.0,
+      2.89,
+      -3.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-053",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -4.5,
+      2.89,
+      -3.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_02",
+     "point": "LP-054",
+     "kind": "downlight",
+     "room": "G5",
+     "xyz_yup": [
+      -2.0,
+      2.89,
+      -3.5
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-032",
+     "kind": "vertical light line",
+     "room": "G6",
+     "xyz_yup": [
+      7.28,
+      4.43,
+      4.2
+     ]
+    },
+    {
+     "element": "GF_LIGHT_01",
+     "point": "LP-051",
+     "kind": "linear strip",
+     "room": "G5",
+     "xyz_yup": [
+      -4.7,
+      2.87,
+      -5.9
+     ]
+    }
+   ]
+  },
+  "C03": {
+   "element_ids": [
+    "FF_LIGHT_01",
+    "f:modern_ceiling_lamp_01:modern_ceiling_globe#GONE",
+    "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE"
+   ],
+   "in_web_glbs": [
+    "FF_LIGHT_01",
+    "f:modern_ceiling_lamp_01:modern_ceiling_globe#GONE",
+    "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE"
+   ],
+   "not_in_web_glbs": [],
+   "fittings_yup": [
+    {
+     "element": "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE",
+     "point": "LP-003",
+     "kind": "pendant",
+     "room": "F3",
+     "xyz_yup": [
+      4.4,
+      5.9,
+      -2.9
+     ]
+    },
+    {
+     "element": "f:modern_ceiling_lamp_01:modern_ceiling_lamp_01_glass#GONE",
+     "point": "LP-004",
+     "kind": "pendant",
+     "room": "F3",
+     "xyz_yup": [
+      6.0,
+      5.9,
+      -2.9
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-010",
+     "kind": "downlight",
+     "room": "F2",
+     "xyz_yup": [
+      1.0,
+      6.09,
+      1.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-011",
+     "kind": "downlight",
+     "room": "F2",
+     "xyz_yup": [
+      1.0,
+      6.09,
+      -2.8
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-012",
+     "kind": "downlight",
+     "room": "F2",
+     "xyz_yup": [
+      1.0,
+      6.09,
+      -7.2
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-013",
+     "kind": "downlight",
+     "room": "F3",
+     "xyz_yup": [
+      3.4,
+      6.09,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-014",
+     "kind": "downlight",
+     "room": "F3",
+     "xyz_yup": [
+      5.2,
+      6.09,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-015",
+     "kind": "downlight",
+     "room": "F3",
+     "xyz_yup": [
+      7.0,
+      6.09,
+      1.4
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-016",
+     "kind": "downlight",
+     "room": "F3",
+     "xyz_yup": [
+      3.4,
+      6.09,
+      -2.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-017",
+     "kind": "downlight",
+     "room": "F3",
+     "xyz_yup": [
+      7.0,
+      6.09,
+      -2.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-018",
+     "kind": "downlight",
+     "room": "F4",
+     "xyz_yup": [
+      3.4,
+      6.09,
+      -4.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-019",
+     "kind": "downlight",
+     "room": "F4",
+     "xyz_yup": [
+      5.2,
+      6.09,
+      -4.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-020",
+     "kind": "downlight",
+     "room": "F4",
+     "xyz_yup": [
+      7.0,
+      6.09,
+      -4.6
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-021",
+     "kind": "downlight",
+     "room": "F4",
+     "xyz_yup": [
+      3.4,
+      6.09,
+      -7.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-022",
+     "kind": "downlight",
+     "room": "F4",
+     "xyz_yup": [
+      7.0,
+      6.09,
+      -7.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-023",
+     "kind": "downlight",
+     "room": "F1",
+     "xyz_yup": [
+      -5.0,
+      6.09,
+      1.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-024",
+     "kind": "downlight",
+     "room": "F1",
+     "xyz_yup": [
+      -3.0,
+      6.09,
+      1.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-025",
+     "kind": "downlight",
+     "room": "F1",
+     "xyz_yup": [
+      -5.0,
+      6.09,
+      -3.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-026",
+     "kind": "downlight",
+     "room": "F1",
+     "xyz_yup": [
+      -3.0,
+      6.09,
+      -3.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-027",
+     "kind": "downlight",
+     "room": "F1",
+     "xyz_yup": [
+      -4.0,
+      6.09,
+      -6.5
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-028",
+     "kind": "linear strip",
+     "room": "F3",
+     "xyz_yup": [
+      5.2,
+      6.06,
+      2.1
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-029",
+     "kind": "linear strip",
+     "room": "F3",
+     "xyz_yup": [
+      5.2,
+      6.06,
+      -3.4
+     ]
+    }
+   ]
+  },
+  "C04": {
+   "element_ids": [
+    "FF_LIGHT_01"
+   ],
+   "in_web_glbs": [
+    "FF_LIGHT_01"
+   ],
+   "not_in_web_glbs": [],
+   "fittings_yup": [
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-005",
+     "kind": "linear strip",
+     "room": "roof edge (W)",
+     "xyz_yup": [
+      -8.55,
+      6.07,
+      -1.7
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-006",
+     "kind": "downlight",
+     "room": "F5",
+     "xyz_yup": [
+      -6.5,
+      6.09,
+      4.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-007",
+     "kind": "downlight",
+     "room": "F5",
+     "xyz_yup": [
+      -3.5,
+      6.09,
+      4.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-008",
+     "kind": "downlight",
+     "room": "F5",
+     "xyz_yup": [
+      0.5,
+      6.09,
+      4.0
+     ]
+    },
+    {
+     "element": "FF_LIGHT_01",
+     "point": "LP-009",
+     "kind": "downlight",
+     "room": "F5",
+     "xyz_yup": [
+      4.0,
+      6.09,
+      4.0
+     ]
+    }
+   ]
+  },
+  "C11": {
+   "element_ids": [
+    "SITE_LIGHT_01",
+    "SITE_LIGHT_02",
+    "SITE_LIGHT_03",
+    "SITE_LIGHT_04",
+    "SITE_LIGHT_05",
+    "SITE_LIGHT_06",
+    "SITE_LIGHT_07"
+   ],
+   "in_web_glbs": [],
+   "not_in_web_glbs": [
+    "SITE_LIGHT_01",
+    "SITE_LIGHT_02",
+    "SITE_LIGHT_03",
+    "SITE_LIGHT_04",
+    "SITE_LIGHT_05",
+    "SITE_LIGHT_06",
+    "SITE_LIGHT_07"
+   ],
+   "fittings_yup": [
+    {
+     "element": "SITE_LIGHT_01",
+     "point": "LP-087",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -8.0,
+      -0.07,
+      3.0
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_02",
+     "point": "LP-088",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -8.0,
+      -0.07,
+      1.0
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_03",
+     "point": "LP-089",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -8.0,
+      -0.07,
+      -2.0
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_04",
+     "point": "LP-090",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -8.0,
+      -0.07,
+      -5.0
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_05",
+     "point": "LP-091",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -7.0,
+      -0.07,
+      -5.8
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_06",
+     "point": "LP-092",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -4.5,
+      -0.07,
+      -5.8
+     ]
+    },
+    {
+     "element": "SITE_LIGHT_07",
+     "point": "LP-093",
+     "kind": "ground spot housing",
+     "room": "G5",
+     "xyz_yup": [
+      -2.0,
+      -0.07,
+      -5.8
+     ]
+    }
+   ]
+  },
+  "plug_in_lamps_on_sockets_C09": {
+   "element_ids": [
+    "x:lampBase#RET",
+    "x:lampGlow#RET"
+   ],
+   "in_web_glbs": [
+    "x:lampBase#RET",
+    "x:lampGlow#RET"
+   ],
+   "not_in_web_glbs": [],
+   "note": "the 2 table lamps on the master nightstands are plug-in: served by the bedside sockets"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "E1_SW-F3c",
+   "circuit": "C03",
+   "type": "point-unresolved",
+   "room": "F3",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "bedside right: the wall is covered by the slat screen up to x 6.89 and the en-suite opening follows, so there is no free wall; integration in the screen or the nightstand is unresolved",
+   "geometry": null
+  },
+  {
+   "id": "E1_SW-F4a",
+   "circuit": "C03",
+   "type": "point-unresolved",
+   "room": "F4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "bathroom: its points are unresolved (owner decision 8)",
+   "geometry": null
+  },
+  {
+   "id": "E1_SW-F4b",
+   "circuit": "C03",
+   "type": "point-unresolved",
+   "room": "F4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "bathroom entrance from the bedroom; the wet zone (x 6.57-7.23, y 4.62-6.18) is ~1.0 m away: whether that is acceptable is a designer decision (unresolved)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-G3tv",
+   "circuit": "C05",
+   "type": "point-unresolved",
+   "room": "G3",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "media/TV position: no TV is modelled; the sofa faces the fireplace wall - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-G3fire",
+   "circuit": "C13",
+   "type": "point-unresolved",
+   "room": "G3",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "fireplace (x:flameCore): its type is unknown, so whether it needs power is unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_SO-G4c",
+   "circuit": "C07",
+   "type": "point-unresolved",
+   "room": "G4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "island end; whether the island has power is unresolved",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-G4tall",
+   "circuit": "C08",
+   "type": "point-unresolved",
+   "room": "G4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "tall unit: appliance housing? (not modelled) - appliance point unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-G4cook",
+   "circuit": "C08",
+   "type": "point-unresolved",
+   "room": "G4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "cooking / dishwashing / cooling appliances are not modelled: positions unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_SO-F3b",
+   "circuit": "C09",
+   "type": "point-unresolved",
+   "room": "F3",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "right nightstand / table lamp: no free wall (slat screen + en-suite opening); a floor box would need more than the 0.06 screed: unresolved",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-F4rail",
+   "circuit": "C10",
+   "type": "point-unresolved",
+   "room": "F4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "towel rail (x:rail): electric or not is unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-F4fan",
+   "circuit": "C10",
+   "type": "point-unresolved",
+   "room": "F4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "extract ventilation is not modelled: unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_LP-F4mirror",
+   "circuit": "C03",
+   "type": "point-unresolved",
+   "room": "F4",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "mirror light: not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-G5so",
+   "circuit": "C11",
+   "type": "point-unresolved",
+   "room": "G5 covered open area",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "outdoor socket in the covered open area (west): unresolved (owner decision 4); registry record only",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-F5so",
+   "circuit": "C11",
+   "type": "point-unresolved",
+   "room": "F5",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "balcony socket: the S facade is glass here, no solid wall host - unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_UN-POOL",
+   "circuit": "C12",
+   "type": "point-unresolved",
+   "room": "site",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "pool equipment (pump/filter/lights) is not modelled: supply route, equipment position and any pool lighting are unresolved - not in the architectural model, left out (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_C08",
+   "circuit": "C08",
+   "type": "circuit-not-modelled",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "kitchen appliances (positions unresolved: no appliances modelled): only fed items that are not in the architectural model (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_C10",
+   "circuit": "C10",
+   "type": "circuit-not-modelled",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "bathroom points (towel rail, ventilation: unresolved): only fed items that are not in the architectural model (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_C12",
+   "circuit": "C12",
+   "type": "circuit-not-modelled",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "pool equipment (unresolved: not modelled): only fed items that are not in the architectural model (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_C13",
+   "circuit": "C13",
+   "type": "circuit-not-modelled",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "fireplace (unresolved: type unknown): only fed items that are not in the architectural model (owner decision 5)",
+   "geometry": null
+  },
+  {
+   "id": "E1_C11-sockets",
+   "circuit": "C11",
+   "type": "point-unresolved",
+   "room": "G5 covered open area / site",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "outdoor sockets: unresolved (owner decision 4); no geometry",
+   "geometry": null
+  },
+  {
+   "id": "E1_STUB-STAIR",
+   "circuit": "C01",
+   "type": "stub-unresolved",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "stair step lights (17): feed unresolved - the stair is one solid element without layers; the stub ends at the stair void edge",
+   "geometry": "E1_STUB-STAIR"
+  },
+  {
+   "id": "E1_STUB-BALCONY",
+   "circuit": "C04",
+   "type": "stub-unresolved",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "balcony soffit lights (4): feed unresolved - beyond y -2.2 there is no roof build-up layer, only the existing roof shell",
+   "geometry": "E1_STUB-BALCONY"
+  },
+  {
+   "id": "E1_STUB-PATH",
+   "circuit": "C11",
+   "type": "stub-unresolved",
+   "conceptual": true,
+   "status": "unresolved",
+   "reason": "garden path lights (7): feed unresolved - the house-side zone ends at the W_05 wall; outside there is no layered ground zone",
+   "geometry": "E1_STUB-PATH"
+  }
+ ],
+ "passes_not_modelled": "where a run passes from one host layer to another through a third layer (wall finish, FF slab upper layers, ceiling plane), the pass is not modelled: each piece stops inside its own host (see breaks).",
+ "objects": {
+  "E1_S-C05a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.188,
+     -0.046591,
+     -7.412
+    ],
+    [
+     2.212,
+     -0.023409,
+     1.911591
+    ]
+   ],
+   "id": "E1_S-C05a",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "stair hall -> hall through the INT_01 passage (x 1.2) -> floor-lamp socket",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.008,
+     -0.046591,
+     -0.561591
+    ],
+    [
+     1.212,
+     -0.023409,
+     -0.538409
+    ]
+   ],
+   "id": "E1_S-C05b",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "hall W socket",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.188,
+     -0.046591,
+     -1.261591
+    ],
+    [
+     1.508,
+     -0.023409,
+     -1.238409
+    ]
+   ],
+   "id": "E1_S-C05c",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "stair hall socket at INT_01",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05d_GF_FLOOR_01": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.188,
+     -0.046591,
+     0.688409
+    ],
+    [
+     2.288,
+     -0.023409,
+     0.711591
+    ]
+   ],
+   "id": "E1_S-C05d_GF_FLOOR_01",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "into the living room through the INT_03 passage (y -0.7) -> west wall sockets",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05d_GF_FLOOR_02": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.508,
+     -0.046591,
+     -2.908
+    ],
+    [
+     2.611591,
+     -0.023409,
+     0.712
+    ]
+   ],
+   "id": "E1_S-C05d_GF_FLOOR_02",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "into the living room through the INT_03 passage (y -0.7) -> west wall sockets",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05e": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.588,
+     -0.046591,
+     0.688
+    ],
+    [
+     7.811591,
+     -0.023409,
+     1.308
+    ]
+   ],
+   "id": "E1_S-C05e",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "to the SE corner socket (S of the hearth)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05f": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     6.988,
+     -0.046591,
+     -3.311591
+    ],
+    [
+     7.308,
+     -0.023409,
+     0.712
+    ]
+   ],
+   "id": "E1_S-C05f",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_FLOOR_02_L2_SCREED",
+   "conceptual": true,
+   "label": "to the armchair socket",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C05g": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.188409,
+     -0.046591,
+     -7.608
+    ],
+    [
+     2.211591,
+     -0.023409,
+     -7.388
+    ]
+   ],
+   "id": "E1_S-C05g",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "socket by the board",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C07a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.188,
+     -0.046591,
+     -7.412
+    ],
+    [
+     3.208,
+     -0.023409,
+     -5.588409
+    ]
+   ],
+   "id": "E1_S-C07a",
+   "circuit": "C07",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "into the kitchen through the INT_03 passage (y 5.6) -> under the island to its east end",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C07b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.188409,
+     -0.046591,
+     -7.808
+    ],
+    [
+     3.211591,
+     -0.023409,
+     -5.588
+    ]
+   ],
+   "id": "E1_S-C07b",
+   "circuit": "C07",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "to the N wall (west of the window)",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -7.412
+    ],
+    [
+     7.008,
+     2.961591,
+     1.411591
+    ]
+   ],
+   "id": "E1_C-C01a",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "spine along the INT_03 line, then the living S row",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01y7.0": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -7.011591
+    ],
+    [
+     7.008,
+     2.961591,
+     -6.988409
+    ]
+   ],
+   "id": "E1_C-C01y7.0",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "downlight row y 7.0",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01y4.4": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -4.411591
+    ],
+    [
+     7.008,
+     2.961591,
+     -4.388409
+    ]
+   ],
+   "id": "E1_C-C01y4.4",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "downlight row y 4.4",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01y2.5": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -2.511591
+    ],
+    [
+     7.008,
+     2.961591,
+     -2.488409
+    ]
+   ],
+   "id": "E1_C-C01y2.5",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "downlight row y 2.5",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01p": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -5.611591
+    ],
+    [
+     6.008,
+     2.961591,
+     -5.588409
+    ]
+   ],
+   "id": "E1_C-C01p",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "island pendants",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     2.938409,
+     -0.911591
+    ],
+    [
+     6.008,
+     2.961591,
+     -0.888409
+    ]
+   ],
+   "id": "E1_C-C01c",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "living ceiling fitting",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C01w": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -0.011591,
+     2.938409,
+     -5.212
+    ],
+    [
+     2.412,
+     2.961591,
+     1.212
+    ]
+   ],
+   "id": "E1_C-C01w",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "stair hall + hall downlights (x 0.6 keeps 0.55 m from the stair void)",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -7.208,
+     2.938409,
+     0.188409
+    ],
+    [
+     0.012,
+     2.961591,
+     0.211591
+    ]
+   ],
+   "id": "E1_C-C02a",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "wing soffit, row y -0.2",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -7.208,
+     2.938409,
+     0.188
+    ],
+    [
+     -1.788,
+     2.961591,
+     2.811591
+    ]
+   ],
+   "id": "E1_C-C02b",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G5",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "wing soffit, row y -2.8",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -7.008,
+     2.938409,
+     -3.511591
+    ],
+    [
+     -1.788,
+     2.961591,
+     0.212
+    ]
+   ],
+   "id": "E1_C-C02c",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G5",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "wing soffit, row y 3.5",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.811591,
+     2.938409,
+     -5.808
+    ],
+    [
+     -1.788409,
+     2.961591,
+     -3.488
+    ]
+   ],
+   "id": "E1_C-C02d",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G5",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "wing wall-head strip feed",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02e": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.588,
+     2.938409,
+     1.188
+    ],
+    [
+     7.208,
+     2.961591,
+     4.011591
+    ]
+   ],
+   "id": "E1_C-C02e",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G6",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "porch soffit row y -2.75 and the pier light line",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C02f": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.188,
+     2.938409,
+     2.738
+    ],
+    [
+     6.408,
+     2.961591,
+     3.611591
+    ]
+   ],
+   "id": "E1_C-C02f",
+   "circuit": "C02",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G6",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "porch soffit row y -3.6",
+   "material": "e1_D9B23A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C09a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.812,
+     3.238409,
+     -7.412
+    ],
+    [
+     2.412,
+     3.261591,
+     1.911591
+    ]
+   ],
+   "id": "E1_S-C09a",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "west along y 7.4 (north of the stair void) -> bedroom 2 W wall sockets -> S socket",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C09b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     3.238409,
+     -7.412
+    ],
+    [
+     7.808,
+     3.261591,
+     1.611591
+    ]
+   ],
+   "id": "E1_S-C09b",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "south along the INT_05 line -> lounge-chair socket",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C09c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     3.238409,
+     -3.211591
+    ],
+    [
+     3.408,
+     3.261591,
+     -3.188409
+    ]
+   ],
+   "id": "E1_S-C09c",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "left bedside socket (the right one is unresolved)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_S-C09d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      0.7,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     3.238409,
+     -1.511591
+    ],
+    [
+     2.608,
+     3.261591,
+     -1.488409
+    ]
+   ],
+   "id": "E1_S-C09d",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "FF_SLAB_01_L2_SCREED",
+   "conceptual": true,
+   "label": "master W wall socket",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     6.138409,
+     -7.412
+    ],
+    [
+     7.008,
+     6.161591,
+     1.411591
+    ]
+   ],
+   "id": "E1_C-C03a",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "spine + master S row",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03y7.0": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     6.138409,
+     -7.011591
+    ],
+    [
+     7.008,
+     6.161591,
+     -6.988409
+    ]
+   ],
+   "id": "E1_C-C03y7.0",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "row y 7.0",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03y4.6": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     6.138409,
+     -4.611591
+    ],
+    [
+     7.008,
+     6.161591,
+     -4.588409
+    ]
+   ],
+   "id": "E1_C-C03y4.6",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "row y 4.6",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03y2.5": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     6.138409,
+     -2.511591
+    ],
+    [
+     7.008,
+     6.161591,
+     -2.488409
+    ]
+   ],
+   "id": "E1_C-C03y2.5",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "row y 2.5",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03p": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388,
+     6.138409,
+     -2.911591
+    ],
+    [
+     6.008,
+     6.161591,
+     -2.888409
+    ]
+   ],
+   "id": "E1_C-C03p",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "bedside pendants",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03w": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.008,
+     6.138409,
+     -7.212
+    ],
+    [
+     2.412,
+     6.161591,
+     1.011591
+    ]
+   ],
+   "id": "E1_C-C03w",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "landing + bedroom 2 S row",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03w2": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.008,
+     6.138409,
+     -3.011591
+    ],
+    [
+     1.012,
+     6.161591,
+     -2.988409
+    ]
+   ],
+   "id": "E1_C-C03w2",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "bedroom 2 middle row",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C03w3": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -4.011591,
+     6.138409,
+     -6.508
+    ],
+    [
+     -3.988409,
+     6.161591,
+     -2.988
+    ]
+   ],
+   "id": "E1_C-C03w3",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "bedroom 2 N light",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_C-C04b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -8.507999,
+     6.138409,
+     0.988409
+    ],
+    [
+     -4.988,
+     6.161591,
+     1.011591
+    ]
+   ],
+   "id": "E1_C-C04b",
+   "circuit": "C04",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "W roof edge strip feed (inside the roof structure layer, x down to -8.6); the strip itself runs y -5.0..8.4, its south part is beyond the layer (unresolved)",
+   "material": "e1_C9A535",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_W-C07c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.188,
+     0.028,
+     -7.981591
+    ],
+    [
+     7.208,
+     0.311591,
+     -7.958409
+    ]
+   ],
+   "id": "E1_W-C07c",
+   "circuit": "C07",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "GF_WALL_EXT_N_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "kitchen run in the N wall structure layer at 0.30 m",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_R1_GF": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.376903,
+     0.025,
+     -7.423097
+    ],
+    [
+     2.423097,
+     2.845,
+     -7.376903
+    ]
+   ],
+   "id": "E1_R1_GF",
+   "circuit": "DB",
+   "type": "riser",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser between floors in the aligned wall stack (conceptual) - GF",
+   "material": "e1_C79A2A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_R1_SLAB": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.376903,
+     2.905,
+     -7.423097
+    ],
+    [
+     2.423097,
+     3.175,
+     -7.376903
+    ]
+   ],
+   "id": "E1_R1_SLAB",
+   "circuit": "DB",
+   "type": "riser",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "riser between floors in the aligned wall stack (conceptual) - SLAB",
+   "material": "e1_C79A2A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_R1_FF": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.376903,
+     3.305,
+     -7.423097
+    ],
+    [
+     2.423097,
+     6.095,
+     -7.376903
+    ]
+   ],
+   "id": "E1_R1_FF",
+   "circuit": "DB",
+   "type": "riser",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_07_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "riser between floors in the aligned wall stack (conceptual) - FF",
+   "material": "e1_C79A2A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_R1_ROOF": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.376903,
+     6.105,
+     -7.423097
+    ],
+    [
+     2.423097,
+     6.275,
+     -7.376903
+    ]
+   ],
+   "id": "E1_R1_ROOF",
+   "circuit": "DB",
+   "type": "riser",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "riser between floors in the aligned wall stack (conceptual) - ROOF",
+   "material": "e1_C79A2A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SUP": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     1.988,
+     0.088,
+     -7.981591
+    ],
+    [
+     2.298,
+     1.611591,
+     -7.958409
+    ]
+   ],
+   "id": "E1_SUP",
+   "circuit": "DB",
+   "type": "supply-entry",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "GF_WALL_EXT_N_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "supply entry at the N exterior wall; the representation stops at the wall (nothing below ground)",
+   "material": "e1_8A6A1E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DB-LINK": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     1.588409,
+     -7.868
+    ],
+    [
+     2.411591,
+     1.611591,
+     -6.938
+    ]
+   ],
+   "id": "E1_DB-LINK",
+   "circuit": "DB",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "outside",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "board to riser and supply, inside the GF_WALL_INT_03 structure",
+   "material": "e1_8A6A1E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DB-A": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.1745,
+     1.2,
+     -7.25
+    ],
+    [
+     2.2985,
+     2.0,
+     -6.65
+    ]
+   ],
+   "id": "E1_DB-A",
+   "circuit": "DB",
+   "type": "board",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03",
+   "conceptual": true,
+   "label": "distribution board (illustrative surface cabinet), option A, stair hall",
+   "material": "e1_8A6A1E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.507,
+     1.007,
+     2.0885
+    ],
+    [
+     1.593,
+     1.093,
+     2.0985
+    ]
+   ],
+   "id": "E1_SW-G1a",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_S_03_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (inside the front door: hall + porch lights; outdoor lighting bank (C02))",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.538409,
+     1.038,
+     2.158409
+    ],
+    [
+     1.561591,
+     1.539151,
+     2.181591
+    ]
+   ],
+   "id": "E1_DROP-SW-G1a",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_S_03_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G1a inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.2885,
+     1.007,
+     1.807
+    ],
+    [
+     2.2985,
+     1.093,
+     1.893
+    ]
+   ],
+   "id": "E1_SW-G1b",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (hall side of the living passage, south edge (the north edge is behind the pachira plant))",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     1.038,
+     1.838409
+    ],
+    [
+     2.411591,
+     2.838,
+     1.861591
+    ]
+   ],
+   "id": "E1_DROP-SW-G1b",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G1b inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.457,
+     1.007,
+     -1.1115
+    ],
+    [
+     1.543,
+     1.093,
+     -1.1015
+    ]
+   ],
+   "id": "E1_SW-G2a",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_01_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (stair bottom (two-way with SW-F2a))",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.488409,
+     1.038,
+     -1.011591
+    ],
+    [
+     1.511591,
+     2.838,
+     -0.988409
+    ]
+   ],
+   "id": "E1_DROP-SW-G2a",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_01_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G2a inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     1.007,
+     -0.443
+    ],
+    [
+     2.5115,
+     1.093,
+     -0.357
+    ]
+   ],
+   "id": "E1_SW-G3a",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (living entrance from the hall)",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     1.038,
+     -0.411591
+    ],
+    [
+     2.411591,
+     2.838,
+     -0.388409
+    ]
+   ],
+   "id": "E1_DROP-SW-G3a",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G3a inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     3.407,
+     1.007,
+     -3.3985
+    ],
+    [
+     3.493,
+     1.093,
+     -3.3885
+    ]
+   ],
+   "id": "E1_SW-G3b",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_05_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (living side of the kitchen passage)",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     3.438409,
+     1.038,
+     -3.511591
+    ],
+    [
+     3.461591,
+     2.818,
+     -3.488409
+    ]
+   ],
+   "id": "E1_DROP-SW-G3b",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_05_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G3b inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-G4a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     1.007,
+     -4.993
+    ],
+    [
+     2.5115,
+     1.093,
+     -4.907
+    ]
+   ],
+   "id": "E1_SW-G4a",
+   "circuit": "C01",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (kitchen entrance from the stair hall (downlights, pendants, toe-kick strip))",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-G4a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     1.038,
+     -4.961591
+    ],
+    [
+     2.411591,
+     2.838,
+     -4.938409
+    ]
+   ],
+   "id": "E1_DROP-SW-G4a",
+   "circuit": "C01",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-G4a inside the wall structure layer",
+   "material": "e1_E8C84A",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-F2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.0985,
+     4.307,
+     -6.493
+    ],
+    [
+     -1.0885,
+     4.393,
+     -6.407
+    ]
+   ],
+   "id": "E1_SW-F2a",
+   "circuit": "C03",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (stair top)",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-F2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.211591,
+     4.338,
+     -6.461591
+    ],
+    [
+     -1.188409,
+     6.078,
+     -6.438409
+    ]
+   ],
+   "id": "E1_DROP-SW-F2a",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-F2a inside the wall structure layer",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-F2b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.2885,
+     4.307,
+     0.007
+    ],
+    [
+     2.2985,
+     4.393,
+     0.093
+    ]
+   ],
+   "id": "E1_SW-F2b",
+   "circuit": "C03",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_05_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (landing south)",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-F2b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388409,
+     4.338,
+     0.038409
+    ],
+    [
+     2.411591,
+     6.078,
+     0.061591
+    ]
+   ],
+   "id": "E1_DROP-SW-F2b",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_05_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-F2b inside the wall structure layer",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-F1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.3115,
+     4.307,
+     0.007
+    ],
+    [
+     -1.3015,
+     4.393,
+     0.093
+    ]
+   ],
+   "id": "E1_SW-F1a",
+   "circuit": "C03",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (bedroom 2 entrance)",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-F1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.211591,
+     4.338,
+     0.038409
+    ],
+    [
+     -1.188409,
+     6.078,
+     0.061591
+    ]
+   ],
+   "id": "E1_DROP-SW-F1a",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-F1a inside the wall structure layer",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-F3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.5015,
+     4.307,
+     0.007
+    ],
+    [
+     2.5115,
+     4.393,
+     0.093
+    ]
+   ],
+   "id": "E1_SW-F3a",
+   "circuit": "C03",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_05_L1_FINISH_A",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (master entrance)",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-F3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388409,
+     4.338,
+     0.038409
+    ],
+    [
+     2.411591,
+     6.078,
+     0.061591
+    ]
+   ],
+   "id": "E1_DROP-SW-F3a",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_05_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-F3a inside the wall structure layer",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SW-F3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.357,
+     4.007,
+     -3.3985
+    ],
+    [
+     3.443,
+     4.093,
+     -3.3885
+    ]
+   ],
+   "id": "E1_SW-F3b",
+   "circuit": "C03",
+   "type": "plate-switch",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_08_L3_FINISH_B",
+   "conceptual": true,
+   "label": "switch plate, surface-mounted (bedside left, just west of the slat screen FF_SLATS_INT_01 (x 3.50-6.89))",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SW-F3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.388409,
+     4.038,
+     -3.511591
+    ],
+    [
+     3.411591,
+     6.018,
+     -3.488409
+    ]
+   ],
+   "id": "E1_DROP-SW-F3b",
+   "circuit": "C03",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_08_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SW-F3b inside the wall structure layer",
+   "material": "e1_F0D66E",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.907,
+     0.257,
+     2.0895
+    ],
+    [
+     1.993,
+     0.343,
+     2.0985
+    ]
+   ],
+   "id": "E1_SO-G1a",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_S_03_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (floor lamp (GF_FURN_03/04))",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.938409,
+     0.032,
+     2.158409
+    ],
+    [
+     1.961591,
+     0.312,
+     2.181591
+    ]
+   ],
+   "id": "E1_DROP-SO-G1a",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_S_03_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G1a inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     -1.0985,
+     0.257,
+     -0.593
+    ],
+    [
+     -1.0895,
+     0.343,
+     -0.507
+    ]
+   ],
+   "id": "E1_SO-G1b",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_W_05_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (hall, north of the cabinet)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      -0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.181591,
+     0.032,
+     -0.561591
+    ],
+    [
+     -1.158409,
+     0.312,
+     -0.538409
+    ]
+   ],
+   "id": "E1_DROP-SO-G1b",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_W_05_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G1b inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.457,
+     0.257,
+     -1.1105
+    ],
+    [
+     1.543,
+     0.343,
+     -1.1015
+    ]
+   ],
+   "id": "E1_SO-G2a",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_01_L3_FINISH_B",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (stair hall (use unresolved))",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.488409,
+     0.032,
+     -1.011591
+    ],
+    [
+     1.511591,
+     0.312,
+     -0.988409
+    ]
+   ],
+   "id": "E1_DROP-SO-G2a",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_01_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G2a inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G2b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.2895,
+     0.257,
+     -7.643
+    ],
+    [
+     2.2985,
+     0.343,
+     -7.557
+    ]
+   ],
+   "id": "E1_SO-G2b",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (below/beside the board zone)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G2b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     0.032,
+     -7.611591
+    ],
+    [
+     2.411591,
+     0.312,
+     -7.588409
+    ]
+   ],
+   "id": "E1_DROP-SO-G2b",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G2b inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     0.257,
+     -0.643
+    ],
+    [
+     2.5105,
+     0.343,
+     -0.557
+    ]
+   ],
+   "id": "E1_SO-G3a",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (living, west wall)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     0.032,
+     -0.611591
+    ],
+    [
+     2.411591,
+     0.312,
+     -0.588409
+    ]
+   ],
+   "id": "E1_DROP-SO-G3a",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G3a inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     0.257,
+     -2.943
+    ],
+    [
+     2.5105,
+     0.343,
+     -2.857
+    ]
+   ],
+   "id": "E1_SO-G3b",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (living, west wall (behind the sofa line))",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G3b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.388409,
+     0.032,
+     -2.911591
+    ],
+    [
+     2.411591,
+     0.312,
+     -2.888409
+    ]
+   ],
+   "id": "E1_DROP-SO-G3b",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G3b inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G3c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     7.8895,
+     0.257,
+     1.257
+    ],
+    [
+     7.8985,
+     0.343,
+     1.343
+    ]
+   ],
+   "id": "E1_SO-G3c",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_EXT_E_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (living SE corner)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G3c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.958409,
+     0.032,
+     1.288409
+    ],
+    [
+     7.981591,
+     0.312,
+     1.311591
+    ]
+   ],
+   "id": "E1_DROP-SO-G3c",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_EXT_E_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G3c inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G3d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     7.257,
+     0.257,
+     -3.3985
+    ],
+    [
+     7.343,
+     0.343,
+     -3.3895
+    ]
+   ],
+   "id": "E1_SO-G3d",
+   "circuit": "C05",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_05_L3_FINISH_B",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (by the armchair)",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G3d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     7.288409,
+     0.032,
+     -3.511591
+    ],
+    [
+     7.311591,
+     0.312,
+     -3.488409
+    ]
+   ],
+   "id": "E1_DROP-SO-G3d",
+   "circuit": "C05",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_05_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G3d inside the wall structure layer",
+   "material": "e1_E3BD52",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G4a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     3.707,
+     1.057,
+     -7.8985
+    ],
+    [
+     3.793,
+     1.143,
+     -7.8895
+    ]
+   ],
+   "id": "E1_SO-G4a",
+   "circuit": "C07",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (worktop, west of the window)",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G4a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.738409,
+     0.932,
+     -7.981591
+    ],
+    [
+     3.761591,
+     1.112,
+     -7.958409
+    ]
+   ],
+   "id": "E1_DROP-SO-G4a",
+   "circuit": "C07",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G4a inside the wall structure layer",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-G4b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     7.157,
+     1.057,
+     -7.8985
+    ],
+    [
+     7.243,
+     1.143,
+     -7.8895
+    ]
+   ],
+   "id": "E1_SO-G4b",
+   "circuit": "C07",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (worktop, east of the window)",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-G4b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "C",
+     "v": [
+      0.0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.188409,
+     0.932,
+     -7.981591
+    ],
+    [
+     7.211591,
+     1.112,
+     -7.958409
+    ]
+   ],
+   "id": "E1_DROP-SO-G4b",
+   "circuit": "C07",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-G4b inside the wall structure layer",
+   "material": "e1_CFA640",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.8985,
+     3.557,
+     -1.643
+    ],
+    [
+     -5.8895,
+     3.643,
+     -1.557
+    ]
+   ],
+   "id": "E1_SO-F1a",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (bed 2, south nightstand)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F1a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      -0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.981591,
+     3.322,
+     -1.611591
+    ],
+    [
+     -5.958409,
+     3.612,
+     -1.588409
+    ]
+   ],
+   "id": "E1_DROP-SO-F1a",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F1a inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.8985,
+     3.557,
+     -5.043
+    ],
+    [
+     -5.8895,
+     3.643,
+     -4.957
+    ]
+   ],
+   "id": "E1_SO-F1b",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (bed 2, north nightstand)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F1b": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      -0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.981591,
+     3.322,
+     -5.011591
+    ],
+    [
+     -5.958409,
+     3.612,
+     -4.988409
+    ]
+   ],
+   "id": "E1_DROP-SO-F1b",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F1b inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F1c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.8985,
+     3.557,
+     -7.043
+    ],
+    [
+     -5.8895,
+     3.643,
+     -6.957
+    ]
+   ],
+   "id": "E1_SO-F1c",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (desk)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F1c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      -0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.981591,
+     3.322,
+     -7.011591
+    ],
+    [
+     -5.958409,
+     3.612,
+     -6.988409
+    ]
+   ],
+   "id": "E1_DROP-SO-F1c",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_W_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F1c inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F1d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.243,
+     3.557,
+     2.0895
+    ],
+    [
+     -5.157,
+     3.643,
+     2.0985
+    ]
+   ],
+   "id": "E1_SO-F1d",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_S_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (chair + side table)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F1d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      0.0,
+      0.0,
+      0.35
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -5.211591,
+     3.322,
+     2.158409
+    ],
+    [
+     -5.188409,
+     3.612,
+     2.181591
+    ]
+   ],
+   "id": "E1_DROP-SO-F1d",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F1",
+   "host_layer": "FF_WALL_EXT_S_01_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F1d inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.0985,
+     3.557,
+     -7.443
+    ],
+    [
+     -1.0895,
+     3.643,
+     -7.357
+    ]
+   ],
+   "id": "E1_SO-F2a",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (landing north)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F2a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.211591,
+     3.322,
+     -7.411591
+    ],
+    [
+     -1.188409,
+     3.612,
+     -7.388409
+    ]
+   ],
+   "id": "E1_DROP-SO-F2a",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_03_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F2a inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.357,
+     3.557,
+     -3.3985
+    ],
+    [
+     3.443,
+     3.643,
+     -3.3895
+    ]
+   ],
+   "id": "E1_SO-F3a",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_08_L3_FINISH_B",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (left nightstand / table lamp, west of the slat screen)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F3a": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     3.388409,
+     3.322,
+     -3.511591
+    ],
+    [
+     3.411591,
+     3.612,
+     -3.488409
+    ]
+   ],
+   "id": "E1_DROP-SO-F3a",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_08_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F3a inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F3c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.8895,
+     3.557,
+     1.557
+    ],
+    [
+     7.8985,
+     3.643,
+     1.643
+    ]
+   ],
+   "id": "E1_SO-F3c",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_EXT_E_02_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (lounge chair corner)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F3c": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    },
+    {
+     "stage": "C",
+     "v": [
+      0.35,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.958409,
+     3.322,
+     1.588409
+    ],
+    [
+     7.981591,
+     3.612,
+     1.611591
+    ]
+   ],
+   "id": "E1_DROP-SO-F3c",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_EXT_E_02_L3_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F3c inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_SO-F3d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.5015,
+     3.557,
+     -1.543
+    ],
+    [
+     2.5105,
+     3.643,
+     -1.457
+    ]
+   ],
+   "id": "E1_SO-F3d",
+   "circuit": "C09",
+   "type": "plate-socket",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_05_L1_FINISH_A",
+   "conceptual": true,
+   "label": "socket plate, surface-mounted (master west wall)",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_DROP-SO-F3d": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.388409,
+     3.322,
+     -1.511591
+    ],
+    [
+     2.411591,
+     3.612,
+     -1.488409
+    ]
+   ],
+   "id": "E1_DROP-SO-F3d",
+   "circuit": "C09",
+   "type": "conduit",
+   "status": "modelled",
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_05_L2_STRUCTURE",
+   "conceptual": true,
+   "label": "vertical conduit to SO-F3d inside the wall structure layer",
+   "material": "e1_EED078",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_STUB-STAIR": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      0.9,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     0.192,
+     2.929136,
+     -3.620864
+    ],
+    [
+     0.562,
+     2.970864,
+     -3.579136
+    ]
+   ],
+   "id": "E1_STUB-STAIR",
+   "circuit": "C01",
+   "type": "stub-unresolved",
+   "status": "unresolved",
+   "room": "G2",
+   "host_layer": "FF_SLAB_01_L4_STRUCTURE",
+   "conceptual": true,
+   "label": "stair step lights (17): feed unresolved - the stair is one solid element without layers; the stub ends at the stair void edge",
+   "material": "e1_8C8C8C",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_STUB-BALCONY": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     5.179136,
+     6.129136,
+     1.388
+    ],
+    [
+     5.220864,
+     6.170864,
+     2.128
+    ]
+   ],
+   "id": "E1_STUB-BALCONY",
+   "circuit": "C04",
+   "type": "stub-unresolved",
+   "status": "unresolved",
+   "room": "F3",
+   "host_layer": "RF_ROOF_02_L5_STRUCTURE",
+   "conceptual": true,
+   "label": "balcony soffit lights (4): feed unresolved - beyond y -2.2 there is no roof build-up layer, only the existing roof shell",
+   "material": "e1_8C8C8C",
+   "view": [
+    "electrical"
+   ]
+  },
+  "E1_STUB-PATH": {
+   "glb": "cedar_electrical.glb",
+   "web_group": "electrical",
+   "group": "e1_electrical",
+   "kind": "electrical",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      -0.9,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      -0.35,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.038,
+     -0.055864,
+     -5.870864
+    ],
+    [
+     -0.538,
+     -0.014136,
+     -5.829136
+    ]
+   ],
+   "id": "E1_STUB-PATH",
+   "circuit": "C11",
+   "type": "stub-unresolved",
+   "status": "unresolved",
+   "room": "G2",
+   "host_layer": "GF_FLOOR_01_L2_SCREED",
+   "conceptual": true,
+   "label": "garden path lights (7): feed unresolved - the house-side zone ends at the W_05 wall; outside there is no layered ground zone",
+   "material": "e1_8C8C8C",
+   "view": [
+    "electrical"
+   ]
+  }
+ }
+}
