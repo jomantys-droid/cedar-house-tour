@@ -1,0 +1,718 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "arrangement_note": "illustrative arrangement, not verified engineering design",
+ "conceptual": true,
+ "not_claimed": "No ductwork, roof penetrations, fan specifications, airflow rates, sizes, capacities or performance are claimed. Marker sizes are DISPLAY SIZES ONLY.",
+ "documented": "Nothing about Cedar ventilation is documented. basis: conceptual = the two extract points; unresolved = everything beyond them and all equipment; existing-geometry = facts read from the model.",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_ventilation.glb",
+ "display_size_note": "extract-point and open-end markers are display sizes only (flat plates 1.5 / 3.5 mm off the wall face); no duct, fan or opening is drawn",
+ "note": "append these records to explode_web.json objects (or load explode_web_v1.json, which already has the A1 + E1 + P1 + H1 + V1 records). opacity fade_in: invisible at e = 0.",
+ "switching": "independently switchable by sub-collection (V1 extract points / V1 open ends), by floor (v1_floor GF / FF) and by status/basis; highlights are id lists (no geometry)",
+ "groups": [
+  {
+   "id": "extract points",
+   "collection": "V1 extract points",
+   "objects": 2,
+   "tris": 24
+  },
+  {
+   "id": "open ends",
+   "collection": "V1 open ends",
+   "objects": 2,
+   "tris": 24
+  }
+ ],
+ "toggles": {
+  "by_group": [
+   "extract points",
+   "open ends"
+  ],
+  "by_floor": [
+   "GF",
+   "FF"
+  ],
+  "highlights": [
+   "openings",
+   "openings_without_element",
+   "possible_hood"
+  ],
+  "unresolved_panel": true
+ },
+ "highlights": {
+  "openings": [
+   {
+    "id": "GF_GLASS_EXT_N_01",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window GF_GLASS_EXT_N_01: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "GF_GLASS_EXT_E_02",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window GF_GLASS_EXT_E_02: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_N_01",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window FF_GLASS_EXT_N_01: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_S_01",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window FF_GLASS_EXT_S_01: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_N_03",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window FF_GLASS_EXT_N_03: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_E_01",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window FF_GLASS_EXT_E_01: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_E_04",
+    "kind": "window pane",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "label": "existing window FF_GLASS_EXT_E_04: openable not shown",
+    "decision": 2,
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "FF_GLASS_EXT_S_02",
+    "kind": "full-height glass",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "decision": 2,
+    "label": "existing S full-height glass: openable not shown (a balcony door is implied but not modelled)",
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "GF_GLASS_EXT_E_01",
+    "kind": "window pane (behind the hearth cladding)",
+    "status": "openable not shown",
+    "basis": "existing-geometry",
+    "decision": 2,
+    "label": "existing pane behind the hearth cladding: openable not shown; classification unresolved (H1 decision 10)",
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   },
+   {
+    "id": "GF_DOOR_EXT_EXT_S_01",
+    "kind": "front door",
+    "status": "door (modelled open in the source)",
+    "basis": "existing-geometry",
+    "decision": 2,
+    "label": "existing front door, a door leaf (modelled open); not a ventilation provision",
+    "view": [
+     "ventilation"
+    ],
+    "style": "light teal outline / tint"
+   }
+  ],
+  "openings_part_of": {
+   "FF_GLASS_EXT_E_02": "FF_GLASS_EXT_E_01",
+   "FF_GLASS_EXT_E_03": "FF_GLASS_EXT_E_04",
+   "FF_GLASS_EXT_N_02": "FF_GLASS_EXT_N_01",
+   "FF_GLASS_EXT_N_04": "FF_GLASS_EXT_N_03",
+   "FF_GLASS_EXT_S_03": "FF_GLASS_EXT_S_02"
+  },
+  "openings_without_element": [
+   {
+    "id": "UN-V-S-OPENING",
+    "host_element": "GF_WALL_EXT_S_03",
+    "region": [
+     [
+      4.0,
+      -2.3,
+      0.02
+     ],
+     [
+      7.9,
+      -2.1,
+      2.68
+     ]
+    ],
+    "status": "unresolved",
+    "basis": "existing-geometry",
+    "decision": 3,
+    "label": "GF S opening 3.9 x 2.66 (curtains, no glass modelled): UNRESOLVED - not glazed, not open",
+    "region_yup": [
+     [
+      4.0,
+      0.02,
+      2.1
+     ],
+     [
+      7.9,
+      2.68,
+      2.3
+     ]
+    ],
+    "style": "light teal outline of the region on the host element (no geometry)"
+   },
+   {
+    "id": "UN-V-S-STRIP",
+    "host_element": "GF_WALL_EXT_S_03",
+    "region": [
+     [
+      1.4,
+      -2.3,
+      2.38
+     ],
+     [
+      4.0,
+      -2.1,
+      2.83
+     ]
+    ],
+    "status": "unresolved",
+    "basis": "existing-geometry",
+    "decision": 3,
+    "label": "GF S high strip 2.6 x 0.45 (z 2.38-2.83, reveal pair, no glass) at the top of the S facade beside the opening: UNRESOLVED - not glazed, not open (opening or soffit recess, A1 open problem 3)",
+    "region_yup": [
+     [
+      1.4,
+      2.38,
+      2.1
+     ],
+     [
+      4.0,
+      2.83,
+      2.3
+     ]
+    ],
+    "style": "light teal outline of the region on the host element (no geometry)"
+   },
+   {
+    "id": "UN-V-E-OPENING-GF",
+    "host_element": "GF_WALL_EXT_E_01",
+    "region": [
+     [
+      7.9,
+      2.3,
+      0.02
+     ],
+     [
+      8.1,
+      4.5,
+      2.85
+     ]
+    ],
+    "status": "unresolved",
+    "basis": "existing-geometry",
+    "decision": 2,
+    "label": "GF E full-height opening without glass: reading unresolved; openable not shown",
+    "region_yup": [
+     [
+      7.9,
+      0.02,
+      -4.5
+     ],
+     [
+      8.1,
+      2.85,
+      -2.3
+     ]
+    ],
+    "style": "light teal outline of the region on the host element (no geometry)"
+   },
+   {
+    "id": "UN-V-E-BAND-FF",
+    "host_element": "FF_WALL_EXT_E_02",
+    "region": [
+     [
+      7.9,
+      2.2,
+      3.3
+     ],
+     [
+      8.1,
+      5.1,
+      4.2
+     ]
+    ],
+    "status": "unresolved",
+    "basis": "existing-geometry",
+    "decision": 2,
+    "label": "FF E low band 0.9 m high without glass: reading unresolved; openable not shown",
+    "region_yup": [
+     [
+      7.9,
+      3.3,
+      -5.1
+     ],
+     [
+      8.1,
+      4.2,
+      -2.2
+     ]
+    ],
+    "style": "light teal outline of the region on the host element (no geometry)"
+   }
+  ],
+  "possible_hood": [
+   {
+    "id": "GF_BUILTIN_06",
+    "kind": "possible cooker hood",
+    "status": "unverified",
+    "basis": "existing-geometry",
+    "decision": 4,
+    "label": "Possible cooker hood \u2013 unverified",
+    "note": "highlight only; no exhaust route, nothing past the wall cabinet GF_BUILTIN_07; not connected to V1_XP-K",
+    "style": "teal tint + label"
+   }
+  ]
+ },
+ "unresolved": [
+  {
+   "id": "UN-V-FAN",
+   "decision": 6,
+   "basis": "unresolved",
+   "reason": "fan unresolved: Requires electrical supply. No fan drawn; E1 / electrical not modified.",
+   "status": "unresolved",
+   "conceptual": true,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-ROUTE-K",
+   "decision": [
+    1,
+    4
+   ],
+   "basis": "unresolved",
+   "reason": "kitchen: everything beyond the surface point V1_XP-K (duct, wall pass, outlet) unresolved; no route past the wall cabinet; the possible hood is not connected",
+   "status": "unresolved",
+   "conceptual": true,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-ROUTE-B",
+   "decision": [
+    1,
+    5
+   ],
+   "basis": "unresolved",
+   "reason": "bathroom: everything beyond the surface point V1_XP-B (duct, wall pass, outlet) unresolved; no roof route or roof penetration",
+   "status": "unresolved",
+   "conceptual": true,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-S-OPENING",
+   "decision": 3,
+   "basis": "existing-geometry",
+   "reason": "GF S opening 3.9 x 2.66: no glass in the model; neither glazed nor open is assumed",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-S-STRIP",
+   "decision": 3,
+   "basis": "existing-geometry",
+   "reason": "GF S high strip 2.6 x 0.45 (reveal pair z 2.38-2.83): no glass; neither glazed nor open is assumed",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-OPENABLE",
+   "decision": 2,
+   "basis": "existing-geometry",
+   "reason": "openable not shown: the model has fixed panes and frame profiles only; no window is assumed openable",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-HOOD",
+   "decision": 4,
+   "basis": "existing-geometry",
+   "reason": "GF_BUILTIN_06 is a possible cooker hood, unverified; it stands in front of the N window; no exhaust route",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-ROOF-BOX",
+   "decision": 7,
+   "basis": "existing-geometry",
+   "reason": "roof box RF_ROOF_05 (+ lantern RF_ROOF_06): purpose unresolved; not identified as a unit location",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-FIREPLACE-AIR",
+   "decision": 8,
+   "basis": "existing-geometry",
+   "reason": "air supply for the open flame on the hearth GF_BUILTIN_09 unresolved (fuel unknown, no flue), as in H1",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-AIR-TRANSFER",
+   "decision": 9,
+   "basis": "unresolved",
+   "reason": "air transfer strategy unresolved; no ducts or openings drawn (the absence of internal doors does not by itself establish that no strategy is needed)",
+   "status": "unresolved",
+   "conceptual": true,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-LANTERN",
+   "decision": 10,
+   "basis": "existing-geometry",
+   "reason": "roof lantern exactly as modelled (RF_CEIL_01 continuous beneath); nothing opened or connected",
+   "status": "unresolved",
+   "conceptual": false,
+   "geometry": null
+  },
+  {
+   "id": "UN-V-UNIT",
+   "decision": [
+    1,
+    7
+   ],
+   "basis": "unresolved",
+   "reason": "no ventilation unit or equipment in the model; none placed",
+   "status": "unresolved",
+   "conceptual": true,
+   "geometry": null
+  }
+ ],
+ "owner_decisions": {
+  "1": "option L: two conceptual extract points (kitchen, bathroom), both stopping at the room surface; no duct routes or connections through the building",
+  "2": "openable windows: \"openable not shown\"; no window assumed openable",
+  "3": "GF S opening (3.9 x 2.66) and the high strip: unresolved (not glazed, not open)",
+  "4": "GF_BUILTIN_06 is NOT a confirmed hood: \"Possible cooker hood \u2013 unverified\", highlight only; kitchen point = V-K-b",
+  "5": "bathroom point = V-B-b high on the E wall; no roof route or penetration",
+  "6": "fan unresolved: \"Requires electrical supply\"; E1 not modified",
+  "7": "roof box RF_ROOF_05: purpose unresolved; not a unit location",
+  "8": "fireplace air supply unresolved (as in H1)",
+  "9": "air transfer strategy unresolved; no ducts or openings drawn",
+  "10": "roof lantern exactly as modelled",
+  "11": "existing openings and the possible hood highlighted by element id, no new geometry"
+ },
+ "objects": {
+  "V1_XP-K": {
+   "glb": "cedar_ventilation.glb",
+   "web_group": "ventilation",
+   "group": "v1_ventilation",
+   "kind": "ventilation",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     5.55,
+     2.5,
+     -7.8985
+    ],
+    [
+     5.65,
+     2.6,
+     -7.8925
+    ]
+   ],
+   "id": "V1_XP-K",
+   "type": "extract-point",
+   "toggle_group": "extract points",
+   "floor": "GF",
+   "status": "modelled",
+   "basis": "conceptual",
+   "face": "N wall inner face (y 7.900) above the head of window GF_GLASS_EXT_N_01 (head z 2.40); marker 1.5 mm off the face",
+   "decision": [
+    1,
+    4
+   ],
+   "display_size_m": [
+    0.1,
+    0.006,
+    0.1
+   ],
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "conceptual kitchen extract point (V-K-b) on the wall surface; it STOPS AT THE SURFACE; display size only - illustrative arrangement, not verified engineering design",
+   "reason": "owner decision 1 + 4: option L, kitchen point = V-K-b; no route, no connection to the possible hood GF_BUILTIN_06",
+   "material": "v1_3E9C8F",
+   "view": [
+    "ventilation"
+   ]
+  },
+  "V1_XP-B": {
+   "glb": "cedar_ventilation.glb",
+   "web_group": "ventilation",
+   "group": "v1_ventilation",
+   "kind": "ventilation",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.8925,
+     5.79,
+     -7.36
+    ],
+    [
+     7.8985,
+     5.91,
+     -7.24
+    ]
+   ],
+   "id": "V1_XP-B",
+   "type": "extract-point",
+   "toggle_group": "extract points",
+   "floor": "FF",
+   "status": "modelled",
+   "basis": "conceptual",
+   "face": "E wall inner face (x 7.900) north of window FF_GLASS_EXT_E_04, high (z 5.79-5.91); marker 1.5 mm off the face",
+   "decision": [
+    1,
+    5
+   ],
+   "display_size_m": [
+    0.006,
+    0.12,
+    0.12
+   ],
+   "room": "F4",
+   "host_layer": "FF_WALL_EXT_E_02_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "conceptual bathroom extract point (V-B-b) on the wall surface; it STOPS AT THE SURFACE; display size only - illustrative arrangement, not verified engineering design",
+   "reason": "owner decision 1 + 5: option L, bathroom point = V-B-b; no roof route, no roof penetration",
+   "material": "v1_3E9C8F",
+   "view": [
+    "ventilation"
+   ]
+  },
+  "V1_OE-K": {
+   "glb": "cedar_ventilation.glb",
+   "web_group": "ventilation",
+   "group": "v1_ventilation",
+   "kind": "ventilation",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     5.585,
+     2.615,
+     -7.8965
+    ],
+    [
+     5.615,
+     2.645,
+     -7.8945
+    ]
+   ],
+   "id": "V1_OE-K",
+   "type": "open-end",
+   "toggle_group": "open ends",
+   "floor": "GF",
+   "status": "unresolved",
+   "basis": "unresolved",
+   "face": "N wall inner face (y 7.900) above the head of window GF_GLASS_EXT_N_01 (head z 2.40); marker 1.5 mm off the face (15 mm above the extract point)",
+   "decision": [
+    1,
+    4,
+    6
+   ],
+   "display_size_m": [
+    0.03,
+    0.002,
+    0.03
+   ],
+   "room": "G4",
+   "host_layer": "GF_WALL_EXT_N_01_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "stops here: everything beyond the kitchen extract point is UNRESOLVED (no duct, wall pass, outlet or fan)",
+   "reason": "route beyond the surface unresolved (decisions 1, 4); fan unresolved, requires electrical supply (decision 6)",
+   "material": "v1_8C8C8C",
+   "view": [
+    "ventilation"
+   ]
+  },
+  "V1_OE-B": {
+   "glb": "cedar_ventilation.glb",
+   "web_group": "ventilation",
+   "group": "v1_ventilation",
+   "kind": "ventilation",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     7.8945,
+     5.925,
+     -7.315
+    ],
+    [
+     7.8965,
+     5.955,
+     -7.285
+    ]
+   ],
+   "id": "V1_OE-B",
+   "type": "open-end",
+   "toggle_group": "open ends",
+   "floor": "FF",
+   "status": "unresolved",
+   "basis": "unresolved",
+   "face": "E wall inner face (x 7.900) north of window FF_GLASS_EXT_E_04, high (z 5.79-5.91); marker 1.5 mm off the face (15 mm above the extract point)",
+   "decision": [
+    1,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.002,
+    0.03,
+    0.03
+   ],
+   "room": "F4",
+   "host_layer": "FF_WALL_EXT_E_02_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "stops here: everything beyond the bathroom extract point is UNRESOLVED (no duct, wall pass, roof route, outlet or fan)",
+   "reason": "route beyond the surface unresolved (decisions 1, 5); fan unresolved, requires electrical supply (decision 6)",
+   "material": "v1_8C8C8C",
+   "view": [
+    "ventilation"
+   ]
+  }
+ }
+}

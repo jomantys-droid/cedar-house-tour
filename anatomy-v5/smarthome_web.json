@@ -1,0 +1,823 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "arrangement_note": "illustrative arrangement, not verified engineering design",
+ "potential_note": "Shows POTENTIAL capability only: nothing here is installed or technically designed.",
+ "conceptual": true,
+ "not_claimed": "No smart devices, products, brands, protocols, networks, wiring, ratings or performance. Plate sizes are DISPLAY SIZES ONLY.",
+ "documented": "basis: existing-geometry (\"Documented\") = existing E1 plates and fittings read from the model; conceptual = the 7 room points; unresolved = everything else.",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_smarthome.glb",
+ "view_style": "subtle violet (#7B61A8 points, #C9BCE3 highlights)",
+ "note": "append these records to explode_web.json objects (or load explode_web_s1.json, which already has every earlier record). opacity fade_in: invisible at e = 0.",
+ "switching": "switchable by sub-collection (S1 room points), by floor (s1_floor GF / FF), by status / basis; highlights are id lists (no geometry)",
+ "groups": [
+  {
+   "id": "room points",
+   "collection": "S1 room points",
+   "objects": 7,
+   "tris": 84
+  }
+ ],
+ "highlights": {
+  "switch_plates": [
+   {
+    "id": "E1_SW-G1a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G1a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-G1b",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G1b: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-G2a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G2a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-G3a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G3a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-G3b",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G3b: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-G4a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-G4a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-F2a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-F2a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-F2b",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-F2b: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-F1a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-F1a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-F3a",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-F3a: highlight only, nothing added or changed"
+   },
+   {
+    "id": "E1_SW-F3b",
+    "kind": "existing E1 switch plate",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing switch plate E1_SW-F3b: highlight only, nothing added or changed"
+   }
+  ],
+  "light_fittings": [
+   {
+    "id": "FF_LIGHT_01",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting FF_LIGHT_01: highlight only"
+   },
+   {
+    "id": "FF_LIGHT_02",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting FF_LIGHT_02: highlight only"
+   },
+   {
+    "id": "GF_LIGHT_01",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting GF_LIGHT_01: highlight only"
+   },
+   {
+    "id": "GF_LIGHT_03",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting GF_LIGHT_03: highlight only"
+   },
+   {
+    "id": "x:lampBase#RET",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting x:lampBase#RET: highlight only"
+   },
+   {
+    "id": "x:lampGlow#RET",
+    "kind": "existing light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": 1,
+    "label": "existing light fitting x:lampGlow#RET: highlight only"
+   }
+  ],
+  "garden_light_fittings": [
+   {
+    "id": "SITE_LIGHT_01",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_01: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_02",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_02: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_03",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_03: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_04",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_04: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_05",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_05: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_06",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_06: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   },
+   {
+    "id": "SITE_LIGHT_07",
+    "kind": "existing garden light fitting",
+    "basis": "existing-geometry",
+    "basis_name": "Documented (existing geometry)",
+    "decision": [
+     1,
+     10
+    ],
+    "label": "existing garden light SITE_LIGHT_07: highlight only; garden lighting control UNRESOLVED (decision 10)"
+   }
+  ]
+ },
+ "unresolved": [
+  {
+   "id": "UN-S-FUNCTION",
+   "decision": 2,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "what each room point does is not chosen: \"Control / sensing point – function not chosen\"",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-HUB",
+   "decision": 3,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no hub or controller: none placed, none highlighted, no location recorded",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-ENTRY",
+   "decision": 4,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "front-door entry point unresolved; interior side only. No separate entry point is drawn (the plan had none on the interior face; the hall room point S1_RP-G1 is a room point, decision 1). Nothing on the exterior or on the slat screens.",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-FEED",
+   "decision": 5,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "power / data to every point unresolved (wired or wireless not chosen); no cable routes; E1 unchanged",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-HEATING",
+   "decision": 6,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "smart home is separate from heating: the room points are NOT heating controllers; no H1 link; H1 unchanged",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-F4",
+   "decision": 7,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no bathroom (F4) point",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-CAMERAS",
+   "decision": 8,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no cameras: no objects and no positions",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-DETECTORS",
+   "decision": 8,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no detectors: no objects and no positions",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-CURTAINS",
+   "decision": 9,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "curtain control unresolved; no geometry",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-TV-AUDIO",
+   "decision": 9,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "TV / audio unresolved; no geometry",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-NETWORK",
+   "decision": 9,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "network unresolved; no geometry",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-S-OUTDOOR",
+   "decision": 10,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no outdoor points (G5 covered open area, F5 balcony, garden); garden lighting control unresolved",
+   "geometry": null,
+   "location": null
+  }
+ ],
+ "owner_decisions": {
+  "1": "S-D: existing E1 switch plates + light fittings highlighted by id, plus 7 generic room points; no smart devices",
+  "2": "room point label \"Control / sensing point – function not chosen\"",
+  "3": "no hub anywhere (not placed, not highlighted, no location record)",
+  "4": "front-door entry point unresolved, interior side only; nothing on the exterior or the slat screens",
+  "5": "all device power feeds unresolved; E1 unchanged",
+  "6": "separate from heating; points are not heating controllers (no H1 link)",
+  "7": "no bathroom point",
+  "8": "no cameras or detectors (no objects, no located records)",
+  "9": "curtains, TV / audio, network: unresolved records only, no geometry",
+  "10": "no outdoor points; garden lighting control unresolved"
+ },
+ "objects": {
+  "S1_RP-G1": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.507,
+     1.407,
+     2.0885
+    ],
+    [
+     1.593,
+     1.493,
+     2.0985
+    ]
+   ],
+   "id": "S1_RP-G1",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "GF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "hall (G1): on the room face 0.40 m above the existing entrance switch E1_SW-G1a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.086,
+    0.01,
+    0.086
+   ],
+   "room": "G1",
+   "host_layer": "GF_WALL_EXT_S_03_L4_INNER_FINISH",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-G1a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-G2": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     1.457,
+     1.407,
+     -1.1115
+    ],
+    [
+     1.543,
+     1.493,
+     -1.1015
+    ]
+   ],
+   "id": "S1_RP-G2",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "GF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "stair hall (G2): on the room face 0.40 m above the existing entrance switch E1_SW-G2a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.086,
+    0.01,
+    0.086
+   ],
+   "room": "G2",
+   "host_layer": "GF_WALL_INT_01_L3_FINISH_B",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-G2a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-G3": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     1.407,
+     -0.443
+    ],
+    [
+     2.5115,
+     1.493,
+     -0.357
+    ]
+   ],
+   "id": "S1_RP-G3",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "GF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "living (G3): on the room face 0.40 m above the existing entrance switch E1_SW-G3a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.01,
+    0.086,
+    0.086
+   ],
+   "room": "G3",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-G3a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-G4": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [],
+   "bbox_yup": [
+    [
+     2.5015,
+     1.407,
+     -4.993
+    ],
+    [
+     2.5115,
+     1.493,
+     -4.907
+    ]
+   ],
+   "id": "S1_RP-G4",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "GF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "kitchen / dining (G4): on the room face 0.40 m above the existing entrance switch E1_SW-G4a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.01,
+    0.086,
+    0.086
+   ],
+   "room": "G4",
+   "host_layer": "GF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-G4a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-F1": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.3115,
+     4.707,
+     0.007
+    ],
+    [
+     -1.3015,
+     4.793,
+     0.093
+    ]
+   ],
+   "id": "S1_RP-F1",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "FF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "bedroom 2 (F1): on the room face 0.40 m above the existing entrance switch E1_SW-F1a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.01,
+    0.086,
+    0.086
+   ],
+   "room": "F1",
+   "host_layer": "FF_WALL_INT_03_L1_FINISH_A",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-F1a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-F2": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -1.0985,
+     4.707,
+     -6.493
+    ],
+    [
+     -1.0885,
+     4.793,
+     -6.407
+    ]
+   ],
+   "id": "S1_RP-F2",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "FF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "landing (F2): on the room face 0.40 m above the existing entrance switch E1_SW-F2a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.01,
+    0.086,
+    0.086
+   ],
+   "room": "F2",
+   "host_layer": "FF_WALL_INT_03_L3_FINISH_B",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-F2a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  },
+  "S1_RP-F3": {
+   "glb": "cedar_smarthome.glb",
+   "web_group": "smart_home",
+   "group": "s1_smart_home",
+   "kind": "smart_home",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      1.8,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      1.05,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     2.5015,
+     4.707,
+     0.007
+    ],
+    [
+     2.5115,
+     4.793,
+     0.093
+    ]
+   ],
+   "id": "S1_RP-F3",
+   "type": "room-point",
+   "toggle_group": "room points",
+   "floor": "FF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "master bedroom (F3): on the room face 0.40 m above the existing entrance switch E1_SW-F3a, 1.5 mm off the face",
+   "decision": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "display_size_m": [
+    0.01,
+    0.086,
+    0.086
+   ],
+   "room": "F3",
+   "host_layer": "FF_WALL_INT_05_L1_FINISH_A",
+   "conceptual": true,
+   "label": "Control / sensing point – function not chosen",
+   "reason": "owner decision 1 + 2: option S-D generic room point; function not chosen; power / data feed unresolved (decision 5); not a heating control (decision 6)",
+   "material": "s1_7B61A8",
+   "view": [
+    "smart_home"
+   ],
+   "next_to_switch": "E1_SW-F3a",
+   "feed": "unresolved",
+   "function": "not chosen"
+  }
+ }
+}

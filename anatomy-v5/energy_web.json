@@ -1,0 +1,415 @@
+{
+ "version": 1,
+ "label": "CONCEPTUAL / ILLUSTRATIVE INSTALLATION",
+ "arrangement_note": "illustrative arrangement, not verified engineering design",
+ "potential_note": "Shows POTENTIAL capability only: nothing here is installed or technically designed.",
+ "conceptual": true,
+ "not_claimed": "No panels, kWp, kWh, yield, efficiency, capacity, rating, product, brand, structural or code claim. Areas are plain model geometry, not usable or installable areas.",
+ "documented": "basis: existing-geometry (\"Documented\") = facts read from the model (flat roof at 6.48, canopy, roof box, RF_ROOF_07); conceptual = the 3 zone plates; unresolved = everything else.",
+ "units": "metres",
+ "axes": "glTF / three.js Y up, right-handed. Blender (x, y, z) -> web (x, z, -y): web X = east, web Y = up, web Z = south (Blender -y). Node transforms in the GLBs and every vector below are already converted.",
+ "formula": "node.position = node.userData.p0 (position at load) + sum over vectors of v * smoothstep(stage.t0, stage.t1, e); smoothstep: s = clamp((e - t0)/(t1 - t0), 0, 1); w = s*s*(3 - 2*s). Rotation and scale never change.",
+ "stages": [
+  {
+   "id": "A",
+   "t": [
+    0.14,
+    0.44
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "storeys separate as closed blocks: foundation and the GF floor build-up down, GF stays, FF slab, FF storey and roof up"
+  },
+  {
+   "id": "B",
+   "t": [
+    0.44,
+    0.7
+   ],
+   "ease": "smoothstep",
+   "axis": "vertical",
+   "what": "floor, roof and foundation build-ups split layer by layer (GF floor and foundation downward, FF slab and roof upward); FF storey and roof are pushed up by the FF slab spread"
+  },
+  {
+   "id": "C",
+   "t": [
+    0.7,
+    1.0
+   ],
+   "ease": "smoothstep",
+   "axis": "wall normal (pure x or pure y)",
+   "what": "wall build-ups split outward along each wall normal, layer by layer; downpipes move out with their facade"
+  }
+ ],
+ "fade": {
+  "t": [
+   0.0,
+   0.14
+  ],
+  "ease": "smoothstep",
+  "w": "w = smoothstep over the fade window (same formula as the stages)",
+  "opacity": {
+   "always": 1,
+   "fade_out": "1 - w (shown while opacity > 0, i.e. e < 0.14)",
+   "fade_in": "w (shown while e > 0)"
+  },
+  "note": "no object moves during the fade window: stage A starts at its end"
+ },
+ "file": "cedar_energy.glb",
+ "view_style": "subtle green-yellow (#C8D45A zones, #5E6B12 outline / text)",
+ "note": "append these records to explode_web.json objects (or load explode_web_n1.json, which already has every earlier record). opacity fade_in: invisible at e = 0.",
+ "switching": "switchable by sub-collection (N1 potential surface zones) and by status / basis; no highlights",
+ "groups": [
+  {
+   "id": "potential surface zones",
+   "collection": "N1 potential surface zones",
+   "objects": 3,
+   "tris": 36
+  }
+ ],
+ "highlights": {},
+ "unresolved": [
+  {
+   "id": "UN-N-USABLE",
+   "decision": 3,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "zone areas are plain model geometry: NOT verified usable PV area (no panels, no layout, no yield)",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-CANOPY",
+   "decision": 4,
+   "basis": "existing-geometry",
+   "status": "unresolved",
+   "reason": "S canopy (y -5.1..-2.2) left out: existing shell only, no build-up layers",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-ROOF-BOX",
+   "decision": 5,
+   "basis": "existing-geometry",
+   "status": "unresolved",
+   "reason": "roof box RF_ROOF_05 (+ lantern) left out: purpose unresolved, not a unit location",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-EQUIPMENT",
+   "decision": 6,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no equipment (inverter, battery, meter or similar) and no location for any",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-E1-LINK",
+   "decision": 7,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "any link to the electrical system unresolved; E1 unchanged; no roof pass or cable route drawn",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-EV",
+   "decision": 8,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "no EV point",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-ORIENT",
+   "decision": 9,
+   "basis": "existing-geometry",
+   "status": "unresolved",
+   "reason": "\"North\" is the model reference label only (+y); the real orientation, latitude and site are not known",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-SHADING",
+   "decision": 9,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "site shading unknown (terrain, trees, neighbours not measured; sun direction unknown)",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-STRUCTURE",
+   "decision": 1,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "roof structure capacity and fixings unknown (the build-up layers are conceptual)",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-ACCESS",
+   "decision": 1,
+   "basis": "unresolved",
+   "status": "unresolved",
+   "reason": "roof access and maintenance unresolved",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-W-OVERHANG",
+   "decision": 2,
+   "basis": "existing-geometry",
+   "status": "unresolved",
+   "reason": "the W roof overhang over G5 (x -8.6..-6.0) is not part of any zone",
+   "geometry": null,
+   "location": null
+  },
+  {
+   "id": "UN-N-SOUTH-STRIP",
+   "decision": 2,
+   "basis": "existing-geometry",
+   "status": "unresolved",
+   "reason": "strip between the roof box and the S edge is 0.7 m deep after the margins: left out",
+   "geometry": null,
+   "location": null
+  }
+ ],
+ "owner_decisions": {
+  "1": "N-A: three roof zones \"potential surface only\" (flat plates on the finish, 1.5 mm off; no panels, frames or fixings)",
+  "2": "margins 0.6 m edge / 0.5 m around the roof box; W zone stops at the FF W wall line x -6.0 (wall FF_WALL_EXT_W_01 x -6.1..-5.9), not over G5",
+  "3": "areas labelled \"Potential surface area – not verified usable PV area\"",
+  "4": "S canopy out",
+  "5": "roof box out",
+  "6": "no equipment location (none, not even as an option record with a place)",
+  "7": "E1 link unresolved; E1 unchanged",
+  "8": "no EV",
+  "9": "\"North\" = model reference label only, not the real orientation",
+  "10": "RF_ROOF_07 z-fighting: A1 geometry unchanged; viewer fix (depth offset) noted for the Web Designer"
+ },
+ "objects": {
+  "N1_PZ-W": {
+   "glb": "cedar_energy.glb",
+   "web_group": "energy",
+   "group": "n1_energy",
+   "kind": "energy",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      2.8,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -6.0,
+     6.4815,
+     -7.75
+    ],
+    [
+     -3.9,
+     6.4835,
+     1.6
+    ]
+   ],
+   "id": "N1_PZ-W",
+   "type": "potential-surface-zone",
+   "toggle_group": "potential surface zones",
+   "floor": "RF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "roof top plane RF_ROOF_04 (z 6.480, flat); flat plate 1.5 mm above the finish, no panels / frames / fixings",
+   "decision": [
+    1,
+    2,
+    3
+   ],
+   "display_size_m": [
+    2.1,
+    9.35,
+    0.002
+   ],
+   "room": "roof",
+   "host_layer": "RF_ROOF_04",
+   "conceptual": true,
+   "label": "Potential surface area – not verified usable PV area",
+   "reason": "owner decisions 1 + 2 + 3: N-A potential surface only; margins 0.6 m from the roof edge and 0.5 m around the roof box (illustrative, not a rule)",
+   "material": "n1_C8D45A",
+   "view": [
+    "energy"
+   ],
+   "area_m2": 19.635,
+   "over": "F1 bedroom 2 only: from the FF W wall line (x -6.0) to 0.5 m from the roof box; NOT the overhang over G5"
+  },
+  "N1_PZ-E": {
+   "glb": "cedar_energy.glb",
+   "web_group": "energy",
+   "group": "n1_energy",
+   "kind": "energy",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      2.8,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     4.1,
+     6.4815,
+     -7.75
+    ],
+    [
+     8.1,
+     6.4835,
+     1.6
+    ]
+   ],
+   "id": "N1_PZ-E",
+   "type": "potential-surface-zone",
+   "toggle_group": "potential surface zones",
+   "floor": "RF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "roof top plane RF_ROOF_04 (z 6.480, flat); flat plate 1.5 mm above the finish, no panels / frames / fixings",
+   "decision": [
+    1,
+    2,
+    3
+   ],
+   "display_size_m": [
+    4.0,
+    9.35,
+    0.002
+   ],
+   "room": "roof",
+   "host_layer": "RF_ROOF_04",
+   "conceptual": true,
+   "label": "Potential surface area – not verified usable PV area",
+   "reason": "owner decisions 1 + 2 + 3: N-A potential surface only; margins 0.6 m from the roof edge and 0.5 m around the roof box (illustrative, not a rule)",
+   "material": "n1_C8D45A",
+   "view": [
+    "energy"
+   ],
+   "area_m2": 37.4,
+   "over": "F3 master bedroom + F4 bathroom: 0.6 m from the E roof edge (x 8.7) to 0.5 m from the roof box"
+  },
+  "N1_PZ-N": {
+   "glb": "cedar_energy.glb",
+   "web_group": "energy",
+   "group": "n1_energy",
+   "kind": "energy",
+   "opacity": "fade_in",
+   "vectors": [
+    {
+     "stage": "A",
+     "v": [
+      0.0,
+      2.7,
+      -0.0
+     ]
+    },
+    {
+     "stage": "B",
+     "v": [
+      0.0,
+      2.8,
+      -0.0
+     ]
+    }
+   ],
+   "bbox_yup": [
+    [
+     -3.895,
+     6.4815,
+     -7.75
+    ],
+    [
+     4.095,
+     6.4835,
+     -4.7
+    ]
+   ],
+   "id": "N1_PZ-N",
+   "type": "potential-surface-zone",
+   "toggle_group": "potential surface zones",
+   "floor": "RF",
+   "status": "conceptual",
+   "basis": "conceptual",
+   "basis_name": "Conceptual",
+   "face": "roof top plane RF_ROOF_04 (z 6.480, flat); flat plate 1.5 mm above the finish, no panels / frames / fixings",
+   "decision": [
+    1,
+    2,
+    3
+   ],
+   "display_size_m": [
+    7.99,
+    3.05,
+    0.002
+   ],
+   "room": "roof",
+   "host_layer": "RF_ROOF_04",
+   "conceptual": true,
+   "label": "Potential surface area – not verified usable PV area",
+   "reason": "owner decisions 1 + 2 + 3: N-A potential surface only; margins 0.6 m from the roof edge and 0.5 m around the roof box (illustrative, not a rule)",
+   "material": "n1_C8D45A",
+   "view": [
+    "energy"
+   ],
+   "area_m2": 24.369,
+   "over": "F2 landing / F4 west part: 0.5 m N of the roof box to 0.6 m from the N roof edge (y 8.35); 5 mm display gap to the W and E zones"
+  }
+ },
+ "orientation_note": "\"North\" in every record, picture and the viewer is the MODEL REFERENCE LABEL (+y) only, not the real orientation.",
+ "viewer_notes": [
+  {
+   "id": "RF_ROOF_07",
+   "issue": "z-fighting (render flicker)",
+   "basis": "existing-geometry",
+   "decision": 10,
+   "detail": "existing A1 element, a flat plate on the S canopy at x 7.3..8.3, y -4.3..-2.2, about 2.1 m², exactly coplanar with the roof top plane RF_ROOF_04 at z 6.48",
+   "fix": "viewer rendering only: give RF_ROOF_07 a depth offset (e.g. polygonOffset) or draw order; do NOT change the model geometry"
+  }
+ ],
+ "areas": {
+  "per_zone_m2": {
+   "N1_PZ-W": 19.635,
+   "N1_PZ-E": 37.4,
+   "N1_PZ-N": 24.369
+  },
+  "total_m2": 81.404,
+  "label": "Potential surface area – not verified usable PV area",
+  "step1_W_m2": 38.3,
+  "W_note": "W recomputed: x -6.0..-3.9 x y -1.6..7.75 = 19.635 m² (step 1 included the G5 overhang)"
+ }
+}
